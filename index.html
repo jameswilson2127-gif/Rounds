@@ -305,6 +305,7 @@ const S=[
 {t:'pulm',f:['ARDS (Berlin): P/F 300 or less on PEEP 5+, bilateral opacities, within 1 week.','ARDS ventilation: tidal volume 6 mL/kg ideal body weight, plateau 30 or less.','COPD exacerbation: target SpO2 88–92%.','Massive PE with hypotension: systemic thrombolysis.','Sarcoidosis: bilateral hilar nodes, high ACE, hypercalcaemia.']},
 {t:'gi',f:['Wilson disease: KF rings, low ceruloplasmin.','Maddrey score 32 or more: consider steroids in alcoholic hepatitis.','Hepatorenal AKI: terlipressin plus albumin.','Glasgow-Blatchford 0 or 1: low risk upper GI bleed, can be outpatient.','Hepatic encephalopathy: lactulose, add rifaximin to prevent recurrence.']}
 ];
+let DP=[];
 const R=[
 {t:'cardio',q:'Drug of choice for stable narrow-complex SVT after vagal manoeuvres fail?',a:'Adenosine 6 mg rapid IV push, then 12 mg if needed.'},
 {t:'cardio',q:'Most common cause of death in the first 24 h after MI?',a:'Ventricular arrhythmia (VF).'},
@@ -333,7 +334,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const ini=s=>s.split(/[\s.-]/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const all=()=>[...st.gen,...P];
+const all=()=>[...st.gen,...DP,...P];
 const top=k=>T[k]||T.misc;
 
 let ref=null,ready=false,busy=false,again=false,tm;
@@ -375,7 +376,7 @@ function postHTML(p){
   const slides=[`<div class="slide" style="background:${k.c}"><span class="n">1/${n}</span><span class="k">${esc(k.n)}</span><h3>${esc(p.title)}</h3><p>Swipe to revise</p></div>`]
    .concat(p.s.map((x,i)=>`<div class="slide" style="background:${k.c}"><span class="n">${i+2}/${n}</span><h4>${esc(x[0])}</h4><p>${esc(x[1])}</p></div>`)).join('');
   return `<article class="post" data-id="${esc(p.id)}">
-<div class="ph"><div class="av" style="background:${k.c}">${esc(ini(k.h))}</div><div><b>${esc(k.h)}</b><small>${esc(k.n)}${p.mine?' · made by you':''}</small></div></div>
+<div class="ph"><div class="av" style="background:${k.c}">${esc(ini(k.h))}</div><div><b>${esc(k.h)}</b><small>${esc(k.n)}${p.mine?' · made by you':''}${p.day?(p.day===dstr(new Date())?' · new today':' · '+esc(p.day)):''}</small></div></div>
 <div class="car"><div class="slides">${slides}</div><button class="nav l" data-act="prev" aria-label="Previous slide">${IC.l}</button><button class="nav r" data-act="next" aria-label="Next slide">${IC.r}</button><div class="pop"><svg width="110" height="110" viewBox="0 0 24 24" fill="#fff"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.9 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.3 0 5.6 3.3 4.4 6.7C19.5 15.4 12 20 12 20z"/></svg></div></div>
 <div class="acts"><button data-act="like" class="${lk?'on-like':''}" aria-label="Mark as mastered">${IC.heart}</button><button data-act="note" aria-label="Write a note">${IC.note}</button><button data-act="share" aria-label="Copy post text">${IC.share}</button><div class="dots">${Array.from({length:n},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button data-act="save" class="${sv?'on-save':''}" aria-label="Save">${IC.save}</button></div>
 <div class="meta"><div class="lk">${lk?'Mastered':'Double-tap a slide when you know it'}</div><div class="cap"><b>${esc(k.h)}</b>${esc(p.cap)} <span class="tags">${esc(p.tags||'')}</span></div>${nt?`<div class="mynote"><small>Your note</small>${esc(nt)}</div>`:''}</div>
@@ -550,6 +551,16 @@ Be accurate and current (follow latest major guidelines), crisp, numbers where t
 
 function renderAll(){renderStories();renderFeed();head()}
 renderAll();
+
+/* daily posts from posts.json */
+const iso=d=>{const [y,m,dd]=String(d).split('-').map(Number);return dstr(new Date(y,m-1,dd))};
+fetch('posts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+  if(!j)return;
+  const ok=p=>p&&p.id&&p.title&&Array.isArray(p.s);
+  DP=(j.posts||[]).filter(ok).map(p=>({id:String(p.id),t:T[p.t]?p.t:'misc',title:String(p.title),s:p.s.map(x=>[String(x[0]),String(x[1])]),cap:String(p.cap||''),tags:String(p.tags||''),day:p.day?iso(p.day):''})).sort((a,b)=>String(b.id).localeCompare(String(a.id)));
+  (j.reels||[]).forEach(r=>{if(r&&r.q&&r.a)R.push({t:T[r.t]?r.t:'misc',q:String(r.q),a:String(r.a)})});
+  renderFeed();$('#reelbox').innerHTML='';
+}).catch(()=>{});
 
 /* sync across devices */
 (async()=>{

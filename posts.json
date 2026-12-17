@@ -26,7 +26,10 @@
    ],
    "cap": "Exam favourite: the one TKI-resistant mutation is T315I, the gatekeeper.",
    "tags": "#CML #TKI",
-   "src": "NCCN Guidelines: CML; Harrison's Principles of Internal Medicine, 22nd ed."
+   "src": "NCCN Guidelines: CML; Harrison's Principles of Internal Medicine, 22nd ed.",
+   "hook": "One mutation beats almost every CML drug. Which?",
+   "ctx": "CML: the BCR-ABL fusion (Philadelphia chromosome) makes a tyrosine kinase that is stuck ON, driving endless white cell growth.",
+   "ex": "TKIs slot into the ABL kinase's pocket and switch it off.\n\nT315I swaps the 'gatekeeper' amino acid at the pocket's entrance, so most TKIs can no longer get in. Ponatinib was designed to fit despite it. Asciminib binds a completely different site (the myristoyl pocket), so the gatekeeper doesn't matter.\n\nSide effects are drug-specific: dasatinib causes pleural effusions; nilotinib affects the QT interval, blood sugar and arteries."
   },
   {
    "id": "d20261217-2",
@@ -49,7 +52,10 @@
    ],
    "cap": "Never image before you have biochemical proof: incidentalomas mislead.",
    "tags": "#Cushing #adrenal",
-   "src": "Endocrine Society guideline on diagnosis of Cushing syndrome; Williams Textbook of Endocrinology"
+   "src": "Endocrine Society guideline on diagnosis of Cushing syndrome; Williams Textbook of Endocrinology",
+   "hook": "Round face, purple striae. How do you prove it's Cushing's?",
+   "ctx": "Cushing syndrome: too much cortisol, from a pituitary tumour, an adrenal tumour, ectopic ACTH, or steroid use.",
+   "ex": "Step 1 proves the excess. Normally dexamethasone switches cortisol off, and cortisol is lowest late at night. In Cushing's, neither happens.\n\nStep 2 asks where. If ACTH is low, the adrenal is making cortisol on its own.\n\nIf ACTH is normal or high, the source is the pituitary or a tumour elsewhere. Pituitary tumours still partly obey feedback and suppress with high-dose dexamethasone; ectopic tumours don't. BIPSS settles it by comparing ACTH in the veins draining the pituitary with blood elsewhere."
   },
   {
    "id": "d20261217-3",
@@ -76,7 +82,10 @@
    ],
    "cap": "Fast correction of chronic hyponatraemia risks osmotic demyelination.",
    "tags": "#sodium #electrolytes",
-   "src": "European clinical practice guideline on hyponatraemia (ESE/ESICM/ERBP); Harrison's 22nd ed."
+   "src": "European clinical practice guideline on hyponatraemia (ESE/ESICM/ERBP); Harrison's 22nd ed.",
+   "hook": "Sodium 118. Where do you even start?",
+   "ctx": "Low sodium usually means too much water relative to salt, not too little salt.",
+   "ex": "Step 1 checks that it's real water excess (low osmolality).\n\nStep 2: if urine is very dilute (below 100), the kidneys are dumping water correctly. The person is just drinking too much or eating too little solute.\nIf urine is concentrated, ADH is holding on to water.\n\nStep 3: low urine sodium means the kidney thinks volume is low and is saving salt. High urine sodium points to SIADH, diuretics, or adrenal or thyroid problems.\n\nWith severe symptoms, small boluses of 3% saline shrink brain swelling. Correcting too fast damages myelin, so go slow after that."
   },
   {
    "id": "d20261217-4",
@@ -103,7 +112,10 @@
    ],
    "cap": "Only vasoreactive responders get CCBs, and they are a minority.",
    "tags": "#PAH #pulmonology",
-   "src": "2022 ESC/ERS Guidelines for pulmonary hypertension; FDA label for sotatercept (2024)"
+   "src": "2022 ESC/ERS Guidelines for pulmonary hypertension; FDA label for sotatercept (2024)",
+   "hook": "Lung arteries too tight. Three ways to relax them.",
+   "ctx": "PAH: small lung arteries narrow and thicken, so the right heart pumps against high pressure.",
+   "ex": "Three signals control these arteries.\n\nEndothelin tightens them: block it with ERAs.\nNitric oxide relaxes them through cGMP: boost it with PDE5 inhibitors or riociguat. Never combine these two, as BP drops dangerously.\nProstacyclin relaxes them: replace it with epoprostenol, treprostinil or selexipag.\n\nSotatercept is newer and targets the overgrowth of the vessel wall itself.\n\nOnly the few patients whose arteries relax on vasoreactivity testing respond to calcium channel blockers."
   }
  ],
  "reels": [

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rounds</title>
+<meta name="claude:search" content="Rounds is a social-feed style study app for internal medicine revision. Scroll a feed of swipeable high-yield carousel posts, tap topic stories for rapid-fire facts, flip through full-screen flashcard reels, save posts, write notes, and ask Claude to make new posts on any topic. It looks like a photo-sharing app, with bold coloured slides for each specialty.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0e);--ink:light-dark(#121212,#f2f2f2);--mute:light-dark(#6b6b70,#9a9aa2);--line:light-dark(#e7e7ea,#26262b);--card:light-dark(#f5f5f7,#18181c);--acc:#ff3b5c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+svg{display:block}
+#app{max-width:480px;margin:0 auto;min-height:100dvh;padding-bottom:64px;position:relative}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:26px;letter-spacing:-.5px}
+.logo b{color:var(--acc)}
+.pill{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:var(--card);padding:6px 12px;border-radius:99px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+</style>
+<header><div class="logo">Rounds<b>.</b></div><div class="pill"><i></i><span id="streak">0 day streak</span></div></header>
+
+<!-- HOME -->
+<section id="home">
+<style>
+.stories{display:flex;gap:14px;overflow-x:auto;padding:12px 16px 6px;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.st{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;width:70px;font-size:12px;color:var(--mute)}
+.ring{width:66px;height:66px;border-radius:50%;padding:3px;background:conic-gradient(var(--acc),#ff9a3c,var(--acc))}
+.st.seen .ring{background:var(--line)}
+.av{width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px}
+.note{font-size:12px;color:var(--mute);padding:0 16px 8px}
+.post{border-top:1px solid var(--line);padding-bottom:14px}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 16px}
+.ph .av{width:34px;height:34px;border:0;font-size:12px}
+.ph b{font-size:14px;display:block;line-height:1.2}.ph small{color:var(--mute);font-size:12px}
+.car{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/5;max-height:600px}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;color:#fff;padding:28px 26px;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;user-select:none}
+.slide .k{font-size:13px;font-weight:700;opacity:.8}
+.slide h3{margin:0;font-size:clamp(26px,7vw,36px);line-height:1.08;font-weight:800;letter-spacing:-.5px}
+.slide h4{margin:0;font-size:22px;line-height:1.15;font-weight:800}
+.slide p{margin:0;font-size:17px;line-height:1.5;white-space:pre-line}
+.slide .n{position:absolute;top:14px;right:16px;font-size:12px;font-weight:700;background:rgba(0,0,0,.25);padding:3px 9px;border-radius:99px}
+.nav{position:absolute;top:50%;translate:0 -50%;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.85);color:#111;display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.car:hover .nav{opacity:1}.nav.l{left:8px}.nav.r{right:8px}
+.pop{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0}
+.pop.go{animation:pop .8s ease}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.1)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.acts{display:flex;align-items:center;gap:6px;padding:8px 10px 0}
+.acts button{width:44px;height:44px;display:grid;place-items:center}
+.dots{flex:1;display:flex;justify-content:center;gap:4px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--acc)}
+.on-like svg{fill:var(--acc);stroke:var(--acc)}
+.on-save svg{fill:currentColor}
+.meta{padding:0 16px;font-size:14px}
+.meta .lk{font-weight:700}
+.cap b{margin-right:6px}
+.tags{color:#3a6fd8}
+.mynote{margin-top:6px;background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
+.mynote small{display:block;color:var(--mute);font-size:12px;font-weight:700}
+.empty{padding:40px 24px;text-align:center;color:var(--mute)}
+</style>
+<div class="stories" id="stories"></div>
+<div class="note">Starter posts are written by Claude for revision; check against your textbook before an exam.</div>
+<div id="feed"></div>
+</section>
+
+<!-- EXPLORE -->
+<section id="explore" class="hide">
+<style>
+.srch{padding:12px 16px}
+.srch input{width:100%;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:0;background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}
+.chip{flex:none;padding:8px 14px;border-radius:99px;background:var(--card);font-size:14px;font-weight:600;min-height:36px}
+.chip.on{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.tile{aspect-ratio:4/5;color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;font-weight:800;font-size:14px;line-height:1.15;overflow:hidden}
+.tile small{font-weight:600;font-size:11px;opacity:.8}
+</style>
+<div class="srch"><input id="q" type="search" placeholder="Search topics, drugs, signs" autocomplete="off"></div>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<!-- CREATE -->
+<section id="create" class="hide">
+<style>
+.pad{padding:20px 16px}
+.pad h2{margin:0 0 6px;font-size:28px;line-height:1.1}
+.pad p{color:var(--mute);margin:0 0 16px}
+.pad textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:90px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;margin-top:12px;width:100%}
+.btn[disabled]{opacity:.5}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#gstat{margin-top:14px;font-size:14px;color:var(--mute)}
+</style>
+<div class="pad">
+<h2>Make a post</h2>
+<p>Type any topic. Claude writes a swipeable high-yield post and adds it to your feed.</p>
+<textarea id="gtopic" placeholder="e.g. Approach to hyponatremia, or drugs for pulmonary hypertension"></textarea>
+<button class="btn" id="gbtn">Create post</button>
+<div class="ideas" id="ideas"></div>
+<div id="gstat"></div>
+</div>
+</section>
+
+<!-- REELS -->
+<section id="reels" class="hide">
+<style>
+#reelbox{height:calc(100dvh - 120px);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+#reelbox::-webkit-scrollbar{display:none}
+.reel{height:100%;scroll-snap-align:start;scroll-snap-stop:always;color:#fff;padding:28px 24px;display:flex;flex-direction:column;justify-content:center;gap:18px;position:relative}
+.reel .k{font-size:13px;font-weight:700;opacity:.8}
+.reel h3{margin:0;font-size:clamp(26px,7vw,34px);line-height:1.12;font-weight:800}
+.reel .ans{background:rgba(0,0,0,.28);border-radius:14px;padding:16px;font-size:18px;line-height:1.45;white-space:pre-line}
+.reel .tap{border:2px dashed rgba(255,255,255,.6);border-radius:14px;padding:16px;font-weight:700;text-align:center;min-height:56px}
+.rb{display:flex;gap:10px}
+.rb button{flex:1;min-height:48px;border-radius:12px;font-weight:700;background:#fff;color:#111}
+.rb button.miss{background:rgba(0,0,0,.3);color:#fff}
+.reel .done{font-size:14px;font-weight:700;opacity:.9}
+.score{position:absolute;top:14px;right:16px;font-size:12px;font-weight:700;background:rgba(0,0,0,.25);padding:4px 10px;border-radius:99px}
+</style>
+<div id="reelbox"></div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="hide">
+<style>
+.prof{display:flex;align-items:center;gap:18px;padding:20px 16px}
+.big{width:84px;height:84px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:28px;font-weight:800;flex:none}
+.stats{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.stats b{display:block;font-size:22px;line-height:1.1}.stats small{font-size:12px;color:var(--mute)}
+.bio{padding:0 16px 14px;font-size:14px}
+.bars{padding:0 16px 16px}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;align-items:center;gap:8px;font-size:13px;margin:6px 0}
+.bar div{height:8px;border-radius:9px;background:var(--card);overflow:hidden}
+.bar div i{display:block;height:100%}
+.tabh{display:flex;border-top:1px solid var(--line)}
+.tabh button{flex:1;min-height:46px;font-weight:700;font-size:14px;color:var(--mute);border-bottom:2px solid transparent}
+.tabh button.on{color:var(--ink);border-color:var(--ink)}
+</style>
+<div class="prof"><div class="big">R</div><div class="stats"><div><b id="sM">0</b><small>mastered</small></div><div><b id="sS">0</b><small>saved</small></div><div><b id="sR">0%</b><small>reel accuracy</small></div></div></div>
+<div class="bio"><b>Your revision</b><br>Heart a post when you know it cold. Save the ones to come back to.</div>
+<div class="bars" id="bars"></div>
+<div class="tabh"><button id="tSaved" class="on">Saved</button><button id="tMine">Your posts</button><button id="tNotes">Notes</button></div>
+<div id="pgrid"></div>
+<div class="pad"><button class="btn ghost" id="reset">Reset progress</button></div>
+</section>
+
+<style>
+.bnav{position:fixed;bottom:0;left:50%;translate:-50% 0;width:100%;max-width:480px;display:flex;justify-content:space-around;background:var(--bg);border-top:1px solid var(--line);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+.bnav button{width:56px;height:56px;display:grid;place-items:center;color:var(--mute)}
+.bnav button.on{color:var(--ink)}
+.bnav button.on svg{stroke-width:2.4}
+</style>
+<nav class="bnav">
+<button data-tab="home" class="on" aria-label="Home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></button>
+<button data-tab="explore" aria-label="Explore"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+<button data-tab="create" aria-label="Create"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg></button>
+<button data-tab="reels" aria-label="Reels"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5M10 11.5v6l5-3z"/></svg></button>
+<button data-tab="profile" aria-label="Profile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
+</nav>
+
+<!-- overlays -->
+<style>
+.ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
+#sv .box{width:100%;max-width:480px;height:100dvh;color:#fff;position:relative;display:flex;flex-direction:column;padding:14px 18px 24px}
+.pb{display:flex;gap:4px}.pb i{flex:1;height:3px;background:rgba(255,255,255,.35);border-radius:3px;overflow:hidden}
+.pb i b{display:block;height:100%;width:0;background:#fff}
+.pb i.done b{width:100%}
+.pb i.run b{animation:fill 7s linear forwards}
+@keyframes fill{to{width:100%}}
+.svh{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700}
+.svh .av{width:34px;height:34px;border:0;font-size:12px;background:rgba(0,0,0,.25)}
+.svh button{margin-left:auto;width:44px;height:44px;display:grid;place-items:center}
+.svt{flex:1;display:flex;flex-direction:column;justify-content:center;font-size:clamp(24px,6.5vw,32px);line-height:1.2;font-weight:800}
+.svt small{font-size:14px;font-weight:700;opacity:.75;margin-bottom:12px}
+.zone{position:absolute;top:80px;bottom:0;width:40%}.zone.l{left:0}.zone.r{right:0;width:60%}
+.sheet{width:100%;max-width:480px;background:var(--bg);border-radius:18px 18px 0 0;align-self:flex-end;padding:16px;max-height:90dvh;overflow:auto}
+.sheet h3{margin:0 0 10px}
+.sheet textarea{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:110px}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.toast{position:fixed;bottom:80px;left:50%;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:30}
+</style>
+<div id="sv" class="ov hide"><div class="box" id="svbox"><div class="pb" id="pb"></div><div class="svh"><div class="av" id="svav"></div><span id="svn"></span><button id="svx" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="svt" id="svt"></div><button class="zone l" id="svp" aria-label="Previous"></button><button class="zone r" id="svnx" aria-label="Next"></button></div></div>
+<div id="sh" class="ov hide"><div class="sheet" id="shbox"></div></div>
+<div id="toast" class="toast hide"></div>
+</div>
+
+<script>
+{
+const T={
+cardio:{n:'Cardiology',h:'cardio.daily',c:'#d7263d'},
+neuro:{n:'Neurology',h:'neuro.notes',c:'#3a2e8f'},
+nephro:{n:'Nephrology',h:'nephron.club',c:'#0b6e6a'},
+heme:{n:'Hemato-onc',h:'hemonc.pearls',c:'#8a1c7c'},
+endo:{n:'Endocrine',h:'endo.bytes',c:'#d9631e'},
+id:{n:'Infectious',h:'id.ward',c:'#3d5a80'},
+pulm:{n:'Pulmonology',h:'chest.files',c:'#0d6e9e'},
+gi:{n:'Gastro-hep',h:'gi.rounds',c:'#a14a00'},
+rheum:{n:'Rheumatology',h:'rheum.room',c:'#6d597a'},
+misc:{n:'Medicine',h:'you.made.this',c:'#2b2d42'}
+};
+const P=[
+{id:'c1',t:'cardio',title:'HOCM murmur: the opposite rule',s:[
+['Most murmurs','Get louder with more blood in the LV: squatting, leg raise, handgrip.'],
+['HOCM goes the other way','Less preload = smaller LV cavity = more outflow obstruction.\n\nLouder: Valsalva, standing\nSofter: squatting, passive leg raise, handgrip'],
+['Same trick for MVP','Valsalva or standing moves the click earlier and lengthens the murmur.']],
+cap:'Viva favourite. If the murmur grows on Valsalva, think HOCM first.',tags:'#HOCM #murmurs #bedside'},
+{id:'c2',t:'cardio',title:'HFrEF: the four pillars',s:[
+['1. ARNI (or ACEi/ARB)','Sacubitril-valsartan preferred. Stop ACEi 36 h before starting ARNI.'],
+['2. Beta-blocker','Only the trial-proven three: carvedilol, metoprolol succinate, bisoprolol.'],
+['3. MRA','Spironolactone or eplerenone. Watch K+ and eGFR.'],
+['4. SGLT2 inhibitor','Dapagliflozin or empagliflozin, with or without diabetes.\n\nStart all four early at low doses, then titrate.']],
+cap:'Four drugs, each with mortality benefit. Diuretics are for symptoms.',tags:'#heartfailure #GDMT'},
+{id:'n1',t:'neuro',title:'Acute ischaemic stroke: time windows',s:[
+['IV thrombolysis','Within 4.5 h of last known well.\nAlteplase 0.9 mg/kg (max 90 mg) or tenecteplase 0.25 mg/kg single bolus (max 25 mg).'],
+['BP before and after','Below 185/110 before lysis.\nBelow 180/105 for 24 h after.'],
+['Thrombectomy','Large vessel occlusion: up to 6 h, and up to 24 h with favourable perfusion imaging (DAWN, DEFUSE-3).']],
+cap:'Time is brain: about 1.9 million neurons lost each minute.',tags:'#stroke #thrombolysis'},
+{id:'n2',t:'neuro',title:'GBS vs CIDP',s:[
+['GBS','Nadir within 4 weeks. Ascending weakness, areflexia.\nCSF: high protein, normal cells.'],
+['CIDP','Progresses over more than 8 weeks. Relapsing or steady course.'],
+['Treatment twist','Both: IVIg or plasma exchange.\nSteroids help CIDP but not GBS.']],
+cap:'Watch vital capacity in GBS: below 20 mL/kg, think ventilation.',tags:'#GBS #neuropathy'},
+{id:'r1',t:'nephro',title:'Hyperkalemia: in this order',s:[
+['Stabilise','10% calcium gluconate 10 mL IV over 2 to 3 min. Repeat if ECG changes persist. Does not lower K+.'],
+['Shift','Regular insulin 10 U + 25 g glucose IV.\nNebulised salbutamol 10 to 20 mg.'],
+['Remove','Loop diuretic, potassium binders (SZC, patiromer), dialysis if refractory or anuric.']],
+cap:'Stabilise, shift, remove. Check glucose after insulin.',tags:'#electrolytes #emergency'},
+{id:'r2',t:'nephro',title:'Delta ratio decoder',s:[
+['Anion gap','Na − (Cl + HCO3). Normal about 8 to 12.\nAdd 2.5 for every 1 g/dL albumin below 4.'],
+['Delta ratio = ΔAG / ΔHCO3','Below 0.4: pure normal AG acidosis\n0.4 to 0.8: mixed HAGMA + NAGMA\n1 to 2: pure HAGMA\nAbove 2: HAGMA + metabolic alkalosis']],
+cap:'Two numbers that turn an ABG question into free marks.',tags:'#ABG #acidbase'},
+{id:'h1',t:'heme',title:'Tumour lysis syndrome',s:[
+['Labs','High K+, high phosphate, high uric acid, low calcium.'],
+['Prevent','Aggressive IV hydration. Allopurinol for intermediate risk.\nRasburicase for high risk.'],
+['Trap','Rasburicase is contraindicated in G6PD deficiency: haemolysis and methaemoglobinaemia.']],
+cap:'Highest risk: Burkitt, ALL with high count, bulky disease.',tags:'#oncemergency #TLS'},
+{id:'h2',t:'heme',title:'APL is an emergency',s:[
+['Recognise','AML M3. t(15;17) PML-RARA.\nAuer rods, faggot cells, DIC.'],
+['Treat on suspicion','Start ATRA before genetics confirm. Pair with arsenic trioxide in low or intermediate risk.'],
+['Differentiation syndrome','Fever, hypoxia, effusions, weight gain.\nGive dexamethasone 10 mg twice daily.']],
+cap:'Early deaths come from bleeding. Correct the coagulopathy fast.',tags:'#APL #leukemia'},
+{id:'h3',t:'heme',title:'Febrile neutropenia in 60 seconds',s:[
+['Define','Single temp 38.3°C or above, or 38.0°C for an hour.\nANC below 500, or expected to fall below 500 in 48 h.'],
+['Act within 1 hour','Antipseudomonal beta-lactam: cefepime, piperacillin-tazobactam or meropenem.'],
+['Risk','MASCC score 21 or more = low risk, may be oral therapy.\nAdd vancomycin for line infection, MRSA, skin infection or shock.']],
+cap:'Cultures first, but never delay the first dose.',tags:'#neutropenia #onco'},
+{id:'e1',t:'endo',title:'DKA: potassium decides first',s:[
+['Fluids','0.9% saline to restore volume.'],
+['Check K+ before insulin','Below 3.3: hold insulin, replace K+.\n3.3 to 5.2: add K+ to fluids.\nAbove 5.2: insulin, recheck in 2 h.'],
+['Insulin and glucose','Regular insulin 0.1 U/kg/h.\nAdd dextrose when glucose falls below 250 mg/dL.'],
+['Resolved when','Glucose below 200 and two of: HCO3 15 or more, pH above 7.3, AG 12 or less.']],
+cap:'Insulin drives K+ into cells: low K+ plus insulin can stop the heart.',tags:'#DKA #diabetes'},
+{id:'i1',t:'id',title:'ATT side effects',s:[
+['Isoniazid','Peripheral neuropathy (give pyridoxine), hepatitis.'],
+['Rifampicin','Orange urine and tears, hepatitis, strong enzyme inducer.'],
+['Pyrazinamide','Hepatotoxicity, hyperuricaemia, arthralgia.'],
+['Ethambutol','Optic neuritis: red-green colour vision lost first.']],
+cap:'Most hepatotoxic of the three: pyrazinamide.',tags:'#TB #pharmacology'},
+{id:'p1',t:'pulm',title:"Light's criteria",s:[
+['Exudate if any one','Pleural / serum protein above 0.5\nPleural / serum LDH above 0.6\nPleural LDH above two-thirds of serum ULN'],
+['Diuretic trap','Diuretics can make a transudate look exudative. Use serum-pleural albumin gradient above 1.2 g/dL to call it a transudate.']],
+cap:'Sensitive for exudates, so it misclassifies some transudates.',tags:'#pleuraleffusion'},
+{id:'g1',t:'gi',title:'Variceal bleed bundle',s:[
+['Vasoactive','Terlipressin or octreotide, started before endoscopy.'],
+['Antibiotics','Ceftriaxone 1 g/day up to 7 days. Reduces infection, rebleeding and death.'],
+['Endoscopy within 12 h','Band ligation. Restrictive transfusion: Hb target 7 to 8 g/dL.'],
+['Rescue','Early TIPS for high-risk Child C or B with active bleed.']],
+cap:'Over-transfusing raises portal pressure and rebleeding.',tags:'#cirrhosis #GIbleed'},
+{id:'g2',t:'gi',title:'Ascites tap: read it fast',s:[
+['SAAG 1.1 g/dL or more','Portal hypertension: cirrhosis, heart failure, Budd-Chiari.'],
+['SBP','Ascitic neutrophils 250/mm³ or more.\nCefotaxime + albumin 1.5 g/kg day 1 and 1 g/kg day 3.']],
+cap:'Albumin in SBP cuts renal failure and death.',tags:'#ascites #SBP'},
+{id:'m1',t:'rheum',title:'Lupus antibodies',s:[
+['Screen','ANA: most sensitive, not specific.'],
+['Confirm','Anti-dsDNA and anti-Smith: most specific.\nAnti-dsDNA tracks activity and nephritis.'],
+['Special cases','Anti-histone: drug-induced lupus.\nAnti-Ro: neonatal lupus, congenital heart block.']],
+cap:'Low C3 and C4 with rising dsDNA: suspect a flare.',tags:'#SLE #autoimmunity'}
+];
+const S=[
+{t:'cardio',f:['Beck triad: hypotension, raised JVP, muffled heart sounds. Tamponade.','Pulsus paradoxus: systolic BP falls more than 10 mmHg on inspiration.','Kussmaul sign (JVP rises on inspiration): constrictive pericarditis.','Wellens: deep or biphasic T waves in V2–V3. Critical proximal LAD stenosis.','De Winter: upsloping ST depression with tall T waves. LAD occlusion.']},
+{t:'neuro',f:['Wernicke triad: confusion, ophthalmoplegia, ataxia. Thiamine before glucose.','Painful CN III palsy with a dilated pupil: think PComm aneurysm.','Myasthenia: ice pack test improves ptosis.','Lambert-Eaton: weakness improves with repeated effort. Look for small cell lung cancer.','NMOSD: anti-AQP4, myelitis over 3 or more vertebral segments.']},
+{t:'nephro',f:["Winter's formula: expected pCO2 = 1.5 × HCO3 + 8 ± 2.",'Urine anion gap negative in diarrhoea: neGUTive.','Type 4 RTA: hyperkalaemia, common in diabetic nephropathy.','Correct chronic hyponatraemia by no more than 8–10 mEq/L in 24 h.','FENa below 1%: prerenal AKI.']},
+{t:'heme',f:['Smudge cells: CLL.','Starry sky: Burkitt lymphoma, t(8;14) MYC.','Reed-Sternberg cells: CD15+, CD30+.','Hairy cell leukaemia: dry tap, BRAF V600E, cladribine.','Auer rods: AML, abundant in APL.']},
+{t:'endo',f:['Thyroid storm: give PTU, wait 1 h, then iodine.','Hypercalcaemia: saline first, then zoledronic acid. Calcitonin acts fastest.','Adrenal crisis: hydrocortisone 100 mg IV now. Do not wait for cortisol.','Phaeochromocytoma: alpha blockade before beta blockade.','Sheehan syndrome: failure to lactate after postpartum haemorrhage.']},
+{t:'id',f:['Scrub typhus: look for an eschar. Doxycycline.','Leptospirosis: conjunctival suffusion, calf pain, jaundice with AKI.','Severe malaria: IV artesunate.','Cryptococcal meningitis: high opening pressure. Repeat therapeutic LPs.','Dengue warning signs: abdominal pain, persistent vomiting, mucosal bleeding, rising Hct with falling platelets.']},
+{t:'pulm',f:['ARDS (Berlin): P/F 300 or less on PEEP 5+, bilateral opacities, within 1 week.','ARDS ventilation: tidal volume 6 mL/kg ideal body weight, plateau 30 or less.','COPD exacerbation: target SpO2 88–92%.','Massive PE with hypotension: systemic thrombolysis.','Sarcoidosis: bilateral hilar nodes, high ACE, hypercalcaemia.']},
+{t:'gi',f:['Wilson disease: KF rings, low ceruloplasmin.','Maddrey score 32 or more: consider steroids in alcoholic hepatitis.','Hepatorenal AKI: terlipressin plus albumin.','Glasgow-Blatchford 0 or 1: low risk upper GI bleed, can be outpatient.','Hepatic encephalopathy: lactulose, add rifaximin to prevent recurrence.']}
+];
+const R=[
+{t:'cardio',q:'Drug of choice for stable narrow-complex SVT after vagal manoeuvres fail?',a:'Adenosine 6 mg rapid IV push, then 12 mg if needed.'},
+{t:'cardio',q:'Most common cause of death in the first 24 h after MI?',a:'Ventricular arrhythmia (VF).'},
+{t:'neuro',q:'First-line drug for status epilepticus?',a:'IV benzodiazepine: lorazepam 0.1 mg/kg (or midazolam IM / diazepam).'},
+{t:'neuro',q:'Classic CSF in GBS?',a:'Albuminocytologic dissociation: high protein, normal cell count.'},
+{t:'nephro',q:'Biopsy finding in post-streptococcal GN on electron microscopy?',a:'Subepithelial humps.'},
+{t:'nephro',q:'Most common cause of nephrotic syndrome in adults with diabetes?',a:'Diabetic nephropathy (Kimmelstiel-Wilson nodules).'},
+{t:'heme',q:'Antidote for dabigatran?',a:'Idarucizumab.'},
+{t:'heme',q:'Pentad of TTP?',a:'MAHA, thrombocytopenia, fever, renal involvement, neurological signs.\nLow ADAMTS13. Treat with plasma exchange.'},
+{t:'heme',q:'Rasburicase is contraindicated in which condition?',a:'G6PD deficiency.'},
+{t:'endo',q:'Best screening test for primary hyperaldosteronism?',a:'Aldosterone to renin ratio.'},
+{t:'endo',q:'Insulin should be held in DKA if K+ is below?',a:'3.3 mEq/L. Replace potassium first.'},
+{t:'id',q:'Drug of choice for scrub typhus?',a:'Doxycycline (azithromycin in pregnancy).'},
+{t:'id',q:'Which ATT drug causes red-green colour blindness?',a:'Ethambutol.'},
+{t:'pulm',q:'Target SpO2 in COPD exacerbation?',a:'88 to 92%.'},
+{t:'gi',q:'Ascitic neutrophil count diagnostic of SBP?',a:'250 cells/mm³ or more.'},
+{t:'gi',q:'Antibiotic prophylaxis in variceal bleed?',a:'Ceftriaxone 1 g/day, up to 7 days.'},
+{t:'rheum',q:'Antibody linked to congenital heart block?',a:'Anti-Ro (SSA).'},
+{t:'rheum',q:'Most specific antibody for rheumatoid arthritis?',a:'Anti-CCP.'}
+];
+
+let st={liked:[],saved:[],notes:{},seen:[],known:0,missed:0,rk:{},streak:0,last:'',gen:[]};
+const KEY='rounds-v1';
+try{const l=localStorage.getItem(KEY);if(l)Object.assign(st,JSON.parse(l))}catch(e){}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const ini=s=>s.split(/[\s.-]/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const all=()=>[...st.gen,...P];
+const top=k=>T[k]||T.misc;
+
+let ref=null,ready=false,busy=false,again=false,tm;
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+  clearTimeout(tm);tm=setTimeout(flush,700);
+}
+async function flush(){
+  if(!ref||!ready)return;
+  if(busy){again=true;return}
+  busy=true;
+  try{await ref.set(JSON.parse(JSON.stringify(st)))}catch(e){}
+  busy=false;
+  if(again){again=false;flush()}
+}
+function touch(){
+  const t=dstr(new Date()),y=new Date();y.setDate(y.getDate()-1);
+  if(st.last!==t){st.streak=st.last===dstr(y)?st.streak+1:1;st.last=t}
+  persist();head();
+}
+function head(){
+  const y=new Date();y.setDate(y.getDate()-1);
+  const live=st.last===dstr(new Date())||st.last===dstr(y);
+  $('#streak').textContent=(live?st.streak:0)+' day streak';
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.add('hide'),1800)}
+
+const IC={
+heart:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.9 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.3 0 5.6 3.3 4.4 6.7C19.5 15.4 12 20 12 20z"/></svg>',
+note:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>',
+share:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>',
+save:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+l:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 5-7 7 7 7"/></svg>',
+r:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m9 5 7 7-7 7"/></svg>'
+};
+
+function postHTML(p){
+  const k=top(p.t),n=p.s.length+1,lk=st.liked.includes(p.id),sv=st.saved.includes(p.id),nt=st.notes[p.id];
+  const slides=[`<div class="slide" style="background:${k.c}"><span class="n">1/${n}</span><span class="k">${esc(k.n)}</span><h3>${esc(p.title)}</h3><p>Swipe to revise</p></div>`]
+   .concat(p.s.map((x,i)=>`<div class="slide" style="background:${k.c}"><span class="n">${i+2}/${n}</span><h4>${esc(x[0])}</h4><p>${esc(x[1])}</p></div>`)).join('');
+  return `<article class="post" data-id="${esc(p.id)}">
+<div class="ph"><div class="av" style="background:${k.c}">${esc(ini(k.h))}</div><div><b>${esc(k.h)}</b><small>${esc(k.n)}${p.mine?' · made by you':''}</small></div></div>
+<div class="car"><div class="slides">${slides}</div><button class="nav l" data-act="prev" aria-label="Previous slide">${IC.l}</button><button class="nav r" data-act="next" aria-label="Next slide">${IC.r}</button><div class="pop"><svg width="110" height="110" viewBox="0 0 24 24" fill="#fff"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.9 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.3 0 5.6 3.3 4.4 6.7C19.5 15.4 12 20 12 20z"/></svg></div></div>
+<div class="acts"><button data-act="like" class="${lk?'on-like':''}" aria-label="Mark as mastered">${IC.heart}</button><button data-act="note" aria-label="Write a note">${IC.note}</button><button data-act="share" aria-label="Copy post text">${IC.share}</button><div class="dots">${Array.from({length:n},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button data-act="save" class="${sv?'on-save':''}" aria-label="Save">${IC.save}</button></div>
+<div class="meta"><div class="lk">${lk?'Mastered':'Double-tap a slide when you know it'}</div><div class="cap"><b>${esc(k.h)}</b>${esc(p.cap)} <span class="tags">${esc(p.tags||'')}</span></div>${nt?`<div class="mynote"><small>Your note</small>${esc(nt)}</div>`:''}</div>
+</article>`;
+}
+function renderStories(){
+  $('#stories').innerHTML=S.map((s,i)=>{const k=T[s.t];return `<button class="st ${st.seen.includes(s.t)?'seen':''}" data-story="${i}"><div class="ring"><div class="av" style="background:${k.c}">${esc(ini(k.n))}</div></div>${esc(k.n)}</button>`}).join('');
+}
+function renderFeed(){
+  const a=all();
+  $('#feed').innerHTML=a.length?a.map(postHTML).join(''):'<div class="empty">No posts yet.</div>';
+}
+function rerenderPost(id){
+  const p=all().find(x=>x.id===id);if(!p)return;
+  document.querySelectorAll('.post').forEach(el=>{if(el.dataset.id===id){const s=el.querySelector('.slides').scrollLeft;const w=document.createElement('div');w.innerHTML=postHTML(p);const nw=w.firstElementChild;el.replaceWith(nw);nw.querySelector('.slides').scrollLeft=s;dots(nw)}});
+}
+function dots(post){
+  const sl=post.querySelector('.slides');const i=Math.round(sl.scrollLeft/sl.clientWidth);
+  post.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===i));
+}
+document.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.classList.contains('slides'))dots(t.closest('.post'))},true);
+
+function like(id,force){
+  const has=st.liked.includes(id);
+  if(has&&force)return;
+  st.liked=has?st.liked.filter(x=>x!==id):[...st.liked,id];
+  if(!has)touch();else persist();
+  rerenderPost(id);
+}
+let lastTap=0;
+document.addEventListener('pointerup',e=>{
+  const s=e.target.closest('.slide');if(!s)return;
+  const n=Date.now();
+  if(n-lastTap<320){const post=s.closest('.post');like(post.dataset.id,true);const pp=document.querySelector(`.post[data-id="${CSS.escape(post.dataset.id)}"] .pop`);if(pp){pp.classList.remove('go');void pp.offsetWidth;pp.classList.add('go')}lastTap=0}else lastTap=n;
+});
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');
+  if(b){
+    const post=b.closest('.post'),id=post?.dataset.id,a=b.dataset.act;
+    if(a==='prev'||a==='next'){const sl=post.querySelector('.slides');sl.scrollBy({left:(a==='next'?1:-1)*sl.clientWidth,behavior:'smooth'})}
+    if(a==='like')like(id);
+    if(a==='save'){const h=st.saved.includes(id);st.saved=h?st.saved.filter(x=>x!==id):[...st.saved,id];persist();rerenderPost(id);toast(h?'Removed from saved':'Saved for later')}
+    if(a==='note')openNote(id);
+    if(a==='share'){const p=all().find(x=>x.id===id);const txt=p.title+'\n\n'+p.s.map(x=>x[0]+'\n'+x[1]).join('\n\n');navigator.clipboard?.writeText(txt).then(()=>toast('Post text copied'),()=>toast('Could not copy'))}
+    return;
+  }
+  const s=e.target.closest('[data-story]');if(s){openStory(+s.dataset.story);return}
+  const tile=e.target.closest('[data-open]');if(tile){openPost(tile.dataset.open);return}
+  const tab=e.target.closest('[data-tab]');if(tab){go(tab.dataset.tab);return}
+  const ch=e.target.closest('[data-chip]');if(ch){chip=ch.dataset.chip;renderExplore();return}
+  const idea=e.target.closest('[data-idea]');if(idea){$('#gtopic').value=idea.dataset.idea;return}
+});
+document.addEventListener('keydown',e=>{
+  if(!$('#sv').classList.contains('hide')){if(e.key==='ArrowRight')nextF();if(e.key==='ArrowLeft')prevF();if(e.key==='Escape')closeStory();return}
+  if(e.key==='Escape')closeSheet();
+  const post=document.activeElement?.closest?.('.post');
+  if(post&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const sl=post.querySelector('.slides');sl.scrollBy({left:(e.key==='ArrowRight'?1:-1)*sl.clientWidth,behavior:'smooth'})}
+});
+
+/* tabs */
+function go(t){
+  ['home','explore','create','reels','profile'].forEach(x=>$('#'+x).classList.toggle('hide',x!==t));
+  document.querySelectorAll('.bnav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  if(t==='explore')renderExplore();
+  if(t==='profile')renderProfile();
+  if(t==='reels'&&!$('#reelbox').children.length)renderReels();
+  window.scrollTo(0,0);
+}
+
+/* stories */
+let si=0,fi=0,stT;
+function openStory(i){si=i;fi=0;$('#sv').classList.remove('hide');showF()}
+function showF(){
+  const s=S[si],k=T[s.t];
+  $('#svbox').style.background=k.c;$('#svav').textContent=ini(k.n);$('#svn').textContent=k.h;
+  $('#pb').innerHTML=s.f.map((_,j)=>`<i class="${j<fi?'done':j===fi?'run':''}"><b></b></i>`).join('');
+  $('#svt').innerHTML=`<small>${esc(k.n)} · ${fi+1} of ${s.f.length}</small>${esc(s.f[fi])}`;
+  clearTimeout(stT);stT=setTimeout(nextF,7000);
+}
+function nextF(){const s=S[si];if(fi<s.f.length-1){fi++;showF()}else{markSeen();if(si<S.length-1){si++;fi=0;showF()}else closeStory()}}
+function prevF(){if(fi>0){fi--;showF()}else if(si>0){si--;fi=0;showF()}}
+function markSeen(){const t=S[si].t;if(!st.seen.includes(t)){st.seen.push(t);touch()}}
+function closeStory(){clearTimeout(stT);markSeen();$('#sv').classList.add('hide');renderStories()}
+$('#svx').onclick=closeStory;$('#svnx').onclick=nextF;$('#svp').onclick=prevF;
+
+/* sheets */
+function closeSheet(){$('#sh').classList.add('hide')}
+$('#sh').addEventListener('click',e=>{if(e.target.id==='sh')closeSheet()});
+function openNote(id){
+  const p=all().find(x=>x.id===id);
+  $('#shbox').innerHTML=`<h3>Note on: ${esc(p.title)}</h3><textarea id="ntxt" placeholder="Add your own mnemonic, a case you saw, a textbook page"></textarea><div class="row"><button class="btn ghost" id="ncan">Cancel</button><button class="btn" id="nsave">Save note</button></div>`;
+  $('#ntxt').value=st.notes[id]||'';
+  $('#sh').classList.remove('hide');$('#ntxt').focus();
+  $('#ncan').onclick=closeSheet;
+  $('#nsave').onclick=()=>{const v=$('#ntxt').value.trim();if(v)st.notes[id]=v;else delete st.notes[id];touch();closeSheet();rerenderPost(id);toast('Note saved')};
+}
+function openPost(id){
+  const p=all().find(x=>x.id===id);if(!p)return;
+  $('#shbox').innerHTML=postHTML(p)+'<button class="btn ghost" id="pclose">Close</button>';
+  $('#sh').classList.remove('hide');$('#pclose').onclick=closeSheet;
+}
+
+/* explore */
+let chip='all';
+function renderExplore(){
+  const keys=Object.keys(T).filter(k=>all().some(p=>p.t===k));
+  $('#chips').innerHTML=[['all','All']].concat(keys.map(k=>[k,T[k].n])).map(([k,n])=>`<button class="chip ${chip===k?'on':''}" data-chip="${k}">${esc(n)}</button>`).join('');
+  const q=$('#q').value.trim().toLowerCase();
+  const list=all().filter(p=>(chip==='all'||p.t===chip)&&(!q||(p.title+' '+p.cap+' '+(p.tags||'')+' '+p.s.flat().join(' ')).toLowerCase().includes(q)));
+  $('#grid').innerHTML=list.length?list.map(p=>`<button class="tile" style="background:${top(p.t).c}" data-open="${esc(p.id)}"><small>${esc(top(p.t).n)}</small>${esc(p.title)}</button>`).join(''):'<div class="empty" style="grid-column:1/-1">Nothing yet. Try the + tab to make a post on it.</div>';
+}
+$('#q').addEventListener('input',renderExplore);
+
+/* reels */
+function renderReels(){
+  const order=[...R.keys()].sort((a,b)=>(st.rk[b]==='m'?1:0)-(st.rk[a]==='m'?1:0)||Math.random()-.5);
+  $('#reelbox').innerHTML=order.map(i=>{const r=R[i],k=T[r.t];return `<div class="reel" style="background:${k.c}" data-r="${i}"><span class="score">${esc(k.n)}</span><span class="k">Flashcard${st.rk[i]==='m'?' · missed last time':''}</span><h3>${esc(r.q)}</h3><button class="tap">Tap to reveal</button><div class="ans hide">${esc(r.a)}</div><div class="rb hide"><button class="miss">Missed it</button><button class="got">Knew it</button></div><div class="done hide"></div></div>`}).join('')+`<div class="reel" style="background:#2b2d42"><h3>End of reels</h3><p>Missed cards come back first next time.</p><button class="btn" id="again">Shuffle again</button></div>`;
+}
+$('#reelbox').addEventListener('click',e=>{
+  const rl=e.target.closest('.reel');if(!rl)return;
+  if(e.target.id==='again'){renderReels();$('#reelbox').scrollTo(0,0);return}
+  if(e.target.closest('.tap')){rl.querySelector('.tap').classList.add('hide');rl.querySelector('.ans').classList.remove('hide');rl.querySelector('.rb').classList.remove('hide');return}
+  const g=e.target.closest('.got'),m=e.target.closest('.miss');
+  if(g||m){const i=rl.dataset.r;st.rk[i]=g?'k':'m';g?st.known++:st.missed++;touch();rl.querySelector('.rb').classList.add('hide');const d=rl.querySelector('.done');d.textContent=g?'Nice. Swipe up for the next one.':'Marked. It will come back first next time.';d.classList.remove('hide');setTimeout(()=>{const nx=rl.nextElementSibling;if(nx)nx.scrollIntoView({behavior:'smooth'})},700)}
+});
+
+/* profile */
+let ptab='saved';
+function renderProfile(){
+  const tot=st.known+st.missed;
+  $('#sM').textContent=st.liked.length;$('#sS').textContent=st.saved.length;$('#sR').textContent=tot?Math.round(st.known*100/tot)+'%':'–';
+  $('#bars').innerHTML=Object.keys(T).filter(k=>all().some(p=>p.t===k)).map(k=>{const ps=all().filter(p=>p.t===k),d=ps.filter(p=>st.liked.includes(p.id)).length,pc=Math.round(d*100/ps.length);return `<div class="bar"><span>${esc(T[k].n)}</span><div><i style="width:${pc}%;background:${T[k].c}"></i></div><span>${d}/${ps.length}</span></div>`}).join('');
+  ['saved','mine','notes'].forEach(x=>$('#t'+x[0].toUpperCase()+x.slice(1)).classList.toggle('on',ptab===x));
+  let list=ptab==='saved'?all().filter(p=>st.saved.includes(p.id)):ptab==='mine'?st.gen:all().filter(p=>st.notes[p.id]);
+  if(ptab==='notes'){$('#pgrid').innerHTML=list.length?'<div class="pad">'+list.map(p=>`<button class="mynote" style="display:block;width:100%;text-align:left;margin-bottom:8px" data-open="${esc(p.id)}"><small>${esc(p.title)}</small>${esc(st.notes[p.id])}</button>`).join('')+'</div>':'<div class="empty">Tap the speech bubble on a post to add a note.</div>';return}
+  $('#pgrid').innerHTML=list.length?'<div class="grid">'+list.map(p=>`<button class="tile" style="background:${top(p.t).c}" data-open="${esc(p.id)}"><small>${esc(top(p.t).n)}</small>${esc(p.title)}</button>`).join('')+'</div>':`<div class="empty">${ptab==='saved'?'Tap the bookmark on a post to save it here.':'Posts you make with the + tab show up here.'}</div>`;
+}
+$('#tSaved').onclick=()=>{ptab='saved';renderProfile()};
+$('#tMine').onclick=()=>{ptab='mine';renderProfile()};
+$('#tNotes').onclick=()=>{ptab='notes';renderProfile()};
+$('#reset').onclick=()=>{
+  $('#shbox').innerHTML=`<h3>Reset progress?</h3><p>This clears mastered posts, saves, notes, streak and reel scores. Your own posts stay.</p><div class="row"><button class="btn ghost" id="rc">Cancel</button><button class="btn" id="ry">Reset</button></div>`;
+  $('#sh').classList.remove('hide');$('#rc').onclick=closeSheet;
+  $('#ry').onclick=()=>{st={...st,liked:[],saved:[],notes:{},seen:[],known:0,missed:0,rk:{},streak:0,last:''};persist();closeSheet();renderAll();renderProfile();toast('Progress reset')};
+};
+
+/* create with Claude */
+const IDEAS=['Approach to hyponatremia','Pulmonary hypertension drugs','CML and TKIs','Myeloma CRAB and treatment','Approach to pancytopenia','Antiphospholipid syndrome','Pheochromocytoma workup','Cushing syndrome tests'];
+$('#ideas').innerHTML=IDEAS.map(i=>`<button class="chip" data-idea="${esc(i)}">${esc(i)}</button>`).join('');
+let sample=null;
+$('#gbtn').onclick=async()=>{
+  const topic=$('#gtopic').value.trim();
+  if(!topic){$('#gstat').textContent='Type a topic first.';return}
+  if(!sample){try{sample=await window.claude?.use('sample')}catch(e){}}
+  if(!sample){$('#gstat').textContent='Making posts needs Claude, which is not available in this view. Open the app from claude.ai while signed in.';return}
+  const b=$('#gbtn');b.disabled=true;b.textContent='Writing your post…';$('#gstat').textContent='';
+  const prompt=`You write high-yield internal medicine revision posts for a medicine postgraduate preparing for INICET and NEET SS super-speciality exams. Topic: "${topic}".
+Return only JSON: {"t": one of ["cardio","neuro","nephro","heme","endo","id","pulm","gi","rheum","misc"], "title": short title under 45 characters, "slides": 3 to 5 items of {"h": heading under 40 characters, "b": body under 220 characters, may use \\n line breaks}, "cap": one-line exam pearl under 120 characters, "tags": 2 or 3 hashtags in one string}.
+Be accurate and current (follow latest major guidelines), crisp, numbers where they matter, no fluff. If unsure of a figure, leave it out.`;
+  try{
+    const v=await sample.json(prompt,{modelTier:'complex'});
+    if(!v||!v.title||!Array.isArray(v.slides)||!v.slides.length)throw new Error('bad');
+    const p={id:'g'+Date.now(),mine:true,t:T[v.t]?v.t:'misc',title:String(v.title).slice(0,80),s:v.slides.slice(0,6).map(x=>[String(x.h||'').slice(0,80),String(x.b||'').slice(0,400)]),cap:String(v.cap||'').slice(0,200),tags:String(v.tags||'').slice(0,80)};
+    st.gen=[p,...st.gen].slice(0,60);touch();renderFeed();$('#gtopic').value='';
+    go('home');toast('Posted to your feed');
+  }catch(e){
+    $('#gstat').textContent=e&&e.code==='rate_limited'?'Too many requests right now. Try again in a minute.':e&&e.code==='not_granted'?'Permission to ask Claude was declined.':'Could not make that post. Try rewording the topic.';
+  }
+  b.disabled=false;b.textContent='Create post';
+};
+
+function renderAll(){renderStories();renderFeed();head()}
+renderAll();
+
+/* sync across devices */
+(async()=>{
+  try{
+    const db=await window.claude?.use('db'),u=await window.claude?.use('user');
+    if(!db||!u)return;
+    const id=await u.id();if(!id)return;
+    ref=db.doc('data/users/'+id+'/state');
+    const snap=await ref.get();
+    if(snap.exists){const d=JSON.parse(JSON.stringify(snap.data()));Object.assign(st,d);try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}ready=true;renderAll()}
+    else if(!snap.metadata||!snap.metadata.fromCache){ready=true;flush()}
+  }catch(e){}
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rounds</title>
 <meta name="claude:search" content="Rounds is a social-feed style study app for internal medicine revision. Scroll a feed of swipeable high-yield carousel posts, tap topic stories for rapid-fire facts, flip through full-screen flashcard reels, save posts, write notes, and ask Claude to make new posts on any topic. It looks like a photo-sharing app, with bold coloured slides for each specialty.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rounds">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -30,7 +37,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 .pill{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:var(--card);padding:6px 12px;border-radius:99px}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
 </style>
-<header><div class="logo">Rounds<b>.</b></div><div class="pill"><i></i><span id="streak">0 day streak</span></div></header>
+<header><div class="logo">Rounds<b>.</b></div><div style="display:flex;gap:8px"><button class="pill hide" id="inst">Install</button><div class="pill"><i></i><span id="streak">0 day streak</span></div></div></header>
 
 <!-- HOME -->
 <section id="home">
@@ -552,6 +559,14 @@ Be accurate and current (follow latest major guidelines), crisp, numbers where t
 
 function renderAll(){renderStories();renderFeed();head()}
 renderAll();
+
+/* installable app (works on GitHub Pages; ignored where service workers are blocked) */
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai')&&!location.hostname.includes('claudeusercontent'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+
+let dip=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('#inst').classList.remove('hide')});
+$('#inst').onclick=async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice}catch(e){}dip=null;$('#inst').classList.add('hide')};
+addEventListener('appinstalled',()=>{$('#inst').classList.add('hide');toast('Rounds installed')});
 
 /* daily posts from posts.json */
 const iso=d=>{const [y,m,dd]=String(d).split('-').map(Number);return dstr(new Date(y,m-1,dd))};

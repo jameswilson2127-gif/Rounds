@@ -1,34 +1,131 @@
 {
-  "updated": "2026-12-17",
-  "posts": [
-    {"id":"d20261217-1","day":"2026-12-17","t":"heme","title":"CML: know your TKIs","s":[
-      ["Imatinib","First generation. Fluid retention, muscle cramps."],
-      ["Dasatinib","Pleural effusion, platelet dysfunction, pulmonary hypertension."],
-      ["Nilotinib","QT prolongation, hyperglycaemia, arterial occlusive events.\nTake on an empty stomach."],
-      ["T315I mutation","Resistant to imatinib, dasatinib, nilotinib and bosutinib.\nUse ponatinib or asciminib."]],
-     "cap":"Exam favourite: the one TKI-resistant mutation is T315I, the gatekeeper.","tags":"#CML #TKI"},
-    {"id":"d20261217-2","day":"2026-12-17","t":"endo","title":"Cushing syndrome: test in order","s":[
-      ["1. Confirm excess cortisol","Two of three abnormal:\n1 mg overnight dexamethasone test (cortisol above 1.8 µg/dL)\nLate-night salivary cortisol\n24 h urinary free cortisol"],
-      ["2. Plasma ACTH","Low: adrenal source, image the adrenals.\nNormal or high: ACTH-dependent."],
-      ["3. Pituitary or ectopic?","Pituitary MRI, high-dose dexamethasone, CRH test.\nBIPSS is the gold standard when unclear."]],
-     "cap":"Never image before you have biochemical proof: incidentalomas mislead.","tags":"#Cushing #adrenal"},
-    {"id":"d20261217-3","day":"2026-12-17","t":"nephro","title":"Hyponatraemia in three steps","s":[
-      ["1. Serum osmolality","Hypotonic (below 275) is true hyponatraemia. Normal or high: pseudo or hyperglycaemia."],
-      ["2. Urine osmolality","Below 100: primary polydipsia, low solute intake (beer potomania).\nAbove 100: ADH is acting."],
-      ["3. Urine sodium","Below 30: low effective volume.\nAbove 30: SIADH, diuretics, adrenal insufficiency, hypothyroidism."],
-      ["Severe symptoms","3% saline 150 mL over 20 min, up to three times.\nAim for a 5 mEq/L rise, then limit to 10 in 24 h (8 if high risk)."]],
-     "cap":"Fast correction of chronic hyponatraemia risks osmotic demyelination.","tags":"#sodium #electrolytes"},
-    {"id":"d20261217-4","day":"2026-12-17","t":"pulm","title":"PAH drug classes","s":[
-      ["Endothelin receptor antagonists","Bosentan, ambrisentan, macitentan.\nTeratogenic. Bosentan: hepatotoxic."],
-      ["Nitric oxide pathway","PDE5 inhibitors: sildenafil, tadalafil.\nsGC stimulator: riociguat (also for CTEPH).\nNever combine riociguat with a PDE5 inhibitor."],
-      ["Prostacyclin pathway","Epoprostenol, treprostinil, oral selexipag."],
-      ["Newer","Sotatercept, an activin signalling inhibitor, added to background therapy.\nVasoreactive responders: high-dose calcium channel blocker."]],
-     "cap":"Only vasoreactive responders get CCBs, and they are a minority.","tags":"#PAH #pulmonology"}
-  ],
-  "reels": [
-    {"t":"heme","q":"Which TKIs work against the T315I mutation in CML?","a":"Ponatinib and asciminib."},
-    {"t":"endo","q":"Gold standard to separate pituitary from ectopic ACTH?","a":"Bilateral inferior petrosal sinus sampling (BIPSS)."},
-    {"t":"pulm","q":"Which PAH drug must never be combined with sildenafil?","a":"Riociguat (risk of hypotension)."},
-    {"t":"nephro","q":"Hyponatraemia with urine osmolality below 100 mOsm/kg suggests?","a":"Primary polydipsia or low solute intake (beer potomania)."}
-  ]
+ "updated": "2026-12-17",
+ "posts": [
+  {
+   "id": "d20261217-1",
+   "day": "2026-12-17",
+   "t": "heme",
+   "title": "CML: know your TKIs",
+   "s": [
+    [
+     "Imatinib",
+     "First generation. Fluid retention, muscle cramps."
+    ],
+    [
+     "Dasatinib",
+     "Pleural effusion, platelet dysfunction, pulmonary hypertension."
+    ],
+    [
+     "Nilotinib",
+     "QT prolongation, hyperglycaemia, arterial occlusive events.\nTake on an empty stomach."
+    ],
+    [
+     "T315I mutation",
+     "Resistant to imatinib, dasatinib, nilotinib and bosutinib.\nUse ponatinib or asciminib."
+    ]
+   ],
+   "cap": "Exam favourite: the one TKI-resistant mutation is T315I, the gatekeeper.",
+   "tags": "#CML #TKI",
+   "src": "NCCN Guidelines: CML; Harrison's Principles of Internal Medicine, 22nd ed."
+  },
+  {
+   "id": "d20261217-2",
+   "day": "2026-12-17",
+   "t": "endo",
+   "title": "Cushing syndrome: test in order",
+   "s": [
+    [
+     "1. Confirm excess cortisol",
+     "Two of three abnormal:\n1 mg overnight dexamethasone test (cortisol above 1.8 µg/dL)\nLate-night salivary cortisol\n24 h urinary free cortisol"
+    ],
+    [
+     "2. Plasma ACTH",
+     "Low: adrenal source, image the adrenals.\nNormal or high: ACTH-dependent."
+    ],
+    [
+     "3. Pituitary or ectopic?",
+     "Pituitary MRI, high-dose dexamethasone, CRH test.\nBIPSS is the gold standard when unclear."
+    ]
+   ],
+   "cap": "Never image before you have biochemical proof: incidentalomas mislead.",
+   "tags": "#Cushing #adrenal",
+   "src": "Endocrine Society guideline on diagnosis of Cushing syndrome; Williams Textbook of Endocrinology"
+  },
+  {
+   "id": "d20261217-3",
+   "day": "2026-12-17",
+   "t": "nephro",
+   "title": "Hyponatraemia in three steps",
+   "s": [
+    [
+     "1. Serum osmolality",
+     "Hypotonic (below 275) is true hyponatraemia. Normal or high: pseudo or hyperglycaemia."
+    ],
+    [
+     "2. Urine osmolality",
+     "Below 100: primary polydipsia, low solute intake (beer potomania).\nAbove 100: ADH is acting."
+    ],
+    [
+     "3. Urine sodium",
+     "Below 30: low effective volume.\nAbove 30: SIADH, diuretics, adrenal insufficiency, hypothyroidism."
+    ],
+    [
+     "Severe symptoms",
+     "3% saline 150 mL over 20 min, up to three times.\nAim for a 5 mEq/L rise, then limit to 10 in 24 h (8 if high risk)."
+    ]
+   ],
+   "cap": "Fast correction of chronic hyponatraemia risks osmotic demyelination.",
+   "tags": "#sodium #electrolytes",
+   "src": "European clinical practice guideline on hyponatraemia (ESE/ESICM/ERBP); Harrison's 22nd ed."
+  },
+  {
+   "id": "d20261217-4",
+   "day": "2026-12-17",
+   "t": "pulm",
+   "title": "PAH drug classes",
+   "s": [
+    [
+     "Endothelin receptor antagonists",
+     "Bosentan, ambrisentan, macitentan.\nTeratogenic. Bosentan: hepatotoxic."
+    ],
+    [
+     "Nitric oxide pathway",
+     "PDE5 inhibitors: sildenafil, tadalafil.\nsGC stimulator: riociguat (also for CTEPH).\nNever combine riociguat with a PDE5 inhibitor."
+    ],
+    [
+     "Prostacyclin pathway",
+     "Epoprostenol, treprostinil, oral selexipag."
+    ],
+    [
+     "Newer",
+     "Sotatercept, an activin signalling inhibitor, added to background therapy.\nVasoreactive responders: high-dose calcium channel blocker."
+    ]
+   ],
+   "cap": "Only vasoreactive responders get CCBs, and they are a minority.",
+   "tags": "#PAH #pulmonology",
+   "src": "2022 ESC/ERS Guidelines for pulmonary hypertension; FDA label for sotatercept (2024)"
+  }
+ ],
+ "reels": [
+  {
+   "t": "heme",
+   "q": "Which TKIs work against the T315I mutation in CML?",
+   "a": "Ponatinib and asciminib."
+  },
+  {
+   "t": "endo",
+   "q": "Gold standard to separate pituitary from ectopic ACTH?",
+   "a": "Bilateral inferior petrosal sinus sampling (BIPSS)."
+  },
+  {
+   "t": "pulm",
+   "q": "Which PAH drug must never be combined with sildenafil?",
+   "a": "Riociguat (risk of hypotension)."
+  },
+  {
+   "t": "nephro",
+   "q": "Hyponatraemia with urine osmolality below 100 mOsm/kg suggests?",
+   "a": "Primary polydipsia or low solute intake (beer potomania)."
+  }
+ ]
 }

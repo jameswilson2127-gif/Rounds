@@ -71,6 +71,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 .meta .lk{font-weight:700}
 .cap b{margin-right:6px}
 .tags{color:#3a6fd8}
+.src{font-size:12px;color:var(--mute);margin-top:4px}
 .mynote{margin-top:6px;background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
 .mynote small{display:block;color:var(--mute);font-size:12px;font-weight:700}
 .empty{padding:40px 24px;text-align:center;color:var(--mute)}
@@ -379,7 +380,7 @@ function postHTML(p){
 <div class="ph"><div class="av" style="background:${k.c}">${esc(ini(k.h))}</div><div><b>${esc(k.h)}</b><small>${esc(k.n)}${p.mine?' · made by you':''}${p.day?(p.day===dstr(new Date())?' · new today':' · '+esc(p.day)):''}</small></div></div>
 <div class="car"><div class="slides">${slides}</div><button class="nav l" data-act="prev" aria-label="Previous slide">${IC.l}</button><button class="nav r" data-act="next" aria-label="Next slide">${IC.r}</button><div class="pop"><svg width="110" height="110" viewBox="0 0 24 24" fill="#fff"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.9 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.3 0 5.6 3.3 4.4 6.7C19.5 15.4 12 20 12 20z"/></svg></div></div>
 <div class="acts"><button data-act="like" class="${lk?'on-like':''}" aria-label="Mark as mastered">${IC.heart}</button><button data-act="note" aria-label="Write a note">${IC.note}</button><button data-act="share" aria-label="Copy post text">${IC.share}</button><div class="dots">${Array.from({length:n},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button data-act="save" class="${sv?'on-save':''}" aria-label="Save">${IC.save}</button></div>
-<div class="meta"><div class="lk">${lk?'Mastered':'Double-tap a slide when you know it'}</div><div class="cap"><b>${esc(k.h)}</b>${esc(p.cap)} <span class="tags">${esc(p.tags||'')}</span></div>${nt?`<div class="mynote"><small>Your note</small>${esc(nt)}</div>`:''}</div>
+<div class="meta"><div class="lk">${lk?'Mastered':'Double-tap a slide when you know it'}</div><div class="cap"><b>${esc(k.h)}</b>${esc(p.cap)} <span class="tags">${esc(p.tags||'')}</span></div>${p.src?`<div class="src">Source: ${esc(p.src)}</div>`:''}${nt?`<div class="mynote"><small>Your note</small>${esc(nt)}</div>`:''}</div>
 </article>`;
 }
 function renderStories(){
@@ -557,7 +558,7 @@ const iso=d=>{const [y,m,dd]=String(d).split('-').map(Number);return dstr(new Da
 fetch('posts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j)return;
   const ok=p=>p&&p.id&&p.title&&Array.isArray(p.s);
-  DP=(j.posts||[]).filter(ok).map(p=>({id:String(p.id),t:T[p.t]?p.t:'misc',title:String(p.title),s:p.s.map(x=>[String(x[0]),String(x[1])]),cap:String(p.cap||''),tags:String(p.tags||''),day:p.day?iso(p.day):''})).sort((a,b)=>String(b.id).localeCompare(String(a.id)));
+  DP=(j.posts||[]).filter(ok).map(p=>({id:String(p.id),t:T[p.t]?p.t:'misc',title:String(p.title),s:p.s.map(x=>[String(x[0]),String(x[1])]),cap:String(p.cap||''),tags:String(p.tags||''),src:String(p.src||''),day:p.day?iso(p.day):''})).sort((a,b)=>String(b.id).localeCompare(String(a.id)));
   (j.reels||[]).forEach(r=>{if(r&&r.q&&r.a)R.push({t:T[r.t]?r.t:'misc',q:String(r.q),a:String(r.a)})});
   renderFeed();$('#reelbox').innerHTML='';
 }).catch(()=>{});

@@ -85,6 +85,8 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 .ex b{display:block;font-size:13px;margin-bottom:2px}
 .ext{white-space:pre-line}.ext.clip{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .more{color:var(--mute);font-weight:700;font-size:14px;min-height:32px}
+.due{background:var(--acc);color:#fff;border-radius:6px;padding:1px 7px;font-size:12px;margin-right:4px}
+.forgot{display:inline-block;color:var(--acc);font-weight:700;font-size:13px;min-height:32px;margin-left:4px}
 .src{font-size:12px;color:var(--mute);margin-top:4px}
 .mynote{margin-top:6px;background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
 .mynote small{display:block;color:var(--mute);font-size:12px;font-weight:700}
@@ -171,7 +173,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 .tabh button.on{color:var(--ink);border-color:var(--ink)}
 </style>
 <div class="prof"><div class="big">R</div><div class="stats"><div><b id="sM">0</b><small>mastered</small></div><div><b id="sS">0</b><small>saved</small></div><div><b id="sR">0%</b><small>reel accuracy</small></div></div></div>
-<div class="bio"><b>Your revision</b> · <span id="revd">0</span> posts today<br>Heart a post when you know it cold. Save the ones to come back to.</div>
+<div class="bio"><b>Your revision</b> · <span id="revd">0</span> posts today · <span id="dueN">0</span> revisions due<br>Heart a post when you know it cold. It leaves your feed and returns after 1, 3, 7, 14, 30, 60 and 120 days for revision.</div>
 <div class="bars" id="bars"></div>
 <div class="tabh"><button id="tSaved" class="on">Saved</button><button id="tMine">Your posts</button><button id="tNotes">Notes</button></div>
 <div id="pgrid"></div>
@@ -344,7 +346,7 @@ const R=[
 {t:'rheum',q:'Most specific antibody for rheumatoid arthritis?',a:'Anti-CCP.'}
 ];
 
-let st={liked:[],saved:[],notes:{},seen:[],known:0,missed:0,rk:{},streak:0,last:'',gen:[]};
+let st={sr:{},liked:[],saved:[],notes:{},seen:[],known:0,missed:0,rk:{},streak:0,last:'',gen:[]};
 const KEY='rounds-v1';
 try{const l=localStorage.getItem(KEY);if(l)Object.assign(st,JSON.parse(l))}catch(e){}
 const $=s=>document.querySelector(s);
@@ -353,6 +355,28 @@ const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const ini=s=>s.split(/[\s.-]/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const all=()=>[...st.gen,...DP,...P];
 const top=k=>T[k]||T.misc;
+/* spaced revision: gaps in days after each successful revision */
+const IV=[1,3,7,14,30,60,120];
+const dnum=(d=new Date())=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return dnum(d)};
+const daysTo=x=>{const y=Math.floor(x/10000),m=Math.floor(x/100)%100,d=x%100;return Math.round((new Date(y,m-1,d)-new Date(new Date().toDateString()))/864e5)};
+const isDue=id=>!!st.sr[id]&&st.sr[id].due<=dnum();
+const isM=id=>!!st.sr[id]&&!isDue(id);
+const syncL=()=>{st.liked=Object.keys(st.sr)};
+const when=n=>n<=0?'today':n===1?'tomorrow':'in '+n+' days';
+function migrate(){st.sr=st.sr||{};(st.liked||[]).forEach(id=>{if(!st.sr[id])st.sr[id]={lvl:0,due:plus(1)}});syncL()}
+migrate();
+/* feed order: unmastered posts, with due revisions mixed in; mastered-and-not-due posts stay out */
+function feedList(){
+  const a=all(),fresh=a.filter(p=>!st.sr[p.id]),due=a.filter(p=>isDue(p.id)).sort((x,y)=>st.sr[x.id].due-st.sr[y.id].due);
+  const out=[];let i=0,j=0;
+  while(i<fresh.length||j<due.length){
+    if(i<fresh.length)out.push(fresh[i++]);
+    if(i<fresh.length)out.push(fresh[i++]);
+    if(j<due.length)out.push(due[j++]);
+  }
+  return out;
+}
 
 let ref=null,ready=false,busy=false,again=false,tm;
 function persist(){
@@ -389,7 +413,7 @@ r:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentCo
 };
 
 function postHTML(p){
-  const k=top(p.t),lk=st.liked.includes(p.id),sv=st.saved.includes(p.id),nt=st.notes[p.id];
+  const k=top(p.t),lk=isM(p.id),du=isDue(p.id),sr=st.sr[p.id],sv=st.saved.includes(p.id),nt=st.notes[p.id];
   const cover=`<div class="slide" style="background:${k.c}"><span class="k">${esc(k.n)}</span><h3>${esc(p.hook||p.title)}</h3>${p.hook?`<p class="sub">${esc(p.title)}</p>`:''}<p class="sw">Swipe</p></div>`;
   const parts=[];
   if(p.ctx)parts.push(['Quick refresher',p.ctx]);
@@ -402,21 +426,21 @@ function postHTML(p){
 <div class="ph"><div class="av" style="background:${k.c}">${esc(ini(k.h))}</div><div><b>${esc(k.h)}</b><small>${esc(k.n)}${p.mine?' · made by you':''}${p.day?(p.day===dstr(new Date())?' · new today':' · '+esc(p.day)):''}</small></div></div>
 <div class="car"><div class="slides">${slides}</div><button class="nav l" data-act="prev" aria-label="Previous slide">${IC.l}</button><button class="nav r" data-act="next" aria-label="Next slide">${IC.r}</button><div class="pop"><svg width="110" height="110" viewBox="0 0 24 24" fill="#fff"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.9 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.3 0 5.6 3.3 4.4 6.7C19.5 15.4 12 20 12 20z"/></svg></div></div>
 <div class="acts"><button data-act="like" class="${lk?'on-like':''}" aria-label="Mark as mastered">${IC.heart}</button><button data-act="note" aria-label="Write a note">${IC.note}</button><button data-act="share" aria-label="Copy post text">${IC.share}</button><div class="dots">${Array.from({length:n},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button data-act="save" class="${sv?'on-save':''}" aria-label="Save">${IC.save}</button></div>
-<div class="meta"><div class="lk">${lk?'Mastered':'Double-tap a slide when you know it'}</div>${ex}<div class="cap"><span class="tags">${esc(p.tags||'')}</span></div>${p.src?`<div class="src">Source: ${esc(p.src)}</div>`:''}${nt?`<div class="mynote"><small>Your note</small>${esc(nt)}</div>`:''}</div>
+<div class="meta"><div class="lk">${lk?`Mastered · next revision ${when(daysTo(sr.due))}`:du?`<span class="due">Revision due</span> Double-tap if you still know it <button class="forgot" data-act="forgot">I forgot this</button>`:'Double-tap a slide when you know it'}</div>${ex}<div class="cap"><span class="tags">${esc(p.tags||'')}</span></div>${p.src?`<div class="src">Source: ${esc(p.src)}</div>`:''}${nt?`<div class="mynote"><small>Your note</small>${esc(nt)}</div>`:''}</div>
 </article>`;
 }
 function renderStories(){
   $('#stories').innerHTML=S.map((s,i)=>{const k=T[s.t];return `<button class="st ${st.seen.includes(s.t)?'seen':''}" data-story="${i}"><div class="ring"><div class="av" style="background:${k.c}">${esc(ini(k.n))}</div></div>${esc(k.n)}</button>`}).join('');
 }
 function renderFeed(){
-  const a=all();
-  $('#feed').innerHTML=a.length?a.map(postHTML).join('')+'<div class="empty" id="caught"><b>You\'re all caught up</b><br>Keep scrolling to revise older posts.</div><div id="more"></div><div id="sent" style="height:1px"></div>':'<div class="empty">No posts yet.</div>';
+  const a=feedList();
+  $('#feed').innerHTML=a.map(postHTML).join('')+'<div class="empty" id="caught"><b>You\'re all caught up</b><br>'+(a.length?'Keep scrolling to go over posts you haven\'t mastered yet.':'Everything is mastered. Posts come back here when their revision is due.')+'</div><div id="more"></div><div id="sent" style="height:1px"></div>';
   watch();
 }
 /* endless feed: refill with shuffled posts, mastered ones less often */
 let fill=0;
 function refill(){
-  const a=all().slice().sort(()=>Math.random()-.5).sort((x,y)=>(st.liked.includes(x.id)?1:0)-(st.liked.includes(y.id)?1:0));
+  const a=feedList().slice().sort(()=>Math.random()-.5);if(!a.length)return;
   const box=$('#more');if(!box)return;
   box.insertAdjacentHTML('beforeend',a.slice(0,6).map(postHTML).join(''));fill++;watch();
 }
@@ -447,11 +471,13 @@ function dots(post){
 document.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.classList.contains('slides'))dots(t.closest('.post'))},true);
 
 function like(id,force){
-  const has=st.liked.includes(id);
-  if(has&&force)return;
-  st.liked=has?st.liked.filter(x=>x!==id):[...st.liked,id];
-  if(!has)touch();else persist();
-  rerenderPost(id);
+  if(isM(id)){
+    if(force)return;
+    delete st.sr[id];syncL();persist();rerenderPost(id);toast('Back in your feed');return;
+  }
+  const cur=st.sr[id],lvl=cur?Math.min(cur.lvl+1,IV.length-1):0;
+  st.sr[id]={lvl,due:plus(IV[lvl])};syncL();touch();rerenderPost(id);
+  toast((cur?'Revised. ':'Mastered. ')+'Back for revision '+when(IV[lvl]));
 }
 let lastTap=0;
 document.addEventListener('pointerup',e=>{
@@ -467,6 +493,7 @@ document.addEventListener('click',e=>{
     if(a==='prev'||a==='next'){const sl=post.querySelector('.slides');sl.scrollBy({left:(a==='next'?1:-1)*sl.clientWidth,behavior:'smooth'})}
     if(a==='more'){const t=post.querySelector('.ext');const c=t.classList.toggle('clip');b.textContent=c?'more':'less';return}
     if(a==='like')like(id);
+    if(a==='forgot'){delete st.sr[id];syncL();touch();rerenderPost(id);toast('No problem. It stays in your feed until you master it again.')}
     if(a==='save'){const h=st.saved.includes(id);st.saved=h?st.saved.filter(x=>x!==id):[...st.saved,id];persist();rerenderPost(id);toast(h?'Removed from saved':'Saved for later')}
     if(a==='note')openNote(id);
     if(a==='share'){const p=all().find(x=>x.id===id);const txt=p.title+'\n\n'+(p.ctx?p.ctx+'\n\n':'')+p.s.map(x=>x[0]+'\n'+x[1]).join('\n\n')+(p.ex?'\n\n'+p.ex:'');navigator.clipboard?.writeText(txt).then(()=>toast('Post text copied'),()=>toast('Could not copy'))}
@@ -556,7 +583,7 @@ $('#reelbox').addEventListener('click',e=>{
 let ptab='saved';
 function renderProfile(){
   const tot=st.known+st.missed;
-  $('#sM').textContent=st.liked.length;$('#revd').textContent=st.revDay===dstr(new Date())?(st.rev||0):0;$('#sS').textContent=st.saved.length;$('#sR').textContent=tot?Math.round(st.known*100/tot)+'%':'–';
+  syncL();$('#sM').textContent=st.liked.length;$('#dueN').textContent=all().filter(p=>isDue(p.id)).length;$('#revd').textContent=st.revDay===dstr(new Date())?(st.rev||0):0;$('#sS').textContent=st.saved.length;$('#sR').textContent=tot?Math.round(st.known*100/tot)+'%':'–';
   $('#bars').innerHTML=Object.keys(T).filter(k=>all().some(p=>p.t===k)).map(k=>{const ps=all().filter(p=>p.t===k),d=ps.filter(p=>st.liked.includes(p.id)).length,pc=Math.round(d*100/ps.length);return `<div class="bar"><span>${esc(T[k].n)}</span><div><i style="width:${pc}%;background:${T[k].c}"></i></div><span>${d}/${ps.length}</span></div>`}).join('');
   ['saved','mine','notes'].forEach(x=>$('#t'+x[0].toUpperCase()+x.slice(1)).classList.toggle('on',ptab===x));
   let list=ptab==='saved'?all().filter(p=>st.saved.includes(p.id)):ptab==='mine'?st.gen:all().filter(p=>st.notes[p.id]);
@@ -569,7 +596,7 @@ $('#tNotes').onclick=()=>{ptab='notes';renderProfile()};
 $('#reset').onclick=()=>{
   $('#shbox').innerHTML=`<h3>Reset progress?</h3><p>This clears mastered posts, saves, notes, streak and reel scores. Your own posts stay.</p><div class="row"><button class="btn ghost" id="rc">Cancel</button><button class="btn" id="ry">Reset</button></div>`;
   $('#sh').classList.remove('hide');$('#rc').onclick=closeSheet;
-  $('#ry').onclick=()=>{st={...st,liked:[],saved:[],notes:{},seen:[],known:0,missed:0,rk:{},streak:0,last:''};persist();closeSheet();renderAll();renderProfile();toast('Progress reset')};
+  $('#ry').onclick=()=>{st={...st,sr:{},liked:[],saved:[],notes:{},seen:[],known:0,missed:0,rk:{},streak:0,last:''};persist();closeSheet();renderAll();renderProfile();toast('Progress reset')};
 };
 
 /* create with Claude */
@@ -627,7 +654,7 @@ fetch('posts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
     const id=await u.id();if(!id)return;
     ref=db.doc('data/users/'+id+'/state');
     const snap=await ref.get();
-    if(snap.exists){const d=JSON.parse(JSON.stringify(snap.data()));Object.assign(st,d);try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}ready=true;renderAll()}
+    if(snap.exists){const d=JSON.parse(JSON.stringify(snap.data()));Object.assign(st,d);migrate();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}ready=true;renderAll()}
     else if(!snap.metadata||!snap.metadata.fromCache){ready=true;flush()}
   }catch(e){}
 })();

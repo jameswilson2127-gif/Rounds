@@ -1,6 +1,126 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "posts": [
+  {
+   "id": "d20261218-1",
+   "day": "2026-12-18",
+   "t": "cardio",
+   "title": "AF: who needs a blood thinner",
+   "hook": "AF patient, CHA2DS2-VA of 1. Anticoagulate or not?",
+   "ctx": "Atrial fibrillation: the atria quiver instead of squeeze, so blood sits still in the left atrial appendage and can clot.",
+   "s": [
+    [
+     "The new score: CHA2DS2-VA",
+     "2024 ESC dropped the 'Sc' (sex category).\nWomen and men are now scored the same way.\nHeart failure, high BP, age, diabetes, stroke, vascular disease."
+    ],
+    [
+     "Score 2 or more",
+     "Anticoagulation is recommended."
+    ],
+    [
+     "Score of 1",
+     "Anticoagulation should be considered.\nTalk it through with the patient."
+    ],
+    [
+     "Which drug?",
+     "DOACs (apixaban, rivaroxaban, edoxaban, dabigatran) are preferred over warfarin.\nExceptions: mechanical heart valves and mitral stenosis. Use warfarin there."
+    ]
+   ],
+   "cap": "CHA2DS2-VA 2 or more: anticoagulate. 1: consider it. Valve or mitral stenosis: warfarin, not a DOAC.",
+   "ex": "Why do clots form in AF? The atria stop squeezing properly. Blood pools in the left atrial appendage, a small pouch, like water in a stagnant pond. Still blood clots, and a clot that breaks off can travel to the brain.\n\nThe score adds up things that make clotting and stroke more likely. The more points, the more a blood thinner helps.\n\nIn 2024 the ESC removed sex from the score, so a woman with no other risk factor no longer gets a point just for being female.\n\nWhy not a DOAC with a mechanical valve or mitral stenosis? In these patients, warfarin is the drug with the proven track record, so it stays first choice.\n\nHAS-BLED (3 or more = high bleeding risk) is not a reason to stop the blood thinner. It flags patients to fix risks like uncontrolled BP and to review more often.",
+   "tags": "#AtrialFibrillation #Anticoagulation",
+   "src": "2024 ESC Guidelines for the management of atrial fibrillation (ACC key points summary); Harrison's Principles of Internal Medicine, 22nd ed."
+  },
+  {
+   "id": "d20261218-2",
+   "day": "2026-12-18",
+   "t": "neuro",
+   "title": "Status epilepticus: act at 5 minutes",
+   "hook": "Still seizing at 5 minutes. Why not wait for 30?",
+   "ctx": "Status epilepticus: a seizure that does not stop on its own, or repeated seizures without recovery in between.",
+   "s": [
+    [
+     "Why 5 minutes?",
+     "Most seizures stop within 5 minutes.\nOne lasting longer is likely to keep going.\nSo treat at 5, don't wait for 30."
+    ],
+    [
+     "Step 1: a benzodiazepine",
+     "IM midazolam, IV lorazepam or IV diazepam.\nIV lorazepam or diazepam can be repeated once at full dose."
+    ],
+    [
+     "Step 2: if still seizing",
+     "Load one of:\nLevetiracetam 60 mg/kg\nValproate 40 mg/kg\nFosphenytoin 20 mg PE/kg"
+    ],
+    [
+     "Which one is best?",
+     "ESETT trial: all three worked about equally.\nSeizures stopped in about 45 to 47% with each.\nPick by the patient: liver, heart, pregnancy."
+    ]
+   ],
+   "cap": "Seizure over 5 min: benzodiazepine first, then levetiracetam, valproate or fosphenytoin (all equal).",
+   "ex": "Old books said status epilepticus starts at 30 minutes. But most seizures stop within 5 minutes, and one that lasts longer usually keeps going. So guidelines treat at 5 minutes, before the brain gets hurt.\n\nWhy a benzodiazepine first? It boosts GABA, the brain's main brake, and it works within minutes.\n\nWhy do benzodiazepines fail if you wait? In a long seizure, the brain pulls its GABA receptors inside the cells. Fewer brakes on the surface means the drug has less to work on. That is why speed matters.\n\nThe second drug is a longer-acting brake. ESETT compared the three head to head and found no real winner, so choose by what suits the patient.",
+   "tags": "#StatusEpilepticus #Neurology",
+   "src": "American Epilepsy Society guideline on convulsive status epilepticus (Glauser et al., Epilepsy Curr 2016); ESETT (Kapur et al., NEJM 2019, NIH release); AES Treatments Committee review (Epilepsy Curr 2020)."
+  },
+  {
+   "id": "d20261218-3",
+   "day": "2026-12-18",
+   "t": "gi",
+   "title": "Acute pancreatitis: go easy on fluids",
+   "hook": "More fluid, better pancreas? One trial said no.",
+   "ctx": "Acute pancreatitis: the pancreas gets inflamed when its own digestive enzymes switch on early and attack it.",
+   "s": [
+    [
+     "Diagnosis: 2 of 3",
+     "1. Classic upper abdominal pain\n2. Lipase or amylase over 3 times normal\n3. Signs on imaging"
+    ],
+    [
+     "Fluids: moderate, not flooding",
+     "Use lactated Ringer's rather than normal saline.\nGive moderate fluids, plus extra boluses only if the patient looks dry."
+    ],
+    [
+     "The WATERFALL trial",
+     "Aggressive fluids: 20.5% fluid overload.\nModerate fluids: 6.3%.\nNo better outcome with more fluid. Stopped early."
+    ],
+    [
+     "Feed them",
+     "Mild cases: start eating within 24 to 48 hours as tolerated.\nNo routine antibiotics, even in severe cases."
+    ]
+   ],
+   "cap": "Pancreatitis: Ringer's lactate, moderate fluids, early feeding. More fluid adds overload, not benefit.",
+   "ex": "Why give fluids at all? The inflamed pancreas makes blood vessels leaky, so fluid seeps out of the circulation. The patient becomes dry inside, and the pancreas gets less blood.\n\nWhy not give lots? The leaking doesn't stop just because you pour more in. Extra fluid ends up in the lungs and tissues. WATERFALL showed this: aggressive fluid caused about three times more fluid overload and did not reduce severe disease.\n\nWhy feed early? Food keeps the gut lining healthy, so gut bacteria are less likely to leak into the blood. Old teaching to keep patients nil by mouth is out for mild cases.\n\nWhy no routine antibiotics? Most inflammation here is sterile. Antibiotics are for proven infection.",
+   "tags": "#Pancreatitis #Gastro",
+   "src": "ACG Guideline: Management of Acute Pancreatitis (Tenner et al., Am J Gastroenterol 2024); WATERFALL trial (de-Madaria et al., NEJM 2022) via ACG EBGI summary."
+  },
+  {
+   "id": "d20261218-4",
+   "day": "2026-12-18",
+   "t": "rheum",
+   "title": "Gout: treat to a target",
+   "hook": "Gout flare today. Start allopurinol now or wait?",
+   "ctx": "Gout: too much uric acid in the blood forms needle-shaped crystals in joints, which trigger sudden painful inflammation.",
+   "s": [
+    [
+     "Who needs urate-lowering?",
+     "2 or more flares a year\nTophi\nJoint damage on X-ray\nNot for high uric acid without symptoms."
+    ],
+    [
+     "The target",
+     "Serum urate 6 mg/dL or less.\nRaise the dose every 2 to 5 weeks until you get there."
+    ],
+    [
+     "Allopurinol: start low",
+     "First-line drug.\nStart at 100 mg a day or less, lower in CKD stage 3 or worse.\nACR advises HLA-B*5801 testing in high-risk groups first."
+    ],
+    [
+     "Start during a flare? Yes",
+     "ACR says it is fine to start during a flare.\nCover with colchicine or an NSAID for 3 to 6 months."
+    ]
+   ],
+   "cap": "Gout: allopurinol low and slow, aim for urate 6 or less, cover with colchicine or NSAID for 3 to 6 months.",
+   "ex": "Why a target? The higher the uric acid, the less of it can stay dissolved, so it turns into crystals. Keeping it at 6 or below lets old crystals slowly dissolve, like ice melting in a warm room.\n\nWhy do flares get worse when you start allopurinol? As urate falls, crystals loosen and shed from the joint lining. The immune system sees them and attacks. That is why colchicine or an NSAID cover is given for the first months.\n\nWhy start low? Starting high raises the risk of a severe allopurinol skin reaction. HLA-B*5801 carries a much higher risk of this, which is why ACR advises testing in groups where the gene is common, such as people of Southeast Asian descent.\n\nWhy is starting during a flare fine? It does not make the flare longer, as long as anti-inflammatory cover is given.",
+   "tags": "#Gout #Rheumatology",
+   "src": "2020 American College of Rheumatology Guideline for the Management of Gout (FitzGerald et al.; AAFP summary 2021); Harrison's Principles of Internal Medicine, 22nd ed."
+  },
   {
    "id": "d20261217-1",
    "day": "2026-12-17",
@@ -138,6 +258,26 @@
    "t": "nephro",
    "q": "Hyponatraemia with urine osmolality below 100 mOsm/kg suggests?",
    "a": "Primary polydipsia or low solute intake (beer potomania)."
+  },
+  {
+   "t": "cardio",
+   "q": "Which AF patients should get warfarin rather than a DOAC?",
+   "a": "Mechanical heart valves and mitral stenosis (2024 ESC)."
+  },
+  {
+   "t": "neuro",
+   "q": "ESETT compared which three second-line drugs in status epilepticus?",
+   "a": "Levetiracetam, fosphenytoin, valproate. All about equally effective (about 45 to 47%)."
+  },
+  {
+   "t": "gi",
+   "q": "In WATERFALL, what did aggressive fluids do in acute pancreatitis?",
+   "a": "More fluid overload (20.5% vs 6.3%), no better outcome. Use moderate fluids."
+  },
+  {
+   "t": "rheum",
+   "q": "Serum urate target on urate-lowering therapy in gout (ACR 2020)?",
+   "a": "6 mg/dL or less. Below this, crystals slowly dissolve."
   }
  ]
 }

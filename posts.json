@@ -1,6 +1,126 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "posts": [
+  {
+   "id": "d20261219-1",
+   "day": "2026-12-19",
+   "t": "id",
+   "title": "Severe malaria: artesunate first",
+   "hook": "Falciparum, confused, parasites 6%. What goes in the drip?",
+   "ctx": "Severe malaria: falciparum parasites clog small blood vessels, so organs like the brain and kidney start to fail.",
+   "s": [
+    [
+     "Drug of choice",
+     "IV artesunate, for all Plasmodium species.\nWHO replaced quinine with artesunate as first line."
+    ],
+    [
+     "The dose",
+     "2.4 mg/kg at 0, 12 and 24 hours.\nThen once a day until the patient can swallow.\nChildren under 20 kg: WHO uses 3 mg/kg."
+    ],
+    [
+     "Then switch to tablets",
+     "At least 24 hours of injections first (WHO).\nThen a full oral ACT course.\nNot half a course: the ACT clears the parasites left behind."
+    ],
+    [
+     "Watch the blood for 4 weeks",
+     "Late haemolysis can happen after artesunate.\nCDC: check a blood count weekly for up to 4 weeks.\nMore likely with high parasite counts."
+    ]
+   ],
+   "cap": "Severe malaria: IV artesunate 2.4 mg/kg at 0, 12, 24 h, then daily. Finish with a full oral ACT.",
+   "ex": "Why is artesunate better than quinine? It kills the young ring-stage parasites too. Quinine mainly hits older forms. Killing the young ones stops them growing into the sticky forms that block brain and kidney vessels. Parasites clear faster.\n\nThink of weeding a garden. Quinine pulls the big weeds. Artesunate also pulls the seedlings, so fewer grow back to cause trouble.\n\nWhy finish with tablets? Artesunate works fast but does not stay long in the body. The partner drug in an ACT lasts longer and mops up the last parasites, so the infection does not come back.\n\nWhy check blood weeks later? Artesunate makes the spleen clear infected red cells that were 'cleaned' of parasites. These cells die off later, so the haemoglobin can drop weeks after cure. High parasite counts mean more such cells, so higher risk.",
+   "tags": "#Malaria #Artesunate",
+   "src": "WHO Management of Severe Malaria handbook, 3rd ed. (2012); WHO artesunate dosing poster (MMV, based on WHO 2013); CDC Treatment of Severe Malaria (updated 2026)"
+  },
+  {
+   "id": "d20261219-2",
+   "day": "2026-12-19",
+   "t": "endo",
+   "title": "Primary aldosteronism: screen everyone",
+   "hook": "New BP patient, potassium normal. Check aldosterone anyway?",
+   "ctx": "Primary aldosteronism: the adrenal gland makes too much aldosterone on its own, so the body holds salt and BP rises.",
+   "s": [
+    [
+     "Who to screen",
+     "2025 Endocrine Society: everyone with high BP.\nOld 2016 advice was high-risk groups only.\nNormal potassium does not rule it out."
+    ],
+    [
+     "The test",
+     "Aldosterone, renin and potassium.\nWork out the aldosterone-to-renin ratio (ARR).\nHigh aldosterone with a low renin = suspicious."
+    ],
+    [
+     "Keep their BP pills",
+     "2025: you can screen while on most BP drugs.\nRead with care. Beta-blockers can give false positives.\nFix low potassium first: it lowers aldosterone."
+    ],
+    [
+     "Treat",
+     "One side (adenoma): remove that adrenal.\nBoth sides: an MRA. Spironolactone preferred.\nAdrenal vein sampling tells you which side."
+    ]
+   ],
+   "cap": "Every hypertensive gets aldosterone, renin and potassium. High aldosterone + low renin = think PA.",
+   "ex": "Why is renin low? Normally the kidney makes renin when it senses low BP or low salt. Renin then switches on aldosterone. In PA the adrenal makes aldosterone by itself. BP and salt are already high, so the kidney turns renin right down. High aldosterone with low renin is the giveaway.\n\nThink of a heater stuck on. The thermostat (renin) turns itself to zero, but the room keeps heating.\n\nWhy screen everyone? PA is common: about 5 to 14% of people with high BP, and up to about 30% in resistant hypertension. Most have normal potassium, so waiting for low potassium misses most cases.\n\nWhy does it matter? Too much aldosterone harms the heart and kidneys beyond the BP itself. A targeted fix (surgery or an MRA) works better than a pile of BP pills.\n\nSpironolactone is preferred because it is cheap and easy to get.",
+   "tags": "#PrimaryAldosteronism #Hypertension",
+   "src": "2025 Endocrine Society Clinical Practice Guideline on Primary Aldosteronism (Adler et al., JCEM 2025;110:2453); Cleveland Clinic J Med 2026 guideline review"
+  },
+  {
+   "id": "d20261219-3",
+   "day": "2026-12-19",
+   "t": "pulm",
+   "title": "COPD: the first inhaler",
+   "hook": "New COPD, breathless on stairs, no flare-ups. Which inhaler?",
+   "ctx": "COPD: long-term narrowing of the airways, mostly from smoke, that does not fully reverse.",
+   "s": [
+    [
+     "Sort into A, B or E",
+     "Look at two things: symptoms (mMRC or CAT) and flare-ups in the past year.\nE = has had exacerbations.\nA and B = none; B has more symptoms."
+    ],
+    [
+     "Group A",
+     "GOLD 2027: start a LAMA (long-acting antimuscarinic).\nIf not available or affordable: a short-acting bronchodilator."
+    ],
+    [
+     "Group B and E",
+     "Start LABA + LAMA together.\nIn E, add ICS (steroid) if blood eosinophils are 300 or more."
+    ],
+    [
+     "Still flaring on triple?",
+     "Eosinophils 300 or more:\nconsider mepolizumab, or dupilumab if chronic bronchitis (GOLD 2027)."
+    ]
+   ],
+   "cap": "COPD: A = LAMA, B = LABA+LAMA, E = LABA+LAMA, add ICS if eosinophils 300 or more.",
+   "ex": "Why bronchodilators first? In COPD the airways are narrow and floppy. Long-acting bronchodilators relax the muscle around them and keep them open all day. Two kinds (LABA and LAMA) work by different switches, so together they open the airways more than either alone.\n\nWhy do eosinophils decide the steroid? Eosinophils are white cells that drive allergic-type inflammation. Steroids calm exactly that kind. When blood eosinophils are high, the steroid cuts flare-ups. When they are low, it helps little and adds pneumonia risk.\n\nThink of eosinophils as a smoke detector. If it is beeping, the steroid is the fire extinguisher worth using.\n\nThe biologics block the same eosinophil-driven pathway, so they are kept for people who still flare on triple therapy with high eosinophils.",
+   "tags": "#COPD #GOLD",
+   "src": "GOLD 2027 Report (Nov 2026; Epocrates summary); GOLD 2026 Report (Univ. of Minnesota College of Pharmacy review)"
+  },
+  {
+   "id": "d20261219-4",
+   "day": "2026-12-19",
+   "t": "heme",
+   "title": "TTP: treat before the result",
+   "hook": "Low platelets, broken red cells, confused. Wait for ADAMTS13?",
+   "ctx": "TTP: an enzyme called ADAMTS13 is missing, so giant von Willebrand factor strings grab platelets and form clots in small vessels.",
+   "s": [
+    [
+     "The key test",
+     "ADAMTS13 activity below 10% = TTP.\nAbove 20% makes TTP unlikely.\nDraw the sample before plasma exchange or any blood product."
+    ],
+    [
+     "Do not wait",
+     "If TTP is likely, start plasma exchange and steroids now.\nScores like PLASMIC help judge how likely it is."
+    ],
+    [
+     "Add on",
+     "Consider caplacizumab early.\nGive rituximab early too: over 95% have antibodies against ADAMTS13."
+    ],
+    [
+     "What caplacizumab does",
+     "Blocks the A1 part of vWF, so platelets cannot stick.\nIt does not fix the missing enzyme."
+    ]
+   ],
+   "cap": "Suspect TTP: send ADAMTS13, then start plasma exchange + steroids at once. Below 10% confirms it.",
+   "ex": "Why do clots form? von Willebrand factor (vWF) is a sticky string that grabs platelets. ADAMTS13 is the scissors that cut it to a normal size. In immune TTP, antibodies block the scissors. Giant strings build up and trap platelets in small vessels of the brain, kidney and heart.\n\nWhy low platelets and broken red cells? Platelets are used up in the clots. Red cells are sliced as they squeeze past the strings, giving schistocytes.\n\nWhy plasma exchange? It removes the antibodies and the giant strings, and adds fresh scissors from donor plasma. Steroids and rituximab stop new antibodies being made.\n\nWhy not wait for the test? Without quick treatment, TTP is almost always fatal. The result can take days.\n\nCaplacizumab only stops platelets sticking. The enzyme is still low, so stopping it too early can cause a relapse.",
+   "tags": "#TTP #ADAMTS13",
+   "src": "ISTH 2020 guidelines for diagnosis and for treatment of TTP (Zheng et al., J Thromb Haemost 2020); Zheng, J Thromb Haemost 2021 review"
+  },
   {
    "id": "d20261218-1",
    "day": "2026-12-18",
@@ -278,6 +398,26 @@
    "t": "rheum",
    "q": "Serum urate target on urate-lowering therapy in gout (ACR 2020)?",
    "a": "6 mg/dL or less. Below this, crystals slowly dissolve."
+  },
+  {
+   "t": "id",
+   "q": "IV artesunate dose in severe malaria?",
+   "a": "2.4 mg/kg at 0, 12, 24 h, then daily. WHO: 3 mg/kg if under 20 kg. Finish with full oral ACT."
+  },
+  {
+   "t": "endo",
+   "q": "Who should be screened for primary aldosteronism (2025 Endocrine Society)?",
+   "a": "Everyone with hypertension: aldosterone, renin and potassium (ARR)."
+  },
+  {
+   "t": "pulm",
+   "q": "GOLD 2027: first inhaler for COPD group A?",
+   "a": "A LAMA. Short-acting bronchodilator only if a LAMA is not available."
+  },
+  {
+   "t": "heme",
+   "q": "ADAMTS13 level that confirms TTP (ISTH)?",
+   "a": "Below 10%. Above 20% makes TTP unlikely. Treat before the result if likely."
   }
  ]
 }

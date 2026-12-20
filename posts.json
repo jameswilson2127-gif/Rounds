@@ -1,6 +1,126 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "posts": [
+  {
+   "id": "d20261220-1",
+   "day": "2026-12-20",
+   "t": "nephro",
+   "title": "AKI: the KDIGO staging",
+   "hook": "Creatinine 1.0 to 1.4 in two days. Is that AKI already?",
+   "ctx": "Acute kidney injury (AKI) is a sudden drop in kidney function, seen as rising creatinine or falling urine.",
+   "s": [
+    [
+     "Three ways to call it AKI",
+     "Creatinine up by 0.3 mg/dL or more within 48 hours.\nOr creatinine 1.5 times baseline within 7 days.\nOr urine under 0.5 mL/kg/h for 6 hours."
+    ],
+    [
+     "Stage 1 and 2",
+     "Stage 1: creatinine 1.5 to 1.9 times baseline (or the 0.3 rise). Urine under 0.5 for 6 to 12 h.\nStage 2: 2.0 to 2.9 times. Urine under 0.5 for 12 h or more."
+    ],
+    [
+     "Stage 3",
+     "Creatinine 3 times baseline, or 4.0 mg/dL or more, or dialysis started.\nOr urine under 0.3 mL/kg/h for 24 h, or no urine for 12 h."
+    ],
+    [
+     "Pick the worse one",
+     "If creatinine and urine point to different stages, use the higher stage.\nKDIGO says so directly."
+    ]
+   ],
+   "cap": "AKI = creatinine up 0.3 in 48 h, or 1.5x in 7 days, or urine under 0.5 mL/kg/h for 6 h.",
+   "ex": "Why such a small rise? Creatinine is a late, lazy marker. By the time it climbs, the kidney has already lost a lot of filtering power. Even a 0.3 rise is linked to worse outcomes, so KDIGO counts it.\n\nWhy two time windows? A fast rise over 48 hours and a slower 1.5x rise over a week are both real injury. The two windows catch both speeds.\n\nWhy urine too? Urine falls before creatinine rises. It is like a smoke alarm going off before you see the flames.\n\nWhy take the worse stage? Each marker can miss things. Staging by the worst one makes sure a sick kidney is not under-called.",
+   "tags": "#AKI #KDIGO",
+   "src": "KDIGO Clinical Practice Guideline for Acute Kidney Injury (2012), Chapter 2.1 and Table 2"
+  },
+  {
+   "id": "d20261220-2",
+   "day": "2026-12-20",
+   "t": "cardio",
+   "title": "Acute pericarditis: ESC 2025",
+   "hook": "Sharp chest pain, better leaning forward. What makes it pericarditis?",
+   "ctx": "Acute pericarditis is inflammation of the thin sac around the heart, usually after a viral infection.",
+   "s": [
+    [
+     "Making the diagnosis",
+     "Typical chest pain plus at least 1 more:\nrub, ECG changes, raised CRP, effusion on echo, or inflamed sac on cardiac MRI.\n(2025 ESC Guidelines)"
+    ],
+    [
+     "New umbrella name",
+     "ESC 2025 groups myocarditis and pericarditis as one spectrum.\nName: inflammatory myopericardial syndrome (IMPS).\nThe heart muscle and its sac often get inflamed together."
+    ],
+    [
+     "First-line treatment",
+     "Aspirin or an NSAID, plus colchicine.\nColchicine is the last drug to stop, once symptoms have fully settled."
+    ],
+    [
+     "If it keeps coming back",
+     "Steroids, low to moderate dose: only if first-line fails.\nIL-1 blockers for refractory cases. Strongest advice when CRP is raised."
+    ]
+   ],
+   "cap": "Pericarditis: typical pain + 1 more sign. Aspirin or NSAID plus colchicine. Steroids second line.",
+   "ex": "Why does it hurt more lying flat? The swollen sac rubs against the heart. Leaning forward lets the heart fall away from the back wall, so the rub eases.\n\nWhy colchicine? It calms the white cells that drive the inflammation. Adding it lowers the chance the pain comes back. Recurrence still happens in about 15 to 30% of patients.\n\nWhy avoid steroids early? They switch off the inflammation fast, but it tends to rebound when the dose drops. Think of a fire smothered but not put out.\n\nWhy CRP and MRI now count? They show active inflammation directly, so the diagnosis rests on more than the pain story.",
+   "tags": "#Pericarditis #Colchicine",
+   "src": "2025 ESC Guidelines for the management of myocarditis and pericarditis (Eur Heart J, doi 10.1093/eurheartj/ehaf192), as summarised in Rev Esp Cardiol 2026;79:194-8"
+  },
+  {
+   "id": "d20261220-3",
+   "day": "2026-12-20",
+   "t": "neuro",
+   "title": "Subarachnoid bleed: first 24 hours",
+   "hook": "Worst headache of her life, CT at 3 hours is normal. Now what?",
+   "ctx": "Aneurysmal subarachnoid haemorrhage (aSAH) is bleeding around the brain from a burst artery bulge.",
+   "s": [
+    [
+     "The scan",
+     "Plain CT within 6 hours of onset: about 99% sensitive.\nNormal CT in that window can rule it out.\nAfter 6 hours: lumbar puncture is advised."
+    ],
+    [
+     "Fix the aneurysm early",
+     "Secure it, preferably within 24 hours.\nAn unsecured aneurysm can bleed again, and a rebleed is often fatal.\nUntil then: systolic 160 or less, avoid big BP swings."
+    ],
+    [
+     "Nimodipine",
+     "60 mg by mouth or tube every 4 hours for 21 days.\nStart within 96 hours.\nNever give the oral form IV. Watch for low BP."
+    ],
+    [
+     "What not to do",
+     "No prophylactic triple-H (fluids plus high BP).\nNo routine seizure drugs. Avoid phenytoin.\nNo routine tranexamic acid, statin or magnesium."
+    ]
+   ],
+   "cap": "aSAH: CT within 6 h rules out; secure aneurysm within 24 h; nimodipine 60 mg 4-hourly for 21 days.",
+   "ex": "Why does CT lose power after 6 hours? Fresh blood is bright on CT. As hours pass the blood spreads and breaks down, so it fades. Then LP is needed to look for blood breakdown products.\n\nWhy fix the aneurysm so fast? The weak bulge has already burst once. A second bleed is often worse. Securing it is like patching a burst pipe before turning the water back on.\n\nWhy nimodipine? Days after the bleed, brain arteries can narrow and starve the brain (delayed cerebral ischaemia). Nimodipine improves outcome. It is a calcium channel blocker, so it can drop BP.\n\nWhy no prophylactic triple-H? Extra fluid and pushed BP did not help and added harm, like lung oedema.",
+   "tags": "#SAH #Nimodipine",
+   "src": "2023 AHA/ASA Guideline for the Management of Aneurysmal Subarachnoid Hemorrhage (incl. AAFP 2024 summary); Nymalize (nimodipine) FDA label, 2024"
+  },
+  {
+   "id": "d20261220-4",
+   "day": "2026-12-20",
+   "t": "rheum",
+   "title": "GCA: steroids before the biopsy",
+   "hook": "72, new temple headache, jaw aches when chewing. Wait for biopsy?",
+   "ctx": "Giant cell arteritis (GCA) is inflammation of large arteries, often the temporal artery, in people over 50.",
+   "s": [
+    [
+     "Who to suspect",
+     "Age 50 or more is a must (2022 ACR/EULAR).\nNew temple headache, jaw pain on chewing, scalp tenderness, shoulder stiffness.\nESR 50 or more, or CRP 10 mg/L or more."
+    ],
+    [
+     "Start steroids now",
+     "Prednisolone 40 to 60 mg a day, immediately (EULAR).\nDo not wait for the biopsy or scan.\nVision loss: consider IV methylprednisolone 0.25 to 1 g for up to 3 days."
+    ],
+    [
+     "Then confirm",
+     "Ultrasound (halo sign) or temporal artery biopsy.\nBiopsy at least 1 cm long.\nIn skilled hands both work about equally well."
+    ],
+    [
+     "The long taper",
+     "Aim for 15 to 20 mg a day by 2 to 3 months.\n5 mg or less after 1 year.\nTocilizumab in selected patients cuts relapses and steroid dose."
+    ]
+   ],
+   "cap": "Suspect GCA over 50: give prednisolone 40 to 60 mg today. Biopsy or ultrasound can follow.",
+   "ex": "Why rush steroids? The inflamed artery can block the small artery feeding the optic nerve. Vision loss can be sudden and is often permanent. Delaying steroids is the strongest risk factor for blindness.\n\nWhy does the jaw hurt? Chewing muscles need more blood when working. A narrowed artery cannot keep up, so the jaw cramps. Same idea as angina in the heart.\n\nWhy still confirm it? Steroids for a year or more cause real harm, so the diagnosis must be proven by scan or biopsy. EULAR advises urgent specialist referral, ideally within 24 hours.\n\nWhy a long taper? GCA flares if steroids drop too fast. Tocilizumab blocks IL-6, a key driver, so less steroid is needed.",
+   "tags": "#GCA #Vasculitis",
+   "src": "2022 ACR/EULAR classification criteria for GCA (Ann Rheum Dis 2022;81:1647-53); 2018 update of EULAR recommendations for large vessel vasculitis (Ann Rheum Dis 2020;79:19-30)"
+  },
   {
    "id": "d20261219-1",
    "day": "2026-12-19",
@@ -418,6 +538,26 @@
    "t": "heme",
    "q": "ADAMTS13 level that confirms TTP (ISTH)?",
    "a": "Below 10%. Above 20% makes TTP unlikely. Treat before the result if likely."
+  },
+  {
+   "t": "nephro",
+   "q": "KDIGO: urine output that defines AKI?",
+   "a": "Under 0.5 mL/kg/h for 6 hours. Urine falls before creatinine rises."
+  },
+  {
+   "t": "cardio",
+   "q": "ESC 2025: diagnose acute pericarditis how?",
+   "a": "Typical chest pain plus at least 1 of: rub, ECG change, raised CRP, effusion, or MRI inflammation."
+  },
+  {
+   "t": "neuro",
+   "q": "Nimodipine dose in aneurysmal SAH?",
+   "a": "60 mg enterally every 4 hours for 21 days, started within 96 hours. Never IV."
+  },
+  {
+   "t": "rheum",
+   "q": "Suspected GCA: first step before biopsy?",
+   "a": "Prednisolone 40 to 60 mg a day now. Delay is the main risk for blindness."
   }
  ]
 }

@@ -1,6 +1,126 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "posts": [
+  {
+   "id": "d20261221-1",
+   "day": "2026-12-21",
+   "t": "gi",
+   "title": "Upper GI bleed: the ACG rules",
+   "hook": "Melena, Hb 7.8, BP stable. Give blood now or wait?",
+   "ctx": "Upper GI bleed is bleeding from the food pipe, stomach or duodenum, most often from a peptic ulcer.",
+   "s": [
+    [
+     "Who can go home",
+     "Glasgow-Blatchford score 0 to 1 means very low risk.\nACG suggests these patients go home with clinic follow-up, not admission."
+    ],
+    [
+     "Blood: hold back",
+     "Transfuse at Hb 7 g/dL, not higher.\nKnown heart disease: 8 g/dL is reasonable.\nLow BP with brisk bleeding may need blood sooner."
+    ],
+    [
+     "Before and when to scope",
+     "Erythromycin 250 mg IV, 20 to 90 min before endoscopy, empties the stomach.\nAdmitted patients: endoscopy within 24 hours."
+    ],
+    [
+     "After the scope",
+     "Treat ulcers that spurt, ooze, or show a visible vessel.\nThen high-dose PPI for 3 days, as a drip or in repeated doses."
+    ]
+   ],
+   "cap": "UGIB: transfuse at Hb 7, scope within 24 h, high-dose PPI for 3 days after treating the ulcer.",
+   "ex": "Why hold back on blood? Extra blood raises pressure in the veins and can wash the fresh clot off the ulcer. Trials found a restrictive plan did as well or better. A heart patient gets a little more, because a weak heart copes badly with low oxygen.\n\nWhy erythromycin? It is an antibiotic, but here we use a side effect: it makes the stomach squeeze and empty. Like rinsing a dirty window before you look through it, the doctor sees the ulcer better.\n\nWhy treat a visible vessel that is not bleeding? It is a plugged artery, a loaded spring. Left alone, many bleed again.\n\nWhy PPI after? Acid dissolves clots. Less acid lets the clot hold while the ulcer starts to heal.",
+   "tags": "#UGIB #ACG",
+   "src": "ACG Clinical Guideline: Upper Gastrointestinal and Ulcer Bleeding (Laine et al., Am J Gastroenterol 2021;116:899-917)"
+  },
+  {
+   "id": "d20261221-2",
+   "day": "2026-12-21",
+   "t": "id",
+   "title": "C. diff: fidaxomicin comes first",
+   "hook": "Day 5 of ceftriaxone, now 6 watery stools a day. Which drug?",
+   "ctx": "Clostridioides difficile infection (CDI) is a toxin-driven colitis that grows when antibiotics clear the normal gut bacteria.",
+   "s": [
+    [
+     "First episode",
+     "Preferred: fidaxomicin 200 mg twice daily for 10 days.\nAlternative: oral vancomycin 125 mg four times daily for 10 days."
+    ],
+    [
+     "What about metronidazole?",
+     "Only for non-severe CDI, and only if the two drugs above are not available.\nDose: 500 mg by mouth three times daily for 10 to 14 days."
+    ],
+    [
+     "Non-severe means",
+     "WBC 15,000/µL or lower, and creatinine under 1.5 mg/dL.\nAbove these numbers, think severe."
+    ],
+    [
+     "Fulminant CDI",
+     "Shock, ileus or megacolon.\nVancomycin 500 mg four times daily by mouth or NG tube, plus IV metronidazole 500 mg every 8 h.\nIleus: consider rectal vancomycin."
+    ]
+   ],
+   "cap": "First CDI: fidaxomicin 200 mg BD for 10 days. Oral vancomycin 125 mg QID is the backup.",
+   "ex": "Why does CDI follow antibiotics? Normal gut bacteria keep C. diff in check, like thick grass that leaves no room for weeds. Antibiotics mow the lawn, and the weed spreads and makes toxin.\n\nWhy oral vancomycin, not IV? By mouth it is barely absorbed, so it stays in the gut where the bug lives. IV vancomycin does not reach the colon well.\n\nWhy fidaxomicin first? It is a narrow drug. It hits C. diff and spares more good bacteria, so the lawn grows back and fewer patients relapse.\n\nWhy add IV metronidazole when fulminant? With ileus, oral drugs may not travel down to the colon. IV metronidazole reaches the gut wall through the blood.",
+   "tags": "#CDI #IDSA",
+   "src": "IDSA/SHEA 2021 Focused Update Guidelines on Management of Clostridioides difficile Infection in Adults (Clin Infect Dis 2021;73:e1029), Table 1"
+  },
+  {
+   "id": "d20261221-3",
+   "day": "2026-12-21",
+   "t": "endo",
+   "title": "Adrenal crisis: hydrocortisone now",
+   "hook": "Shock, vomiting, sodium 124, dark skin. Wait for the cortisol?",
+   "ctx": "Adrenal crisis is a sudden, life-threatening lack of cortisol, often when someone with adrenal failure falls ill.",
+   "s": [
+    [
+     "Do not wait",
+     "Severe symptoms or crisis: give IV hydrocortisone at once.\nTreatment comes before the test results."
+    ],
+    [
+     "The doses",
+     "Hydrocortisone 100 mg IV straight away.\nThen 200 mg over 24 h as an infusion.\nNext day: 100 mg per day."
+    ],
+    [
+     "Fluids",
+     "1 litre of normal saline in the first hour (or 5% glucose in saline).\nThen saline as the patient needs."
+    ],
+    [
+     "Later: confirm it",
+     "250 µg cosyntropin test.\nPeak cortisol under 500 nmol/L (18 µg/dL) at 30 or 60 min = adrenal insufficiency.\nACTH over 2x upper limit = primary."
+    ]
+   ],
+   "cap": "Adrenal crisis: hydrocortisone 100 mg IV now, then 200 mg/24 h, plus 1 L saline in the first hour.",
+   "ex": "Why not wait for tests? A patient in crisis can die within hours, while one dose of hydrocortisone does little harm. Treat first, confirm later.\n\nWhy such a big dose? Healthy adrenals pour out far more cortisol under stress. Cortisol helps blood vessels respond to adrenaline, so without it the BP will not hold. At high doses hydrocortisone also acts like the salt hormone, aldosterone.\n\nWhy so much saline? With no aldosterone, the kidney leaks salt and water. The patient is dry and the sodium is low. Glucose helps because cortisol normally keeps sugar up.\n\nWhy is ACTH high in primary disease? The pituitary keeps shouting at adrenals that cannot answer. ACTH also darkens the skin.",
+   "tags": "#AdrenalCrisis #Addison",
+   "src": "Endocrine Society Clinical Practice Guideline: Diagnosis and Treatment of Primary Adrenal Insufficiency (Bornstein et al., JCEM 2016;101:364), Rec. 1.3, 2.1, 2.4, 4.1, Table 3"
+  },
+  {
+   "id": "d20261221-4",
+   "day": "2026-12-21",
+   "t": "pulm",
+   "title": "PE: the new A to E categories",
+   "hook": "Normal BP, but lactate is high and creatinine rising. Which PE class?",
+   "ctx": "Pulmonary embolism (PE) is a clot, usually from the leg veins, blocking arteries in the lungs.",
+   "s": [
+    [
+     "Why new labels",
+     "The 2026 AHA/ACC guideline replaces massive and submassive.\nIt uses five categories, A to E, from mild to dying.\nESC 2019 still uses low, intermediate and high risk."
+    ],
+    [
+     "A, B and C",
+     "A: no symptoms, found by chance.\nB: symptoms, low score (e.g. sPESI 0). Often oral blood thinner at home.\nC: higher score (sPESI 1 or more). Admit. C1 to C3 by RV and biomarker results."
+    ],
+    [
+     "D and E",
+     "D: early failure. D1 = brief low BP (e.g. syncope). D2 = normal BP but shock signs (high lactate, AKI).\nE: persistent low BP, shock or cardiac arrest."
+    ],
+    [
+     "Treatment by class",
+     "B at home: DOAC over warfarin.\nC to E1 in hospital: LMWH over UFH.\nE: lysis or catheter therapy (Class 2a).\nC to E: PE response team review."
+    ]
+   ],
+   "cap": "AHA/ACC 2026 PE: D = shock signs with normal or briefly low BP. E = persistent low BP or arrest.",
+   "ex": "Why change the names? \"Submassive\" lumped a stable patient with a slightly strained heart together with one quietly sliding into shock. A to E spreads them out, so the sick ones stand out.\n\nWhy is normal BP not always safe? The body tightens its vessels to hold BP up while organs starve. High lactate and failing kidneys give it away, like a bank account emptying before the cheque bounces. That is category D.\n\nWhy does the right ventricle matter? It is a thin, weak pump. A big clot makes it push against a wall. It stretches, strains, and leaks troponin and BNP.\n\nWhy no clot-buster for most? Lysis carries real bleeding risk, including in the brain. Only when the circulation is failing does the benefit clearly win.",
+   "tags": "#PE #AHAACC",
+   "src": "2026 AHA/ACC Guideline for the Management of Acute Pulmonary Embolism (JACC 2026;87:1626), as summarised by its authors (Endovascular Today, July 2026); Zuin and Piazza, JACC Adv 2026 (ESC 2019 comparison)"
+  },
   {
    "id": "d20261220-1",
    "day": "2026-12-20",
@@ -558,6 +678,26 @@
    "t": "rheum",
    "q": "Suspected GCA: first step before biopsy?",
    "a": "Prednisolone 40 to 60 mg a day now. Delay is the main risk for blindness."
+  },
+  {
+   "t": "gi",
+   "q": "ACG 2021: Hb threshold to transfuse in upper GI bleed?",
+   "a": "7 g/dL (8 if heart disease). Extra blood can push the clot off."
+  },
+  {
+   "t": "id",
+   "q": "First episode of C. diff: preferred drug?",
+   "a": "Fidaxomicin 200 mg twice daily for 10 days. Spares good gut bacteria, so fewer relapses."
+  },
+  {
+   "t": "endo",
+   "q": "Adrenal crisis: first drug and dose?",
+   "a": "Hydrocortisone 100 mg IV now, then 200 mg over 24 h. Do not wait for tests."
+  },
+  {
+   "t": "pulm",
+   "q": "AHA/ACC 2026: PE with normal BP but high lactate and AKI?",
+   "a": "Category D2, normotensive shock. Organs are starving even though BP holds."
   }
  ]
 }

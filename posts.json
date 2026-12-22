@@ -835,5 +835,46 @@
    "q": "Aortic dissection: SBP target?",
    "a": "Under 120 mm Hg, fast. Each heartbeat pushes the tear further open."
   }
+ ],
+ "stories": [
+  {
+   "id": "s20261222-1",
+   "day": "2026-12-22",
+   "t": "neuro",
+   "f": [
+    "Bell's palsy weakens the forehead too. A face droop that spares the forehead points to a central (stroke-type) lesion.",
+    "Bell's palsy: start oral steroids within 72 hours of onset.",
+    "Subarachnoid haemorrhage: give nimodipine for 21 days to prevent delayed cerebral ischaemia.",
+    "Idiopathic intracranial hypertension: headache and papilloedema, normal imaging, high opening pressure. Usually young women with obesity. Treat with acetazolamide.",
+    "Myasthenic crisis: watch vital capacity. Avoid aminoglycosides, fluoroquinolones and magnesium, which worsen weakness."
+   ],
+   "src": "Harrison's Principles of Internal Medicine, 22nd ed.; AHA/ASA 2023 aneurysmal SAH guideline; AAN Bell's palsy guideline"
+  },
+  {
+   "id": "s20261222-2",
+   "day": "2026-12-22",
+   "t": "id",
+   "f": [
+    "HIV post-exposure prophylaxis: start as soon as possible, within 72 hours, and continue for 28 days.",
+    "Test for G6PD deficiency before giving primaquine or tafenoquine. They can cause haemolysis.",
+    "Tetanus: human tetanus immunoglobulin, wound cleaning, and metronidazole.",
+    "Suspected bacterial meningitis: give dexamethasone with or just before the first antibiotic dose.",
+    "Leptospirosis: doxycycline for mild disease; IV penicillin or ceftriaxone for severe disease."
+   ],
+   "src": "WHO HIV post-exposure prophylaxis guidance; WHO Guidelines for malaria; IDSA bacterial meningitis guideline; Harrison's 22nd ed."
+  },
+  {
+   "id": "s20261222-3",
+   "day": "2026-12-22",
+   "t": "endo",
+   "f": [
+    "MEN1 = the 3 Ps: parathyroid, pituitary and pancreatic tumours.",
+    "MEN2A: medullary thyroid cancer, phaeochromocytoma and parathyroid hyperplasia. Caused by RET mutations.",
+    "Whipple triad: hypoglycaemia symptoms, a low measured glucose, and relief when glucose is raised.",
+    "Elderly or heart disease with hypothyroidism: start levothyroxine low and increase slowly.",
+    "Primary hyperparathyroidism: high calcium with a high or inappropriately normal PTH."
+   ],
+   "src": "Williams Textbook of Endocrinology; ATA guideline on hypothyroidism; Harrison's 22nd ed."
+  }
  ]
 }

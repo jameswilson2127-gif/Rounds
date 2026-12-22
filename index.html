@@ -109,6 +109,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 .tile{aspect-ratio:4/5;color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;font-weight:800;font-size:14px;line-height:1.15;overflow:hidden}
 .tile small{font-weight:600;font-size:11px;opacity:.8}
 </style>
+<div class="stories" id="subrow" aria-label="Subjects"></div>
 <div class="srch"><input id="q" type="search" placeholder="Search topics, drugs, signs" autocomplete="off"></div>
 <div class="chips" id="chips"></div>
 <div class="grid" id="grid"></div>
@@ -179,6 +180,19 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 <div class="tabh" id="btabs"><button data-bt="rev" class="on">Revise</button><button data-bt="cards">Cards</button><button data-bt="notes">Notes</button><button data-bt="ask">Ask</button></div>
 <div id="bbody"></div>
 <div class="pad"><button class="btn ghost" id="bmake">Make a post on any new topic</button></div>
+</section>
+
+<!-- SUBJECT PAGE -->
+<section id="subject" class="hide">
+<style>
+.subtop{padding:10px 16px 0}.subtop .lnk{font-weight:700;min-height:40px}
+.hls .st{width:76px}
+.hn{display:block;text-align:left}
+.newdot{display:block;font-size:10px;font-weight:800;color:var(--acc);line-height:1}
+.ssrc{display:block;font-size:12px;font-weight:600;opacity:.75;margin-top:16px}
+.svname{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+</style>
+<div id="subbody"></div>
 </section>
 
 <!-- REELS -->
@@ -260,7 +274,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 .row{display:flex;gap:10px}.row .btn{flex:1}
 .toast{position:fixed;bottom:80px;left:50%;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:30}
 </style>
-<div id="sv" class="ov hide"><div class="box" id="svbox"><div class="pb" id="pb"></div><div class="svh"><div class="av" id="svav"></div><span id="svn"></span><button id="svx" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="svt" id="svt"></div><button class="zone l" id="svp" aria-label="Previous"></button><button class="zone r" id="svnx" aria-label="Next"></button></div></div>
+<div id="sv" class="ov hide"><div class="box" id="svbox"><div class="pb" id="pb"></div><div class="svh"><div class="av" id="svav"></div><button id="svn" class="svname"></button><button id="svx" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="svt" id="svt"></div><button class="zone l" id="svp" aria-label="Previous"></button><button class="zone r" id="svnx" aria-label="Next"></button></div></div>
 <div id="sh" class="ov hide"><div class="sheet" id="shbox"></div></div>
 <div id="toast" class="toast hide"></div>
 </div>
@@ -369,7 +383,7 @@ const S=[
 ];
 const X={"c1": {"hook": "Why does this murmur get LOUDER when the patient strains?", "ctx": "HOCM: the septum is abnormally thick and bulges into the exit path of the left ventricle.", "ex": "Picture the LV exit as a doorway and the thick septum as someone standing in it.\n\nWhen the ventricle is full of blood, it is stretched wide and the doorway is open. When it holds less blood, the walls come closer, the doorway narrows, and the murmur gets louder.\n\nValsalva and standing reduce blood returning to the heart, so the ventricle is emptier: louder.\nSquatting and leg raise send more blood back: fuller ventricle, softer.\nHandgrip raises afterload, so more blood stays in the ventricle: softer.\n\nMost other murmurs, like aortic stenosis, get softer on Valsalva because less blood flows across them. So louder on Valsalva means HOCM (or MVP)."}, "c2": {"hook": "A heart failure patient on 4 drugs. Why exactly these 4?", "ctx": "HFrEF: the heart's pump is weak, with an ejection fraction of 40% or less.", "ex": "When the heart pumps poorly, the body panics and switches on stress systems: RAAS (holds salt and water, tightens vessels) and adrenaline (fast, tiring heartbeat). This helps for a day but damages the heart over months.\n\nEach pillar switches off one panic system or eases the load:\nARNI blocks RAAS and boosts natriuretic peptides that help you pass salt.\nBeta-blockers calm the adrenaline drive.\nMRAs block aldosterone, which scars the heart.\nSGLT2 inhibitors make the kidneys pass sugar and salt, unloading the heart.\n\nEach one alone lowers deaths, so all four together give the biggest benefit. Diuretics only remove fluid for comfort."}, "n1": {"hook": "A clot in the brain. How much time do you have?", "ctx": "Ischaemic stroke: a clot blocks a brain artery and brain tissue starts dying.", "ex": "Around the dead core sits a ring of stunned brain (the penumbra) that can still be saved if blood flow returns quickly.\n\nClot-busting drugs work best early and are allowed up to 4.5 hours. After that, bleeding risk outweighs the benefit.\n\nBig clots in large arteries don't dissolve well with drugs, so a catheter pulls them out (thrombectomy). If scans show brain that can still be saved, this helps up to 24 hours.\n\nBP is kept below 185/110 because high pressure on fragile vessels plus a clot-buster can cause a brain bleed."}, "n2": {"hook": "Weakness climbing up the legs. GBS or CIDP?", "ctx": "Both are immune attacks on the myelin coating of peripheral nerves.", "ex": "Same attack, different speed.\n\nGBS is a sudden, one-time attack, often after an infection, and peaks within 4 weeks. CIDP is a slow, ongoing attack that keeps getting worse past 8 weeks.\n\nIn both, CSF protein is high (inflamed nerve roots leak protein) but cell count stays normal.\n\nIVIg and plasma exchange clear the harmful antibodies in both. Steroids help CIDP but not GBS, a favourite exam trap.\n\nIn GBS the real danger is the breathing muscles, so keep checking vital capacity."}, "r1": {"hook": "K+ is 7.2 and the T waves are tall. What first?", "ctx": "High potassium makes heart cells electrically unstable and can stop the heart.", "ex": "Treat it like a fire: protect the house, move the fuel, then take the fuel out.\n\nCalcium protects the heart's membrane within minutes but does not lower potassium at all.\n\nInsulin and salbutamol push potassium from blood into cells. Fast, but it lasts only a few hours. Glucose goes with insulin to prevent hypoglycaemia.\n\nFinally, remove potassium from the body: in urine with loop diuretics, through the gut with binders, or by dialysis when the kidneys can't."}, "r2": {"hook": "Two acid problems hiding in one ABG?", "ctx": "The anion gap measures unmeasured acids. It rises when acids like lactate or ketones build up.", "ex": "In a pure high anion gap acidosis, each acid molecule that raises the gap uses up one bicarbonate. So the rise in gap and the fall in HCO3 should be about equal: a ratio of 1 to 2.\n\nIf HCO3 fell much more than the gap rose (ratio below 1), something else is also using up bicarbonate without raising the gap, like diarrhoea. That is a second, normal-gap acidosis.\n\nIf HCO3 fell less than expected (ratio above 2), something is adding bicarbonate, like vomiting. That is a hidden metabolic alkalosis."}, "h1": {"hook": "Chemo works too well. Why is that dangerous?", "ctx": "Tumour lysis syndrome: many cancer cells die at once and spill their contents into the blood.", "ex": "Cells are packed with potassium, phosphate and DNA. Burst millions together and blood potassium and phosphate shoot up.\n\nDNA breaks down into uric acid, which crystallises in the kidney tubules.\n\nPhosphate binds calcium, so calcium falls, causing cramps and arrhythmias.\n\nFluids flush the kidneys. Allopurinol stops new uric acid forming. Rasburicase destroys the uric acid already there, but it releases hydrogen peroxide, which G6PD-deficient red cells cannot handle, so they burst."}, "h2": {"hook": "A leukaemia that makes you bleed, and is cured with a vitamin A drug?", "ctx": "APL: a type of AML where white cells get stuck at the immature promyelocyte stage.", "ex": "The PML-RARA fusion jams the retinoic acid receptor, so cells can't mature. ATRA, a vitamin A derivative, unjams it. Arsenic trioxide breaks down the abnormal protein.\n\nPromyelocyte granules trigger clotting throughout the body (DIC). This uses up clotting factors, so the patient bleeds. Bleeding is the main cause of early death, which is why ATRA starts as soon as APL is suspected.\n\nAs the cells mature all at once, they can flood the lungs and tissues (differentiation syndrome). Steroids calm it."}, "h3": {"hook": "Chemo patient with a temperature of 38.5°C. Why rush?", "ctx": "Neutrophils are the first defence against bacteria. With almost none, infection spreads fast.", "ex": "Without neutrophils there is no pus and often no clear focus. Fever may be the only sign.\n\nGram-negative bacteria such as Pseudomonas can kill within hours, so an antibiotic that covers Pseudomonas starts within one hour, before any result comes back.\n\nThe MASCC score picks out low-risk patients who may manage on oral drugs.\n\nVancomycin is added only for specific reasons, such as a line infection or shock, not routinely."}, "e1": {"hook": "Sugar 500, pH 7.1. Why check potassium before insulin?", "ctx": "DKA: no insulin, so the body burns fat, ketone acids build up, and the patient is badly dehydrated.", "ex": "Total body potassium is low in DKA because it is lost in urine. Blood K+ can still look normal because acid pushes potassium out of cells.\n\nInsulin drives potassium back into cells, so blood K+ can crash and cause an arrhythmia. If K+ is below 3.3, replace it first, then start insulin.\n\nFluids fix the dehydration and help clear glucose.\n\nWhen sugar falls below 250, add dextrose. Insulin must keep running to clear the ketones, and dextrose stops the sugar going too low meanwhile."}, "i1": {"hook": "Tingling feet, orange urine, gout, blurred colours. Which TB drug?", "ctx": "Standard TB treatment uses four drugs together: isoniazid, rifampicin, pyrazinamide, ethambutol.", "ex": "Isoniazid uses up vitamin B6, so nerves suffer. Pyridoxine prevents it.\n\nRifampicin is red-orange, so urine and tears turn orange. It also speeds up liver enzymes, making other drugs such as oral contraceptives and warfarin weaker.\n\nPyrazinamide blocks uric acid excretion, causing gout-like joint pain, and is the most liver-toxic of the group.\n\nEthambutol affects the optic nerve. Red-green colour vision goes first, so ask about it at every visit."}, "p1": {"hook": "Pleural fluid tapped. Transudate or exudate?", "ctx": "A transudate is pushed out by pressure (heart failure). An exudate leaks from inflamed or diseased pleura (infection, cancer).", "ex": "Inflamed pleura leaks protein and LDH (from damaged cells), so an exudate holds a lot of both compared with blood.\n\nLight's criteria check exactly this. If any one ratio is high, call it an exudate. It is built never to miss an exudate, so it sometimes over-calls.\n\nDiuretics in heart failure remove water and concentrate the protein, making a transudate look like an exudate. In that case, check the albumin gradient."}, "g1": {"hook": "Cirrhotic patient vomiting blood. Which four things, now?", "ctx": "Varices are swollen oesophageal veins caused by high portal pressure. They can bleed massively.", "ex": "Terlipressin or octreotide narrow the gut's blood vessels, lowering portal pressure.\n\nCirrhotic patients who bleed catch infections easily, and infection makes bleeding worse, so antibiotics save lives.\n\nBanding ties off the bleeding vein.\n\nToo much transfused blood raises portal pressure and restarts bleeding, so transfuse only to Hb 7 to 8.\n\nFor high-risk patients, TIPS builds a shunt inside the liver that lowers portal pressure."}, "g2": {"hook": "Ascitic tap done. What do two numbers tell you?", "ctx": "SAAG = serum albumin minus ascitic fluid albumin.", "ex": "High pressure in the liver's veins pushes water out but holds albumin back, so there is a big albumin gap between blood and ascites (SAAG 1.1 or more). That means portal hypertension.\n\nA low SAAG means albumin leaked through a diseased peritoneum, as in TB or cancer.\n\nSBP is infection of the ascitic fluid. Neutrophils of 250 or more confirm it.\n\nAlbumin is given because the infection can tip the kidneys into failure."}, "m1": {"hook": "ANA positive. Does that mean lupus?", "ctx": "SLE: the immune system makes antibodies against the body's own cell nuclei.", "ex": "ANA is positive in almost everyone with lupus, so a negative ANA nearly rules it out. But many healthy people are ANA positive too, so a positive result alone proves little.\n\nAnti-dsDNA and anti-Smith are rarely positive without lupus, so they confirm it. dsDNA levels rise during flares and with kidney involvement.\n\nDrug-induced lupus (hydralazine, procainamide) shows anti-histone.\n\nAnti-Ro crosses the placenta and damages the baby's heart conduction system."}};
 P.forEach(p=>Object.assign(p,X[p.id]||{}));
-let DP=[];
+let DP=[],DS=[],SV=[],SQ=[];
 const R=[
 {t:'cardio',q:'Drug of choice for stable narrow-complex SVT after vagal manoeuvres fail?',a:'Adenosine 6 mg rapid IV push, then 12 mg if needed.'},
 {t:'cardio',q:'Most common cause of death in the first 24 h after MI?',a:'Ventricular arrhythmia (VF).'},
@@ -471,14 +485,24 @@ function postHTML(p){
   const slides=cover.replace('<span class="k">',`<span class="n">1/${n}</span><span class="k">`)+parts.map((x,i)=>`<div class="slide${x[2]?' rem':''}" style="background:${k.c}"><span class="n">${i+2}/${n}</span><h4>${esc(x[0])}</h4><p>${p.photo?numHL(x[1]):esc(x[1])}</p></div>`).join('');
   const ex=p.ex?`<div class="ex"><b>Explain it simply</b><div class="ext clip">${esc(p.ex)}</div><button class="more" data-act="more">more</button></div>`:'';
   return `<article class="post" data-id="${esc(p.id)}">
-<div class="ph"><div class="av" style="background:${k.c}">${esc(ini(p.brain?'my.brain':k.h))}</div><div><b>${esc(p.brain?'my.brain':k.h)}</b><small>${esc(k.n)}${p.brain?' · from your notes':''}${p.mine?' · made by you':''}${p.day?(p.day===dstr(new Date())?' · new today':' · '+esc(p.day)):''}</small></div></div>
+<div class="ph"><button class="av" data-subj="${esc(p.t)}" aria-label="Open ${esc(k.n)}" style="background:${k.c};color:#fff">${esc(ini(p.brain?'my.brain':k.h))}</button><div><button class="hn" data-subj="${esc(p.t)}"><b>${esc(p.brain?'my.brain':k.h)}</b></button><small>${esc(k.n)}${p.brain?' · from your notes':''}${p.mine?' · made by you':''}${p.day?(p.day===dstr(new Date())?' · new today':' · '+esc(p.day)):''}</small></div></div>
 <div class="car"><div class="slides">${slides}</div><button class="nav l" data-act="prev" aria-label="Previous slide">${IC.l}</button><button class="nav r" data-act="next" aria-label="Next slide">${IC.r}</button><div class="pop"><svg width="110" height="110" viewBox="0 0 24 24" fill="#fff"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.9 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.3 0 5.6 3.3 4.4 6.7C19.5 15.4 12 20 12 20z"/></svg></div></div>
 <div class="acts"><button data-act="like" class="${lk?'on-like':''}" aria-label="Mark as mastered">${IC.heart}</button><button data-act="note" aria-label="Write a note">${IC.note}</button><button data-act="share" aria-label="Copy post text">${IC.share}</button><div class="dots">${Array.from({length:n},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button data-act="save" class="${sv?'on-save':''}" aria-label="Save">${IC.save}</button></div>
 <div class="meta"><div class="lk">${lk?`Mastered · next revision ${when(daysTo(sr.due))}`:du?`<span class="due">Revision due</span> Double-tap if you still know it <button class="forgot" data-act="forgot">I forgot this</button>`:'Double-tap a slide when you know it'}</div>${ex}<div class="cap"><span class="tags">${esc(p.tags||'')}</span></div>${p.flag?`<div class="flag"><b>Check this</b>${esc(p.flag)}</div>`:''}${p.photo?`<div class="flag pf"><b>Read from a photo</b>Underlined numbers came from your handwriting or a scan. Check them against the original.${p.unsure&&p.unsure.length?' Unsure about: '+esc(p.unsure.join(', ')):''}</div>`:''}${p.unchecked?`<div class="flag"><b>Not double-checked</b>The checking step failed for this post. Compare it with your original.</div>`:''}${p.brain?`<div class="pedit"><button class="lnk" data-act="bedit">Edit post</button><button class="lnk" data-act="bdel">Delete post</button></div>`:''}${p.brain?`<button class="src lnk" data-act="src">Source: ${esc(p.src||'Your notes')} · view original</button>`:p.src?`<div class="src">Source: ${esc(p.src)}</div>`:''}${nt?`<div class="mynote"><small>Your note</small>${esc(nt)}</div>`:''}</div>
 </article>`;
 }
+const fmtDay=d=>{const [y,m,dd]=String(d).split('-').map(Number);return y?new Date(y,m-1,dd).toLocaleDateString(undefined,{day:'numeric',month:'short'}):''};
+const isSeen=x=>(st.seenS||[]).includes(x.key)||(x.key==='b-'+x.t&&(st.seen||[]).includes(x.t));
+function subStory(t){
+  const d=DS.filter(x=>x.t===t).sort((a,b)=>b.id.localeCompare(a.id))[0],b=S.find(x=>x.t===t);
+  const frames=[...(d?d.f.map(x=>({x,src:d.src,day:d.day})):[]),...(b?b.f.map(x=>({x})):[])];
+  return frames.length?{t,key:d?d.id:'b-'+t,frames}:null;
+}
 function renderStories(){
-  $('#stories').innerHTML=S.map((s,i)=>{const k=T[s.t];return `<button class="st ${st.seen.includes(s.t)?'seen':''}" data-story="${i}"><div class="ring"><div class="av" style="background:${k.c}">${esc(ini(k.n))}</div></div>${esc(k.n)}</button>`}).join('');
+  SV=Object.keys(T).filter(k=>k!=='misc').map(subStory).filter(Boolean);
+  const today=dstr(new Date()),rank=x=>isSeen(x)?2:x.frames[0].day===today?0:1;
+  SV.sort((a,b)=>rank(a)-rank(b));
+  $('#stories').innerHTML=SV.map((x,i)=>{const k=T[x.t];const fresh=x.frames[0].day===dstr(new Date());return `<button class="st ${isSeen(x)?'seen':''}" data-story="${i}"><div class="ring"><div class="av" style="background:${k.c}">${esc(ini(k.n))}</div></div>${esc(k.n)}${fresh&&!isSeen(x)?'<span class="newdot">new</span>':''}</button>`}).join('');
 }
 function renderFeed(){
   const a=feedList();
@@ -565,9 +589,9 @@ document.addEventListener('keydown',e=>{
 
 /* tabs */
 function go(t){
-  ['home','explore','create','brain','reels','profile'].forEach(x=>$('#'+x).classList.toggle('hide',x!==t));
+  ['home','explore','create','brain','reels','profile','subject'].forEach(x=>$('#'+x).classList.toggle('hide',x!==t));
   document.querySelectorAll('.bnav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
-  if(t==='explore')renderExplore();
+  if(t==='explore'){renderExplore();renderSubRow()}
   if(t==='profile')renderProfile();
   if(t==='brain')renderBrain();
   if(t==='reels'&&!$('#reelbox').children.length)renderReels();
@@ -576,19 +600,44 @@ function go(t){
 
 /* stories */
 let si=0,fi=0,stT;
-function openStory(i){si=i;fi=0;$('#sv').classList.remove('hide');showF()}
+function openQueue(q,i){SQ=q;si=i;fi=0;$('#sv').classList.remove('hide');showF()}
+function openStory(i){openQueue(SV,i)}
 function showF(){
-  const s=S[si],k=T[s.t];
-  $('#svbox').style.background=k.c;$('#svav').textContent=ini(k.n);$('#svn').textContent=k.h;
-  $('#pb').innerHTML=s.f.map((_,j)=>`<i class="${j<fi?'done':j===fi?'run':''}"><b></b></i>`).join('');
-  $('#svt').innerHTML=`<small>${esc(k.n)} · ${fi+1} of ${s.f.length}</small>${esc(s.f[fi])}`;
-  clearTimeout(stT);stT=setTimeout(nextF,7000);
+  const s=SQ[si],k=T[s.t],f=s.frames[fi];
+  $('#svbox').style.background=k.c;$('#svav').textContent=ini(k.n);$('#svn').textContent=k.h;$('#svn').dataset.subj=s.t;
+  $('#pb').innerHTML=s.frames.map((_,j)=>`<i class="${j<fi?'done':j===fi?'run':''}"><b></b></i>`).join('');
+  $('#svt').innerHTML=`<small>${esc(k.n)} · ${fi+1} of ${s.frames.length}${f.day?' · '+(f.day===dstr(new Date())?'new today':esc(fmtDay(f.day))):' · basics'}</small>${esc(f.x)}${f.src?`<span class="ssrc">Source: ${esc(f.src)}</span>`:''}`;
+  clearTimeout(stT);stT=setTimeout(nextF,8000);
 }
-function nextF(){const s=S[si];if(fi<s.f.length-1){fi++;showF()}else{markSeen();if(si<S.length-1){si++;fi=0;showF()}else closeStory()}}
+function nextF(){const s=SQ[si];if(fi<s.frames.length-1){fi++;showF()}else{markSeen();if(si<SQ.length-1){si++;fi=0;showF()}else closeStory()}}
 function prevF(){if(fi>0){fi--;showF()}else if(si>0){si--;fi=0;showF()}}
-function markSeen(){const t=S[si].t;if(!st.seen.includes(t)){st.seen.push(t);touch()}}
+function markSeen(){const x=SQ[si];if(!x)return;st.seenS=st.seenS||[];if(!st.seenS.includes(x.key)){st.seenS.push(x.key);if(st.seenS.length>400)st.seenS=st.seenS.slice(-400);touch()}}
 function closeStory(){clearTimeout(stT);markSeen();$('#sv').classList.add('hide');renderStories()}
+$('#svn').onclick=()=>{const t=$('#svn').dataset.subj;closeStory();if(t)openSubject(t)};
 $('#svx').onclick=closeStory;$('#svnx').onclick=nextF;$('#svp').onclick=prevF;
+
+/* subject pages */
+let curSub=null,prevTab='home';
+function openSubject(t){if(!T[t])return;curSub=t;const on=document.querySelector('.bnav button.on');if(on&&on.dataset.tab)prevTab=on.dataset.tab;closeSheet();go('subject');renderSubject()}
+function renderSubject(){
+  const t=curSub,k=T[t];if(!k)return;
+  const posts=every().filter(p=>p.t===t).sort((a,b)=>(b.day?1:0)-(a.day?1:0)||String(b.id).localeCompare(String(a.id)));
+  const ds=DS.filter(x=>x.t===t).sort((a,b)=>b.id.localeCompare(a.id)),base=S.find(x=>x.t===t);
+  const hl=[...ds.map(d=>({t,key:d.id,label:fmtDay(d.day),n:String(d.day).split('-')[2]||'',frames:d.f.map(x=>({x,src:d.src,day:d.day}))})),...(base?[{t,key:'b-'+t,label:'Basics',frames:base.f.map(x=>({x}))}]:[])];
+  window.__hl=hl;
+  const mastered=posts.filter(p=>st.sr[p.id]).length;
+  $('#subbody').innerHTML=`<div class="subtop"><button class="lnk" id="subback">Back</button></div>
+  <div class="prof"><div class="big" style="background:${k.c};color:#fff">${esc(ini(k.n))}</div><div class="stats"><div><b>${posts.length}</b><small>posts</small></div><div><b>${hl.reduce((n,x)=>n+x.frames.length,0)}</b><small>story facts</small></div><div><b>${mastered}</b><small>mastered</small></div></div></div>
+  <div class="bio"><b>${esc(k.n)}</b> · ${esc(k.h)}<br>Every ${esc(k.n.toLowerCase())} post and story in Rounds, newest first.</div>
+  ${hl.length?`<div class="pad" style="padding-top:0"><button class="btn" id="subwatch" style="background:${k.c}">Watch all stories</button></div><div class="stories hls">${hl.map((x,i)=>`<button class="st" data-hl="${i}"><div class="ring" style="background:${k.c}"><div class="av" style="background:${k.c}">${esc(x.n||'B')}</div></div>${esc(x.label)}</button>`).join('')}</div>`:''}
+  <div class="tabh"><button class="on">Posts</button></div>
+  ${posts.length?'<div class="grid">'+posts.map(p=>`<button class="tile" style="background:${k.c}" data-open="${esc(p.id)}"><small>${p.brain?'My Brain':p.mine?'Made by you':p.day?esc(fmtDay(p.day)):'Starter'}${st.sr[p.id]?' · mastered':''}</small>${esc(p.title)}</button>`).join('')+'</div>':'<div class="empty">No posts yet.</div>'}`;
+  $('#subback').onclick=()=>go(prevTab||'home');
+  const w=$('#subwatch');if(w)w.onclick=()=>openQueue(hl,0);
+}
+document.addEventListener('click',e=>{const h=e.target.closest('[data-hl]');if(h&&window.__hl){openQueue([window.__hl[+h.dataset.hl]],0);return}
+  const sj=e.target.closest('[data-subj]');if(sj&&!sj.id){e.stopPropagation();openSubject(sj.dataset.subj)}},true);
+function renderSubRow(){$('#subrow').innerHTML=Object.keys(T).filter(k=>k!=='misc').map(t=>`<button class="st" data-subj="${t}"><div class="ring" style="background:${T[t].c}"><div class="av" style="background:${T[t].c}">${esc(ini(T[t].n))}</div></div>${esc(T[t].n)}</button>`).join('')}
 
 /* sheets */
 function closeSheet(){$('#sh').classList.add('hide')}
@@ -1102,6 +1151,8 @@ fetch('posts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j)return;
   const ok=p=>p&&p.id&&p.title&&Array.isArray(p.s);
   DP=(j.posts||[]).filter(ok).map(p=>({id:String(p.id),t:T[p.t]?p.t:'misc',title:String(p.title),s:p.s.map(x=>[String(x[0]),String(x[1])]),cap:String(p.cap||''),tags:String(p.tags||''),src:String(p.src||''),hook:String(p.hook||''),ctx:String(p.ctx||''),ex:String(p.ex||''),day:p.day?iso(p.day):''})).sort((a,b)=>String(b.id).localeCompare(String(a.id)));
+  DS=(j.stories||[]).filter(x=>x&&x.id&&x.t&&Array.isArray(x.f)&&x.f.length).map(x=>({id:String(x.id),t:T[x.t]?x.t:'misc',f:x.f.slice(0,8).map(String),src:String(x.src||''),day:x.day?iso(x.day):''})).filter(x=>x.t!=='misc');
+  renderStories();if(!$('#subject').classList.contains('hide'))renderSubject();
   (j.reels||[]).forEach(r=>{if(r&&r.q&&r.a)R.push({t:T[r.t]?r.t:'misc',q:String(r.q),a:String(r.a)})});
   renderFeed();$('#reelbox').innerHTML='';
 }).catch(()=>{});

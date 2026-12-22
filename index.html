@@ -137,6 +137,38 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 </div>
 </section>
 
+<!-- MY BRAIN -->
+<section id="brain" class="hide">
+<style>
+#brain .pad h2{margin:0 0 6px;font-size:30px;line-height:1.1}
+.swl{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;font-weight:600;min-height:44px}
+.swl input{width:22px;height:22px;accent-color:var(--acc)}
+.nrow{display:block;width:100%;text-align:left;background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.nrow b{display:block}.nrow small{color:var(--mute);font-size:13px}
+.bcard{background:#2b2d42;color:#fff;border-radius:18px;padding:24px 20px;min-height:340px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.bcard .k{font-size:13px;font-weight:700;opacity:.8}.bcard h3{margin:0;font-size:26px;line-height:1.15}
+.bcard .ans{background:rgba(0,0,0,.28);border-radius:14px;padding:16px;font-size:18px;white-space:pre-line}
+.bcard .tap{border:2px dashed rgba(255,255,255,.6);border-radius:14px;padding:16px;font-weight:700;min-height:56px}
+.bcard .rb{display:flex;gap:10px}.bcard .rb button{flex:1;min-height:48px;border-radius:12px;font-weight:700;background:#fff;color:#111}.bcard .rb .miss{background:rgba(255,255,255,.15);color:#fff}
+.ans2{margin-top:14px;background:var(--card);border-radius:12px;padding:14px;white-space:pre-line;font-size:15px}
+.flag{margin-top:6px;border-left:3px solid #e0a100;background:var(--card);border-radius:8px;padding:8px 12px;font-size:14px}
+.flag b{display:block;font-size:12px;color:#b07d00}
+.lnk{display:block;text-align:left;text-decoration:underline;min-height:32px}
+.inp{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:10px}
+.file{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px dashed var(--line);border-radius:12px;margin:10px 0;font-weight:700;cursor:pointer;position:relative}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mute{color:var(--mute);font-size:14px}
+.orig{width:100%;border-radius:10px;margin:6px 0}
+.otext{white-space:pre-wrap;background:var(--card);border-radius:12px;padding:12px;font-size:14px;max-height:50dvh;overflow:auto;margin:8px 0}
+</style>
+<div class="pad"><h2>My Brain</h2><p id="bstat">Paste or upload anything you studied. It turns into posts and flashcards that come back on a revision schedule.</p>
+<div id="bctrl"><button class="btn" id="badd">Add what you studied</button>
+<label class="swl"><input type="checkbox" id="bfeedsw" checked> Show My Brain posts in the main feed</label></div></div>
+<div class="tabh" id="btabs"><button data-bt="rev" class="on">Revise</button><button data-bt="cards">Cards</button><button data-bt="notes">Notes</button><button data-bt="ask">Ask</button></div>
+<div id="bbody"></div>
+<div class="pad"><button class="btn ghost" id="bmake">Make a post on any new topic</button></div>
+</section>
+
 <!-- REELS -->
 <section id="reels" class="hide">
 <style>
@@ -189,7 +221,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 <nav class="bnav">
 <button data-tab="home" class="on" aria-label="Home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></button>
 <button data-tab="explore" aria-label="Explore"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
-<button data-tab="create" aria-label="Create"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg></button>
+<button data-tab="brain" aria-label="My Brain"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 0 0-5.6-1.5A3 3 0 0 0 3.5 7.6a3.5 3.5 0 0 0 .4 6.2A3.5 3.5 0 0 0 7.5 19a3 3 0 0 0 4.5 1z"/><path d="M12 5a3 3 0 0 1 5.6-1.5 3 3 0 0 1 2.9 4.1 3.5 3.5 0 0 1-.4 6.2 3.5 3.5 0 0 1-3.6 5.2A3 3 0 0 1 12 20z"/><path d="M12 5v15"/></svg></button>
 <button data-tab="reels" aria-label="Reels"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5M10 11.5v6l5-3z"/></svg></button>
 <button data-tab="profile" aria-label="Profile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
 </nav>
@@ -346,14 +378,15 @@ const R=[
 {t:'rheum',q:'Most specific antibody for rheumatoid arthritis?',a:'Anti-CCP.'}
 ];
 
-let st={sr:{},liked:[],saved:[],notes:{},seen:[],known:0,missed:0,rk:{},streak:0,last:'',gen:[]};
+let st={srC:{},brainFeed:true,sr:{},liked:[],saved:[],notes:{},seen:[],known:0,missed:0,rk:{},streak:0,last:'',gen:[]};
 const KEY='rounds-v1';
 try{const l=localStorage.getItem(KEY);if(l)Object.assign(st,JSON.parse(l))}catch(e){}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const ini=s=>s.split(/[\s.-]/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const all=()=>[...st.gen,...DP,...P];
+const all=()=>[...st.gen,...(st.brainFeed!==false?BP():[]),...DP,...P];
+const every=()=>[...st.gen,...BP(),...DP,...P];
 const top=k=>T[k]||T.misc;
 /* spaced revision: gaps in days after each successful revision */
 const IV=[1,3,7,14,30,60,120];
@@ -364,11 +397,11 @@ const isDue=id=>!!st.sr[id]&&st.sr[id].due<=dnum();
 const isM=id=>!!st.sr[id]&&!isDue(id);
 const syncL=()=>{st.liked=Object.keys(st.sr)};
 const when=n=>n<=0?'today':n===1?'tomorrow':'in '+n+' days';
-function migrate(){st.sr=st.sr||{};(st.liked||[]).forEach(id=>{if(!st.sr[id])st.sr[id]={lvl:0,due:plus(1)}});syncL()}
+function migrate(){st.sr=st.sr||{};st.srC=st.srC||{};(st.liked||[]).forEach(id=>{if(!st.sr[id])st.sr[id]={lvl:0,due:plus(1)}});syncL()}
 migrate();
 /* feed order: unmastered posts, with due revisions mixed in; mastered-and-not-due posts stay out */
-function feedList(){
-  const a=all(),fresh=a.filter(p=>!st.sr[p.id]),due=a.filter(p=>isDue(p.id)).sort((x,y)=>st.sr[x.id].due-st.sr[y.id].due);
+function feedList(src){
+  const a=src||all(),fresh=a.filter(p=>!st.sr[p.id]),due=a.filter(p=>isDue(p.id)).sort((x,y)=>st.sr[x.id].due-st.sr[y.id].due);
   const out=[];let i=0,j=0;
   while(i<fresh.length||j<due.length){
     if(i<fresh.length)out.push(fresh[i++]);
@@ -423,10 +456,10 @@ function postHTML(p){
   const slides=cover.replace('<span class="k">',`<span class="n">1/${n}</span><span class="k">`)+parts.map((x,i)=>`<div class="slide${x[2]?' rem':''}" style="background:${k.c}"><span class="n">${i+2}/${n}</span><h4>${esc(x[0])}</h4><p>${esc(x[1])}</p></div>`).join('');
   const ex=p.ex?`<div class="ex"><b>Explain it simply</b><div class="ext clip">${esc(p.ex)}</div><button class="more" data-act="more">more</button></div>`:'';
   return `<article class="post" data-id="${esc(p.id)}">
-<div class="ph"><div class="av" style="background:${k.c}">${esc(ini(k.h))}</div><div><b>${esc(k.h)}</b><small>${esc(k.n)}${p.mine?' · made by you':''}${p.day?(p.day===dstr(new Date())?' · new today':' · '+esc(p.day)):''}</small></div></div>
+<div class="ph"><div class="av" style="background:${k.c}">${esc(ini(p.brain?'my.brain':k.h))}</div><div><b>${esc(p.brain?'my.brain':k.h)}</b><small>${esc(k.n)}${p.brain?' · from your notes':''}${p.mine?' · made by you':''}${p.day?(p.day===dstr(new Date())?' · new today':' · '+esc(p.day)):''}</small></div></div>
 <div class="car"><div class="slides">${slides}</div><button class="nav l" data-act="prev" aria-label="Previous slide">${IC.l}</button><button class="nav r" data-act="next" aria-label="Next slide">${IC.r}</button><div class="pop"><svg width="110" height="110" viewBox="0 0 24 24" fill="#fff"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.9 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.3 0 5.6 3.3 4.4 6.7C19.5 15.4 12 20 12 20z"/></svg></div></div>
 <div class="acts"><button data-act="like" class="${lk?'on-like':''}" aria-label="Mark as mastered">${IC.heart}</button><button data-act="note" aria-label="Write a note">${IC.note}</button><button data-act="share" aria-label="Copy post text">${IC.share}</button><div class="dots">${Array.from({length:n},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button data-act="save" class="${sv?'on-save':''}" aria-label="Save">${IC.save}</button></div>
-<div class="meta"><div class="lk">${lk?`Mastered · next revision ${when(daysTo(sr.due))}`:du?`<span class="due">Revision due</span> Double-tap if you still know it <button class="forgot" data-act="forgot">I forgot this</button>`:'Double-tap a slide when you know it'}</div>${ex}<div class="cap"><span class="tags">${esc(p.tags||'')}</span></div>${p.src?`<div class="src">Source: ${esc(p.src)}</div>`:''}${nt?`<div class="mynote"><small>Your note</small>${esc(nt)}</div>`:''}</div>
+<div class="meta"><div class="lk">${lk?`Mastered · next revision ${when(daysTo(sr.due))}`:du?`<span class="due">Revision due</span> Double-tap if you still know it <button class="forgot" data-act="forgot">I forgot this</button>`:'Double-tap a slide when you know it'}</div>${ex}<div class="cap"><span class="tags">${esc(p.tags||'')}</span></div>${p.flag?`<div class="flag"><b>Check this</b>${esc(p.flag)}</div>`:''}${p.brain?`<button class="src lnk" data-act="src">Source: ${esc(p.src||'Your notes')} · view original</button>`:p.src?`<div class="src">Source: ${esc(p.src)}</div>`:''}${nt?`<div class="mynote"><small>Your note</small>${esc(nt)}</div>`:''}</div>
 </article>`;
 }
 function renderStories(){
@@ -461,7 +494,7 @@ function watch(){
   const sn=$('#sent');if(sn&&!sn.dataset.w){sn.dataset.w=1;seenIO.observe(sn)}
 }
 function rerenderPost(id){
-  const p=all().find(x=>x.id===id);if(!p)return;
+  const p=every().find(x=>x.id===id);if(!p)return;
   document.querySelectorAll('.post').forEach(el=>{if(el.dataset.id===id){const s=el.querySelector('.slides').scrollLeft;const w=document.createElement('div');w.innerHTML=postHTML(p);const nw=w.firstElementChild;el.replaceWith(nw);nw.querySelector('.slides').scrollLeft=s;dots(nw)}});
 }
 function dots(post){
@@ -492,11 +525,12 @@ document.addEventListener('click',e=>{
     const post=b.closest('.post'),id=post?.dataset.id,a=b.dataset.act;
     if(a==='prev'||a==='next'){const sl=post.querySelector('.slides');sl.scrollBy({left:(a==='next'?1:-1)*sl.clientWidth,behavior:'smooth'})}
     if(a==='more'){const t=post.querySelector('.ext');const c=t.classList.toggle('clip');b.textContent=c?'more':'less';return}
+    if(a==='src'){const p=every().find(x=>x.id===id);if(p&&p.from)openSrc(p.from);return}
     if(a==='like')like(id);
     if(a==='forgot'){delete st.sr[id];syncL();touch();rerenderPost(id);toast('No problem. It stays in your feed until you master it again.')}
     if(a==='save'){const h=st.saved.includes(id);st.saved=h?st.saved.filter(x=>x!==id):[...st.saved,id];persist();rerenderPost(id);toast(h?'Removed from saved':'Saved for later')}
     if(a==='note')openNote(id);
-    if(a==='share'){const p=all().find(x=>x.id===id);const txt=p.title+'\n\n'+(p.ctx?p.ctx+'\n\n':'')+p.s.map(x=>x[0]+'\n'+x[1]).join('\n\n')+(p.ex?'\n\n'+p.ex:'');navigator.clipboard?.writeText(txt).then(()=>toast('Post text copied'),()=>toast('Could not copy'))}
+    if(a==='share'){const p=every().find(x=>x.id===id);const txt=p.title+'\n\n'+(p.ctx?p.ctx+'\n\n':'')+p.s.map(x=>x[0]+'\n'+x[1]).join('\n\n')+(p.ex?'\n\n'+p.ex:'');navigator.clipboard?.writeText(txt).then(()=>toast('Post text copied'),()=>toast('Could not copy'))}
     return;
   }
   const s=e.target.closest('[data-story]');if(s){openStory(+s.dataset.story);return}
@@ -514,10 +548,11 @@ document.addEventListener('keydown',e=>{
 
 /* tabs */
 function go(t){
-  ['home','explore','create','reels','profile'].forEach(x=>$('#'+x).classList.toggle('hide',x!==t));
+  ['home','explore','create','brain','reels','profile'].forEach(x=>$('#'+x).classList.toggle('hide',x!==t));
   document.querySelectorAll('.bnav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
   if(t==='explore')renderExplore();
   if(t==='profile')renderProfile();
+  if(t==='brain')renderBrain();
   if(t==='reels'&&!$('#reelbox').children.length)renderReels();
   window.scrollTo(0,0);
 }
@@ -542,7 +577,7 @@ $('#svx').onclick=closeStory;$('#svnx').onclick=nextF;$('#svp').onclick=prevF;
 function closeSheet(){$('#sh').classList.add('hide')}
 $('#sh').addEventListener('click',e=>{if(e.target.id==='sh')closeSheet()});
 function openNote(id){
-  const p=all().find(x=>x.id===id);
+  const p=every().find(x=>x.id===id);
   $('#shbox').innerHTML=`<h3>Note on: ${esc(p.title)}</h3><textarea id="ntxt" placeholder="Add your own mnemonic, a case you saw, a textbook page"></textarea><div class="row"><button class="btn ghost" id="ncan">Cancel</button><button class="btn" id="nsave">Save note</button></div>`;
   $('#ntxt').value=st.notes[id]||'';
   $('#sh').classList.remove('hide');$('#ntxt').focus();
@@ -550,7 +585,7 @@ function openNote(id){
   $('#nsave').onclick=()=>{const v=$('#ntxt').value.trim();if(v)st.notes[id]=v;else delete st.notes[id];touch();closeSheet();rerenderPost(id);toast('Note saved')};
 }
 function openPost(id){
-  const p=all().find(x=>x.id===id);if(!p)return;
+  const p=every().find(x=>x.id===id);if(!p)return;
   $('#shbox').innerHTML=postHTML(p)+'<button class="btn ghost" id="pclose">Close</button>';
   $('#sh').classList.remove('hide');$('#pclose').onclick=closeSheet;
 }
@@ -596,7 +631,7 @@ $('#tNotes').onclick=()=>{ptab='notes';renderProfile()};
 $('#reset').onclick=()=>{
   $('#shbox').innerHTML=`<h3>Reset progress?</h3><p>This clears mastered posts, saves, notes, streak and reel scores. Your own posts stay.</p><div class="row"><button class="btn ghost" id="rc">Cancel</button><button class="btn" id="ry">Reset</button></div>`;
   $('#sh').classList.remove('hide');$('#rc').onclick=closeSheet;
-  $('#ry').onclick=()=>{st={...st,sr:{},liked:[],saved:[],notes:{},seen:[],known:0,missed:0,rk:{},streak:0,last:''};persist();closeSheet();renderAll();renderProfile();toast('Progress reset')};
+  $('#ry').onclick=()=>{st={...st,srC:{},sr:{},liked:[],saved:[],notes:{},seen:[],known:0,missed:0,rk:{},streak:0,last:''};persist();closeSheet();renderAll();renderProfile();toast('Progress reset')};
 };
 
 /* create with Claude */
@@ -624,6 +659,221 @@ Be accurate and current (follow latest major guidelines), numbers where they mat
   }
   b.disabled=false;b.textContent='Create post';
 };
+
+/* ================= MY BRAIN ================= */
+const ONCLAUDE=!!window.claude;
+const CLAUDE_URL='https://claude.ai/artifact/TWnThWT2v1qGdqLXorcCPU';
+const BKEY='rounds-brain';
+let BR=[],DBH=null,UID=null,ASSETS=null;
+try{const l=localStorage.getItem(BKEY);if(l)BR=JSON.parse(l)||[]}catch(e){}
+const BP=()=>BR.flatMap(b=>b.posts||[]);
+const BC=()=>BR.flatMap(b=>b.cards||[]);
+const bpath=()=>'data/users/'+UID+'/lists/brain';
+function bLocal(){try{localStorage.setItem(BKEY,JSON.stringify(BR.map(b=>({...b,imgs:b.imgs||[]}))))}catch(e){}}
+async function bSave(item){
+  bLocal();
+  if(DBH&&UID){try{await DBH.doc(bpath()+'/'+item.id).set(JSON.parse(JSON.stringify(item)))}catch(e){toast('Saved on this device only')}}
+}
+async function bDel(item){
+  BR=BR.filter(b=>b.id!==item.id);bLocal();
+  (item.posts||[]).forEach(p=>delete st.sr[p.id]);(item.cards||[]).forEach(c=>delete st.srC[c.id]);syncL();persist();
+  if(DBH&&UID){try{await DBH.doc(bpath()+'/'+item.id).delete()}catch(e){}}
+  if(ASSETS)for(const im of item.imgs||[]){try{await ASSETS.delete(im.id)}catch(e){}}
+}
+async function bLoad(){
+  try{
+    const q=await DBH.collection(bpath()).get();
+    if(q.metadata&&q.metadata.fromCache&&!q.docs.length)return;
+    BR=q.docs.map(d=>JSON.parse(JSON.stringify(d.data()))).sort((a,b)=>b.created-a.created);
+    bLocal();renderFeed();if(!$('#brain').classList.contains('hide'))renderBrain();
+  }catch(e){}
+}
+
+/* ---------- reading files ---------- */
+const loaded={};
+function lib(src){return loaded[src]||(loaded[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Could not load a reader for this file'));document.head.appendChild(s)}))}
+async function shrink(blob,max=1600){
+  const bm=await createImageBitmap(blob);
+  const sc=Math.min(1,max/Math.max(bm.width,bm.height));
+  const c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);
+  c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+}
+async function readPdf(file,prog){
+  await lib('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+  await lib('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js');
+  const pdf=await window.pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  const N=Math.min(pdf.numPages,60);let text='';
+  for(let i=1;i<=N;i++){prog('Reading '+file.name+': page '+i+' of '+N);const pg=await pdf.getPage(i);const tc=await pg.getTextContent();text+=tc.items.map(x=>x.str).join(' ')+'\n\n'}
+  if(text.replace(/\s/g,'').length>N*80)return {text,imgs:[],more:pdf.numPages>N};
+  /* scanned PDF: turn pages into pictures */
+  const imgs=[];const M=Math.min(pdf.numPages,12);
+  for(let i=1;i<=M;i++){prog('Scanning '+file.name+': page '+i+' of '+M);const pg=await pdf.getPage(i);const vp=pg.getViewport({scale:1.6});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;imgs.push(await shrink(await new Promise(r=>c.toBlob(r,'image/jpeg',.85))))}
+  return {text:'',imgs,more:pdf.numPages>M};
+}
+async function readDocx(file){
+  await lib('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js');
+  const r=await window.mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});return r.value||'';
+}
+function chunks(t,size=7000){
+  const paras=t.split(/\n\s*\n/);const out=[];let cur='';
+  for(const p of paras){if((cur+p).length>size&&cur){out.push(cur);cur=''}cur+=p+'\n\n';while(cur.length>size*1.4){out.push(cur.slice(0,size));cur=cur.slice(size)}}
+  if(cur.trim())out.push(cur);return out;
+}
+
+/* ---------- turning notes into revision ---------- */
+const BPROMPT=`You help a medicine postgraduate (INICET / NEET SS level) revise THEIR OWN study notes.
+Rules:
+- Use ONLY facts that are in the notes. Do not add new facts, numbers or drugs.
+- If something in the notes looks clearly wrong or outdated compared with standard textbooks or current guidelines, keep the notes as they are and add a short "flag" saying what to double-check and why.
+- The reader is tired: plain everyday words, short sentences, one idea per slide, explain WHY things happen, use a simple analogy when it helps. No emoji.
+- Make 1 post for every distinct topic in the notes (1 to 4 posts), and 4 to 10 flashcards that test the key facts (short answers).
+Return only JSON:
+{"title": short name for this material, under 50 characters,
+ "posts": [{"t": one of ["cardio","neuro","nephro","heme","endo","id","pulm","gi","rheum","misc"], "title": under 45 characters, "hook": a curious one-line question or bedside scenario under 70 characters, "ctx": one plain sentence recapping what the condition or drug is, "s": [[heading under 40 characters, body under 200 characters, may use \\n line breaks], 2 to 5 slides], "cap": the one thing to remember, under 110 characters, "ex": simple explanation of the why in 2 to 4 short paragraphs separated by \\n\\n, under 800 characters, "flag": "" or a short note on what to double-check}],
+ "cards": [{"q": question, "a": short answer}]}`;
+async function brainAdd(title,text,files,prog){
+  const sample=await window.claude.use('sample');
+  if(!sample)throw new Error('Claude is not available here.');
+  let lim={};try{lim=await sample.limits()}catch(e){}
+  let allText=text.trim(),imgs=[],kinds=[],more=false;
+  for(const f of files){
+    const n=f.name.toLowerCase();
+    if(f.type.startsWith('image/')){prog('Preparing '+f.name);try{imgs.push(await shrink(f));kinds.push('photo')}catch(e){throw new Error(f.name+' could not be opened. Try a JPG or PNG.')}}
+    else if(n.endsWith('.pdf')){const r=await readPdf(f,prog);allText+='\n\n'+r.text;imgs.push(...r.imgs);more=more||r.more;kinds.push('PDF')}
+    else if(n.endsWith('.docx')){prog('Reading '+f.name);allText+='\n\n'+await readDocx(f);kinds.push('Word')}
+    else {allText+='\n\n'+await f.text();kinds.push('text')}
+  }
+  allText=allText.trim();
+  if(imgs.length&&!lim.images)throw new Error('Photos can\'t be read in this view. Paste the text instead.');
+  const jobs=chunks(allText).map(c=>({text:c}));
+  for(let i=0;i<imgs.length;i+=3)jobs.push({imgs:imgs.slice(i,i+3)});
+  if(!jobs.length)throw new Error('Paste some text or add a file first.');
+  const MAXJ=10;if(jobs.length>MAXJ)more=true;
+  const todo=jobs.slice(0,MAXJ);
+  const id='b'+Date.now().toString(36);
+  const item={id,title:title||'',created:Date.now(),kind:kinds.length?[...new Set(kinds)].join(', '):'text',text:allText.slice(0,40000),imgs:[],posts:[],cards:[]};
+  /* keep the original photos */
+  if(imgs.length&&ASSETS){for(let i=0;i<imgs.length;i++){prog('Saving photo '+(i+1)+' of '+imgs.length);try{const a=await ASSETS.upload(imgs[i]);item.imgs.push({id:a.id,url:a.url})}catch(e){}}}
+  let pn=0,cn=0,firstTitle='';
+  for(let j=0;j<todo.length;j++){
+    prog(todo.length>1?`Turning part ${j+1} of ${todo.length} into revision…`:'Turning your notes into revision…');
+    const job=todo[j];
+    const input=job.text?BPROMPT+'\n\nNOTES:\n"""\n'+job.text+'\n"""':BPROMPT+'\n\nThe notes are in the attached images (handwritten notes, slides or book pages). Read them carefully. Skip any word you cannot read rather than guessing.';
+    let v;
+    try{v=await sample.json(input,job.imgs?{modelTier:'complex',images:job.imgs}:{modelTier:'complex'})}
+    catch(e){if(e&&e.code==='rate_limited')throw new Error('Too many requests right now. Try again in a minute.');if(e&&e.code==='not_granted')throw new Error('Permission to ask Claude was declined.');continue}
+    if(!v)continue;
+    if(!firstTitle&&v.title)firstTitle=String(v.title).slice(0,80);
+    (Array.isArray(v.posts)?v.posts:[]).forEach(p=>{
+      if(!p||!p.title||!Array.isArray(p.s)||!p.s.length)return;
+      item.posts.push({id:id+'-p'+(pn++),brain:true,from:id,t:T[p.t]?p.t:'misc',title:String(p.title).slice(0,80),hook:String(p.hook||'').slice(0,120),ctx:String(p.ctx||'').slice(0,300),s:p.s.slice(0,6).map(x=>[String(x[0]||'').slice(0,80),String(x[1]||'').slice(0,400)]),cap:String(p.cap||'').slice(0,200),ex:String(p.ex||'').slice(0,1400),flag:String(p.flag||'').slice(0,300),tags:''});
+    });
+    (Array.isArray(v.cards)?v.cards:[]).forEach(c=>{if(c&&c.q&&c.a)item.cards.push({id:id+'-c'+(cn++),from:id,q:String(c.q).slice(0,300),a:String(c.a).slice(0,500)})});
+  }
+  if(!item.posts.length&&!item.cards.length)throw new Error('Could not make revision from that. Try clearer photos or more text.');
+  item.title=item.title||firstTitle||'My notes';
+  item.posts.forEach(p=>p.src='Your notes: '+item.title);
+  BR.unshift(item);await bSave(item);
+  return {item,more};
+}
+
+/* ---------- Brain screen ---------- */
+let btab='rev',bfilter=null,cq=[],ci=0,cshow=false;
+function bdue(){const t=dnum();return BC().filter(c=>!st.srC[c.id]||st.srC[c.id].due<=t)}
+function renderBrain(){
+  $('#bfeedsw').checked=st.brainFeed!==false;
+  if(!ONCLAUDE){
+    $('#bctrl').classList.add('hide');$('#btabs').classList.add('hide');
+    $('#bbody').innerHTML=`<div class="pad"><p>My Brain keeps your own notes private, so it lives in the Claude version of Rounds.</p><a class="btn" href="${CLAUDE_URL}" target="_blank" rel="noopener">Open My Brain in Claude</a></div>`;return;
+  }
+  const np=BP().length,dueP=BP().filter(p=>isDue(p.id)).length,dueC=bdue().length;
+  $('#bstat').textContent=BR.length?`${BR.length} notes · ${np} posts · ${BC().length} cards · ${dueP+dueC} to revise now`:'Paste or upload anything you studied. It turns into posts and flashcards that come back on a revision schedule.';
+  document.querySelectorAll('#btabs button').forEach(b=>b.classList.toggle('on',b.dataset.bt===btab));
+  const B=$('#bbody');
+  if(!BR.length){B.innerHTML='<div class="empty">Your brain is empty. Tap <b>Add what you studied</b> to begin.</div>';return}
+  if(btab==='rev'){
+    let list=BP();if(bfilter)list=list.filter(p=>p.from===bfilter);
+    const ord=feedList(list);
+    const fb=bfilter?`<div class="pad" style="padding-bottom:0"><button class="chip on" id="bclr">${esc((BR.find(b=>b.id===bfilter)||{}).title||'')}  ✕</button></div>`:'';
+    B.innerHTML=fb+(ord.length?ord.map(postHTML).join(''):'')+`<div class="empty">${ord.length?'That\'s all for now.':'Nothing to revise right now.'} Mastered posts come back when they are due.</div>`;
+    const c=$('#bclr');if(c)c.onclick=()=>{bfilter=null;renderBrain()};
+  }
+  if(btab==='cards'){cq=bdue().sort(()=>Math.random()-.5);ci=0;cshow=false;drawCard()}
+  if(btab==='notes'){
+    B.innerHTML='<div class="pad">'+BR.map(b=>`<button class="nrow" data-src="${esc(b.id)}"><b>${esc(b.title)}</b><small>${esc(new Date(b.created).toLocaleDateString())} · ${esc(b.kind)} · ${(b.posts||[]).length} posts · ${(b.cards||[]).length} cards</small></button>`).join('')+'</div>';
+  }
+  if(btab==='ask'){
+    B.innerHTML=`<div class="pad"><textarea id="bq" placeholder="Ask anything from your notes, e.g. What did I write about SIADH?"></textarea><button class="btn" id="bask">Ask my brain</button><div id="bans" class="ans2 hide"></div></div>`;
+    $('#bask').onclick=askBrain;
+  }
+}
+function drawCard(){
+  const B=$('#bbody');
+  if(ci>=cq.length){B.innerHTML=`<div class="empty"><b>${cq.length?'Done for now':'No cards due'}</b><br>Cards come back on their revision day.</div>`;return}
+  const c=cq[ci],src=BR.find(b=>b.id===c.from);
+  B.innerHTML=`<div class="pad"><div class="bcard"><span class="k">${ci+1} of ${cq.length} · ${esc(src?src.title:'')}</span><h3>${esc(c.q)}</h3>${cshow?`<div class="ans">${esc(c.a)}</div><div class="rb"><button class="miss" id="cw">Wrong</button><button class="got" id="cr">Correct</button></div>`:'<button class="tap" id="cs">Tap to reveal</button>'}</div></div>`;
+  if(!cshow)$('#cs').onclick=()=>{cshow=true;drawCard()};
+  else{
+    $('#cr').onclick=()=>{const cur=st.srC[c.id],lvl=cur&&cur.lvl>=0?Math.min(cur.lvl+1,IV.length-1):0;st.srC[c.id]={lvl,due:plus(IV[lvl])};touch();ci++;cshow=false;drawCard()};
+    $('#cw').onclick=()=>{st.srC[c.id]={lvl:-1,due:plus(1)};touch();if(!c.again){cq.push({...c,again:1})}ci++;cshow=false;drawCard()};
+  }
+}
+function openSrc(id){
+  const b=BR.find(x=>x.id===id);if(!b)return;
+  $('#shbox').innerHTML=`<h3>${esc(b.title)}</h3><p class="mute">${esc(new Date(b.created).toLocaleString())} · ${esc(b.kind)}</p>
+  ${(b.imgs||[]).map(im=>`<img class="orig" alt="Your notes" src="${esc(String(im.url).startsWith('https://')||String(im.url).startsWith('/_blob/')?im.url:'/_blob/'+im.id)}">`).join('')}
+  ${b.text?`<div class="otext">${esc(b.text)}</div>`:''}
+  <div class="row"><button class="btn ghost" id="sdel">Delete</button><button class="btn" id="srev">Revise these posts</button></div>
+  <button class="btn ghost" id="sclose">Close</button>`;
+  $('#sh').classList.remove('hide');
+  $('#sclose').onclick=closeSheet;
+  $('#srev').onclick=()=>{bfilter=id;btab='rev';closeSheet();go('brain')};
+  $('#sdel').onclick=()=>{
+    $('#shbox').innerHTML=`<h3>Delete "${esc(b.title)}"?</h3><p>Its posts, cards and saved photos will be removed for good.</p><div class="row"><button class="btn ghost" id="dn">Cancel</button><button class="btn" id="dy">Delete</button></div>`;
+    $('#dn').onclick=closeSheet;
+    $('#dy').onclick=async()=>{await bDel(b);closeSheet();if(bfilter===id)bfilter=null;renderBrain();renderFeed();toast('Deleted')};
+  };
+}
+function openAdd(){
+  $('#shbox').innerHTML=`<h3>Add to My Brain</h3>
+  <input id="btitle" class="inp" placeholder="Title (optional), e.g. Harrison: SIADH" autocomplete="off">
+  <textarea id="btext" placeholder="Paste what you studied"></textarea>
+  <label class="file">Or add photos, PDF or Word files<input type="file" id="bfile" multiple accept="image/*,.pdf,.docx,.txt,.md"></label>
+  <div id="bfiles" class="mute"></div>
+  <div class="row"><button class="btn ghost" id="bcan">Cancel</button><button class="btn" id="bgo">Turn into revision</button></div>
+  <div id="bprog" class="mute" role="status"></div>`;
+  $('#sh').classList.remove('hide');
+  let files=[];
+  $('#bfile').onchange=e=>{files=[...e.target.files];$('#bfiles').textContent=files.map(f=>f.name).join(', ')};
+  $('#bcan').onclick=closeSheet;
+  $('#bgo').onclick=async()=>{
+    const go1=$('#bgo');go1.disabled=true;$('#bcan').disabled=true;
+    const prog=m=>{$('#bprog').textContent=m};
+    try{
+      const {item,more}=await brainAdd($('#btitle').value.trim(),$('#btext').value,files,prog);
+      closeSheet();btab='rev';bfilter=item.id;renderBrain();renderFeed();
+      toast(`Added ${item.posts.length} posts and ${item.cards.length} cards`+(more?'. Long file: only the first part was used':''));
+    }catch(e){prog((e&&e.message)||'Something went wrong. Try again.');go1.disabled=false;$('#bcan').disabled=false}
+  };
+}
+async function askBrain(){
+  const q=$('#bq').value.trim();if(!q)return;
+  const box=$('#bans');box.classList.remove('hide');box.textContent='Thinking…';
+  const sample=await window.claude.use('sample');if(!sample){box.textContent='Claude is not available here.';return}
+  const words=q.toLowerCase().match(/[a-z0-9]{3,}/g)||[];
+  const docs=BR.map(b=>{const body=(b.text||'')+'\n'+(b.posts||[]).map(p=>p.title+'\n'+p.s.map(x=>x.join(': ')).join('\n')+'\n'+p.ex).join('\n')+'\n'+(b.cards||[]).map(c=>c.q+' '+c.a).join('\n');const lo=body.toLowerCase();return {t:b.title,body,sc:words.reduce((s,w)=>s+(lo.split(w).length-1),0)}}).sort((a,b)=>b.sc-a.sc);
+  let ctx='',n=0;for(const d of docs){if(n>=24000)break;const piece=d.body.slice(0,24000-n);ctx+=`### ${d.t}\n${piece}\n\n`;n+=piece.length}
+  try{
+    const res=await sample(`Answer the question using ONLY the student's own notes below. Plain simple words, short. Say which note it came from. If the notes don't cover it, say "That's not in your brain yet."\n\nQUESTION: ${q}\n\nNOTES:\n${ctx}`,{onText:({text})=>{box.textContent=text}});
+    if(res&&res.text)box.textContent=res.text;
+  }catch(e){box.textContent=e&&e.code==='rate_limited'?'Too many requests right now. Try again in a minute.':'Could not answer right now.'}
+}
+$('#badd').onclick=openAdd;
+$('#bmake').onclick=()=>go('create');
+$('#bfeedsw').onchange=e=>{st.brainFeed=e.target.checked;persist();renderFeed();toast(e.target.checked?'My Brain posts will show in your feed':'My Brain posts stay in My Brain')};
+$('#btabs').addEventListener('click',e=>{const b=e.target.closest('[data-bt]');if(b){btab=b.dataset.bt;renderBrain()}});
+$('#bbody').addEventListener('click',e=>{const r=e.target.closest('[data-src]');if(r)openSrc(r.dataset.src)});
 
 function renderAll(){renderStories();renderFeed();head()}
 renderAll();
@@ -653,6 +903,8 @@ fetch('posts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
     if(!db||!u)return;
     const id=await u.id();if(!id)return;
     ref=db.doc('data/users/'+id+'/state');
+    DBH=db;UID=id;try{ASSETS=await window.claude.use('assets')}catch(e){}
+    bLoad();
     const snap=await ref.get();
     if(snap.exists){const d=JSON.parse(JSON.stringify(snap.data()));Object.assign(st,d);migrate();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}ready=true;renderAll()}
     else if(!snap.metadata||!snap.metadata.fromCache){ready=true;flush()}

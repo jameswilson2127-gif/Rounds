@@ -162,11 +162,17 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 .file{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px dashed var(--line);border-radius:12px;margin:10px 0;font-weight:700;cursor:pointer;position:relative}
 .file input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .mute{color:var(--mute);font-size:14px}
+.acctbox:empty{display:none}.pad.acctbox{padding-bottom:0}
+.acct{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.acct.in{flex-wrap:wrap}.acct b{display:block;font-size:15px}.acct small{display:block;color:var(--mute);font-size:13px}
+.acct>div:not(.aav){flex:1}.aav{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;overflow:hidden;flex:none}.aav img{width:100%;height:100%}
+.gbtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:99px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;font-weight:700;font-size:15px}
 .setup{background:var(--card);border-radius:12px;padding:14px 16px;margin-bottom:12px}.setup ol{margin:8px 0 0;padding-left:20px}.setup li{margin:4px 0}.setup a,.mute a{color:#3a6fd8}
 .orig{width:100%;border-radius:10px;margin:6px 0}
 .otext{white-space:pre-wrap;background:var(--card);border-radius:12px;padding:12px;font-size:14px;max-height:50dvh;overflow:auto;margin:8px 0}
 </style>
-<div class="pad"><h2>My Brain</h2><p id="bstat">Paste or upload anything you studied. It turns into posts and flashcards that come back on a revision schedule.</p>
+<div class="pad"><h2>My Brain</h2><div data-acctbox="brain" class="acctbox"></div>
+<p id="bstat">Paste or upload anything you studied. It turns into posts and flashcards that come back on a revision schedule.</p>
 <button class="lnk mute hide" id="gset">Gemini settings</button>
 <div id="bctrl"><button class="btn" id="badd">Add what you studied</button>
 <label class="swl"><input type="checkbox" id="bfeedsw" checked> Show My Brain posts in the main feed</label></div></div>
@@ -210,6 +216,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 .tabh button{flex:1;min-height:46px;font-weight:700;font-size:14px;color:var(--mute);border-bottom:2px solid transparent}
 .tabh button.on{color:var(--ink);border-color:var(--ink)}
 </style>
+<div data-acctbox="profile" class="pad acctbox"></div>
 <div class="prof"><div class="big">R</div><div class="stats"><div><b id="sM">0</b><small>mastered</small></div><div><b id="sS">0</b><small>saved</small></div><div><b id="sR">0%</b><small>reel accuracy</small></div></div></div>
 <div class="bio"><b>Your revision</b> · <span id="revd">0</span> posts today · <span id="dueN">0</span> revisions due<br>Heart a post when you know it cold. It leaves your feed and returns after 1, 3, 7, 14, 30, 60 and 120 days for revision.</div>
 <div class="bars" id="bars"></div>
@@ -421,6 +428,7 @@ let ref=null,ready=false,busy=false,again=false,tm;
 function persist(){
   try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
   clearTimeout(tm);tm=setTimeout(flush,700);
+  if(typeof fbQueue==='function')fbQueue();
 }
 async function flush(){
   if(!ref||!ready)return;
@@ -679,7 +687,7 @@ try{const l=localStorage.getItem(BKEY);if(l)BR=JSON.parse(l)||[]}catch(e){}
 const idb=(()=>{let p;const open=()=>p||(p=new Promise((ok,no)=>{const q=indexedDB.open('rounds',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}));
   const tx=async(m,f)=>{const d=await open();return new Promise((ok,no)=>{const t=d.transaction('kv',m);const q=f(t.objectStore('kv'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)})};
   return{get:k=>tx('readonly',o=>o.get(k)),set:(k,v)=>tx('readwrite',o=>o.put(v,k)),del:k=>tx('readwrite',o=>o.delete(k))}})();
-if(!ONCLAUDE){idb.get('brain').then(v=>{if(Array.isArray(v)){BR=v;renderFeed();if(!$('#brain').classList.contains('hide'))renderBrain()}}).catch(()=>{})}
+const brainLocalP=ONCLAUDE?Promise.resolve():idb.get('brain').then(v=>{if(Array.isArray(v)){BR=v;renderFeed();if(!$('#brain').classList.contains('hide'))renderBrain()}}).catch(()=>{});
 /* Gemini (GitHub version): the key stays on this device and is sent only to Google */
 const GKEY='rounds-gemini-key';
 const GMODELS=['gemini-3.8-flash','gemini-3.5-flash'];
@@ -715,13 +723,15 @@ const BC=()=>BR.flatMap(b=>b.cards||[]);
 const bpath=()=>'data/users/'+UID+'/lists/brain';
 function bLocal(){if(!ONCLAUDE){idb.set('brain',JSON.parse(JSON.stringify(BR))).catch(()=>toast('Could not save on this device'));return}try{localStorage.setItem(BKEY,JSON.stringify(BR))}catch(e){}}
 async function bSave(item){
-  bLocal();
+  item.updated=Date.now();bLocal();
+  if(!ONCLAUDE)fbSaveItem(item);
   if(DBH&&UID){try{await DBH.doc(bpath()+'/'+item.id).set(JSON.parse(JSON.stringify(item)))}catch(e){toast('Saved on this device only')}}
 }
 async function bDel(item){
   BR=BR.filter(b=>b.id!==item.id);bLocal();
   (item.posts||[]).forEach(p=>delete st.sr[p.id]);(item.cards||[]).forEach(c=>delete st.srC[c.id]);syncL();persist();
   if(DBH&&UID){try{await DBH.doc(bpath()+'/'+item.id).delete()}catch(e){}}
+  if(!ONCLAUDE)fbDelItem(item.id);
   for(const im of item.imgs||[]){try{if(im.k)await idb.del(im.k);else if(ASSETS)await ASSETS.delete(im.id)}catch(e){}}
 }
 async function bLoad(){
@@ -981,6 +991,99 @@ $('#bmake').onclick=()=>go('create');
 $('#bfeedsw').onchange=e=>{st.brainFeed=e.target.checked;persist();renderFeed();toast(e.target.checked?'My Brain posts will show in your feed':'My Brain posts stay in My Brain')};
 $('#btabs').addEventListener('click',e=>{const b=e.target.closest('[data-bt]');if(b){btab=b.dataset.bt;renderBrain()}});
 $('#bbody').addEventListener('click',e=>{const r=e.target.closest('[data-src]');if(r)openSrc(r.dataset.src)});
+
+/* ================= ACCOUNTS: Google sign-in + sync with Firebase (GitHub version) ================= */
+const FBCFG={apiKey:"AIzaSyCzGhTDGV8Rk6_zSMZiwdz8uYJxhvAVWiU",authDomain:"rounds211.firebaseapp.com",projectId:"rounds211",storageBucket:"rounds211.firebasestorage.app",messagingSenderId:"249250790282",appId:"1:249250790282:web:addcba9ab819d84333a673"};
+const FBV='11.0.2',FBU='https://www.gstatic.com/firebasejs/'+FBV+'/';
+let FB=null,FU=null,fbBusy=false,fbAgain=false,fbT;
+/* Firestore can't hold arrays inside arrays (slides are [heading, text] pairs), so wrap them */
+const enc=v=>Array.isArray(v)?v.map(x=>Array.isArray(x)?{__a:enc(x)}:enc(x)):(v&&typeof v==='object')?Object.fromEntries(Object.entries(v).filter(([k,x])=>x!==undefined).map(([k,x])=>[k,enc(x)])):v;
+const dec=v=>Array.isArray(v)?v.map(dec):(v&&typeof v==='object')?(Object.keys(v).length===1&&'__a' in v?dec(v.__a):Object.fromEntries(Object.entries(v).map(([k,x])=>[k,dec(x)]))):v;
+const plain=o=>JSON.parse(JSON.stringify(o));
+async function fbLoad(){
+  if(FB)return FB;
+  const [a,u,f]=await Promise.all([import(FBU+'firebase-app.js'),import(FBU+'firebase-auth.js'),import(FBU+'firebase-firestore.js')]);
+  const app=a.initializeApp(FBCFG);
+  FB={u,f,auth:u.getAuth(app),db:f.getFirestore(app)};
+  return FB;
+}
+const fbState=()=>FB.f.doc(FB.db,'users',FU.uid,'meta','state');
+const fbBrain=id=>FB.f.doc(FB.db,'users',FU.uid,'brain',id);
+function fbQueue(){if(!FU)return;clearTimeout(fbT);fbT=setTimeout(fbPush,1200)}
+async function fbPush(){
+  if(!FU)return;if(fbBusy){fbAgain=true;return}fbBusy=true;
+  try{await FB.f.setDoc(fbState(),enc(plain(st)))}catch(e){}
+  fbBusy=false;if(fbAgain){fbAgain=false;fbPush()}
+}
+async function fbSaveItem(item){if(!FU)return;try{await FB.f.setDoc(fbBrain(item.id),enc(plain(item)))}catch(e){toast('Saved on this device. Will sync later.')}}
+async function fbDelItem(id){if(!FU)return;try{await FB.f.deleteDoc(fbBrain(id))}catch(e){}}
+const ymd=s=>{const [y,m,d]=String(s||'').split('-').map(Number);return y?y*10000+m*100+d:0};
+function mergeState(L,R){
+  const o={...L,...R};
+  const pick=(a={},b={})=>{const r={...b};for(const k in a)if(!r[k]||a[k].lvl>r[k].lvl||(a[k].lvl===r[k].lvl&&a[k].due>r[k].due))r[k]=a[k];return r};
+  o.sr=pick(L.sr,R.sr);o.srC=pick(L.srC,R.srC);
+  o.saved=[...new Set([...(R.saved||[]),...(L.saved||[])])];
+  o.seen=[...new Set([...(R.seen||[]),...(L.seen||[])])];
+  o.notes={...(L.notes||{}),...(R.notes||{})};
+  o.rk={...(L.rk||{}),...(R.rk||{})};
+  const g=new Map();[...(L.gen||[]),...(R.gen||[])].forEach(p=>g.set(p.id,p));o.gen=[...g.values()].sort((a,b)=>String(b.id).localeCompare(String(a.id)));
+  o.known=Math.max(L.known||0,R.known||0);o.missed=Math.max(L.missed||0,R.missed||0);
+  if(ymd(L.last)>ymd(R.last)){o.last=L.last;o.streak=L.streak}else if(ymd(L.last)===ymd(R.last))o.streak=Math.max(L.streak||0,R.streak||0);
+  if(L.revDay===R.revDay)o.rev=Math.max(L.rev||0,R.rev||0);else if(ymd(L.revDay)>ymd(R.revDay)){o.revDay=L.revDay;o.rev=L.rev}
+  return o;
+}
+async function fbSync(){
+  try{
+    await brainLocalP;
+    const ss=await FB.f.getDoc(fbState());
+    if(ss.exists())st=mergeState(st,dec(ss.data()));
+    migrate();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+    await fbPush();
+    const qs=await FB.f.getDocs(FB.f.collection(FB.db,'users',FU.uid,'brain'));
+    const remote=new Map(qs.docs.map(d=>[d.id,dec(d.data())]));
+    const m=new Map(BR.map(b=>[b.id,b]));
+    for(const [id,r] of remote){const l=m.get(id);if(!l||(r.updated||0)>=(l.updated||0)){if(l&&l.imgs)r.imgs=l.imgs;m.set(id,r)}}
+    BR=[...m.values()].sort((a,b)=>b.created-a.created);bLocal();
+    for(const b of BR){const r=remote.get(b.id);if(!r||(b.updated||0)>(r.updated||0))await fbSaveItem(b)}
+    renderAll();if(!$('#brain').classList.contains('hide'))renderBrain();if(!$('#profile').classList.contains('hide'))renderProfile();
+    toast('Synced with your account');
+  }catch(e){toast('Could not sync right now')}
+}
+async function signIn(){
+  try{
+    await fbLoad();const p=new FB.u.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+    try{await FB.u.signInWithPopup(FB.auth,p)}
+    catch(e){if(/popup-blocked|operation-not-supported/.test(e&&e.code||''))await FB.u.signInWithRedirect(FB.auth,p);else if(!/popup-closed|cancelled-popup/.test(e&&e.code||''))throw e}
+  }catch(e){toast('Sign-in failed. Check your connection and try again.')}
+}
+function signOutAsk(){
+  $('#shbox').innerHTML=`<h3>Sign out?</h3><p>Your posts, progress and My Brain stay safe in your account. They will be removed from this device until you sign in again. Photos added on this device stay here.</p><div class="row"><button class="btn ghost" id="soN">Cancel</button><button class="btn" id="soY">Sign out</button></div>`;
+  $('#sh').classList.remove('hide');$('#soN').onclick=closeSheet;
+  $('#soY').onclick=async()=>{
+    try{await fbPush();await FB.u.signOut(FB.auth)}catch(e){}
+    try{localStorage.removeItem(KEY)}catch(e){}
+    BR=[];
+    try{await idb.set('brain',[])}catch(e){}
+    location.reload();
+  };
+}
+function acctHTML(where){
+  if(ONCLAUDE)return '';
+  if(FU)return `<div class="acct"><div class="aav">${FU.photoURL&&/^https:\/\//.test(FU.photoURL)?`<img alt="" src="${esc(FU.photoURL)}" referrerpolicy="no-referrer">`:esc((FU.displayName||FU.email||'?')[0].toUpperCase())}</div><div><b>${esc(FU.displayName||'Signed in')}</b><small>${esc(FU.email||'')} · synced</small></div>${where==='profile'?'<button class="lnk" data-acct="out">Sign out</button>':''}</div>`;
+  return `<div class="acct in"><div><b>Save your progress</b><small>Sign in with Google to keep My Brain, revisions and streak across all your devices.</small></div><button class="gbtn" data-acct="in"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Sign in with Google</button></div>`;
+}
+function drawAcct(){
+  document.querySelectorAll('[data-acctbox]').forEach(el=>{el.innerHTML=acctHTML(el.dataset.acctbox)});
+  const big=document.querySelector('.prof .big');if(big)big.textContent=FU?(FU.displayName||FU.email||'R')[0].toUpperCase():'R';
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-acct]');if(!a)return;if(a.dataset.acct==='in')signIn();else signOutAsk()});
+if(!ONCLAUDE){
+  fbLoad().then(()=>{
+    FB.u.getRedirectResult(FB.auth).catch(()=>{});
+    FB.u.onAuthStateChanged(FB.auth,u=>{const was=FU&&FU.uid;FU=u||null;drawAcct();if(FU&&FU.uid!==was)fbSync()});
+  }).catch(()=>{});
+  drawAcct();
+}
 
 function renderAll(){renderStories();renderFeed();head()}
 renderAll();

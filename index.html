@@ -92,9 +92,13 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 .mynote small{display:block;color:var(--mute);font-size:12px;font-weight:700}
 .empty{padding:40px 24px;text-align:center;color:var(--mute)}
 </style>
+<div class="hwrap"><div class="hmain">
 <div class="stories" id="stories"></div>
 <div class="note">Starter posts are written by Claude for revision; check against your textbook before an exam.</div>
 <div id="feed"></div>
+</div>
+<aside class="side" id="side" aria-label="Your day"></aside>
+</div>
 </section>
 
 <!-- EXPLORE -->
@@ -245,12 +249,12 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 .bnav button.on{color:var(--ink)}
 .bnav button.on svg{stroke-width:2.4}
 </style>
-<nav class="bnav">
-<button data-tab="home" class="on" aria-label="Home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></button>
-<button data-tab="explore" aria-label="Explore"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
-<button data-tab="brain" aria-label="My Brain"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 0 0-5.6-1.5A3 3 0 0 0 3.5 7.6a3.5 3.5 0 0 0 .4 6.2A3.5 3.5 0 0 0 7.5 19a3 3 0 0 0 4.5 1z"/><path d="M12 5a3 3 0 0 1 5.6-1.5 3 3 0 0 1 2.9 4.1 3.5 3.5 0 0 1-.4 6.2 3.5 3.5 0 0 1-3.6 5.2A3 3 0 0 1 12 20z"/><path d="M12 5v15"/></svg></button>
-<button data-tab="reels" aria-label="Reels"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5M10 11.5v6l5-3z"/></svg></button>
-<button data-tab="profile" aria-label="Profile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
+<nav class="bnav"><div class="nlogo">Rounds<b>.</b></div>
+<button data-tab="home" class="on" aria-label="Home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span class="lbl">Home</span></button>
+<button data-tab="explore" aria-label="Explore"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="lbl">Explore</span></button>
+<button data-tab="brain" aria-label="My Brain"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 0 0-5.6-1.5A3 3 0 0 0 3.5 7.6a3.5 3.5 0 0 0 .4 6.2A3.5 3.5 0 0 0 7.5 19a3 3 0 0 0 4.5 1z"/><path d="M12 5a3 3 0 0 1 5.6-1.5 3 3 0 0 1 2.9 4.1 3.5 3.5 0 0 1-.4 6.2 3.5 3.5 0 0 1-3.6 5.2A3 3 0 0 1 12 20z"/><path d="M12 5v15"/></svg><span class="lbl">My Brain</span></button>
+<button data-tab="reels" aria-label="Reels"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5M10 11.5v6l5-3z"/></svg><span class="lbl">Reels</span></button>
+<button data-tab="profile" aria-label="Profile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="lbl">Profile</span></button>
 </nav>
 
 <!-- overlays -->
@@ -279,6 +283,58 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 <div id="toast" class="toast hide"></div>
 </div>
 
+<style>
+/* ---------- tablet and laptop ---------- */
+.lbl,.nlogo,.side{display:none}
+.post{max-width:600px;margin-inline:auto}
+@media (min-width:768px){
+  #app{max-width:none;padding-left:88px;padding-bottom:0}
+  .bnav{top:0;bottom:0;left:0;translate:none;width:88px;max-width:none;flex-direction:column;justify-content:flex-start;align-items:center;gap:8px;padding:18px 0;border-top:0;border-right:1px solid var(--line)}
+  .bnav button{width:56px;height:56px;border-radius:14px}
+  .bnav button:hover{background:var(--card)}
+  header{padding-inline:24px}
+  header .logo{display:none}
+  .nlogo{display:block;font-weight:800;font-size:22px;margin-bottom:14px}
+  .nlogo{font-size:0}.nlogo::first-letter{font-size:26px}.nlogo b{font-size:26px;color:var(--acc)}
+  #home,#reels{max-width:640px;margin-inline:auto}
+  #explore,#profile,#brain,#subject,#create{max-width:935px;margin-inline:auto}
+  .post{border:1px solid var(--line);border-radius:12px;margin:16px auto;overflow:hidden;padding-bottom:14px}
+  .slides{max-height:none}
+  .tile{font-size:17px;padding:16px}.tile small{font-size:13px}
+  .grid{gap:4px}
+  #reelbox{height:calc(100dvh - 62px)}
+  .reel{border-radius:16px;margin:8px 0;height:calc(100% - 16px)}
+  .bcard{max-width:600px;margin-inline:auto}
+  .ov{align-items:center}
+  .sheet{align-self:center;border-radius:18px;max-width:560px;max-height:86dvh}
+  #sv .box{height:min(92dvh,900px);width:min(520px,calc(92dvh * .5625));border-radius:18px;overflow:hidden}
+  .toast{bottom:24px}
+}
+@media (hover:none) and (min-width:768px){.nav{opacity:1}}
+@media (min-width:1200px){
+  #app{padding-left:244px}
+  .bnav{width:244px;align-items:stretch;padding:24px 14px}
+  .bnav button{width:auto;height:52px;display:flex;align-items:center;gap:16px;padding:0 14px;font-size:16px}
+  .bnav button.on{font-weight:800}
+  .lbl{display:inline}
+  .nlogo{font-size:28px;padding:0 14px 18px}.nlogo::first-letter{font-size:28px}.nlogo b{font-size:28px}
+  header{display:none}
+  #home{max-width:1000px}
+  .hwrap{display:grid;grid-template-columns:minmax(0,600px) 320px;gap:48px;justify-content:center;padding-top:12px}
+  .side{display:block;position:sticky;top:24px;align-self:start;padding-top:12px}
+  .side h4{margin:18px 0 8px;font-size:14px;color:var(--mute)}
+  .sday{background:var(--card);border-radius:14px;padding:16px}
+  .sday b{font-size:28px;display:block;line-height:1.1}
+  .sday .row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;margin-top:12px}
+  .sday .row2 b{font-size:20px}.sday small{color:var(--mute);font-size:12px}
+  .slist button{display:flex;align-items:center;gap:12px;width:100%;padding:6px 0;text-align:left;min-height:44px}
+  .slist .av{width:36px;height:36px;border:0;font-size:12px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+  .slist small{display:block;color:var(--mute);font-size:12px}
+  .sfoot{color:var(--mute);font-size:12px;margin-top:18px}
+  .side .acct.in{flex-direction:column;align-items:stretch}.side .gbtn{justify-content:center}
+}
+
+</style>
 <script>
 {
 const T={
@@ -461,7 +517,21 @@ function head(){
   const y=new Date();y.setDate(y.getDate()-1);
   const live=st.last===dstr(new Date())||st.last===dstr(y);
   $('#streak').textContent=(live?st.streak:0)+' day streak';
+  renderSide();
 }
+function renderSide(){
+  const el=$('#side');if(!el||getComputedStyle(el).display==='none')return;
+  const y=new Date();y.setDate(y.getDate()-1);const live=st.last===dstr(new Date())||st.last===dstr(y);
+  const dueP=every().filter(p=>isDue(p.id)).length,dueC=(typeof bdue==='function')?bdue().length:0;
+  const today=st.revDay===dstr(new Date())?(st.rev||0):0;
+  const subs=Object.keys(T).filter(k=>k!=='misc').map(t=>({t,n:every().filter(p=>p.t===t).length,m:every().filter(p=>p.t===t&&st.sr[p.id]).length}));
+  el.innerHTML=(typeof acctHTML==='function'?acctHTML('side'):'')+
+  `<div class="sday"><small>Streak</small><b>${live?st.streak:0} days</b><div class="row2"><div><b>${today}</b><small>posts today</small></div><div><b>${dueP}</b><small>posts due</small></div><div><b>${dueC}</b><small>cards due</small></div></div>${dueC?'<button class="btn" id="sideCards">Revise due cards</button>':''}</div>
+  <h4>Subjects</h4><div class="slist">${subs.map(x=>`<button data-subj="${x.t}"><span class="av" style="background:${T[x.t].c}">${esc(ini(T[x.t].n))}</span><span><b>${esc(T[x.t].n)}</b><small>${x.m} of ${x.n} mastered</small></span></button>`).join('')}</div>
+  <div class="sfoot">Rounds · new posts and stories every morning</div>`;
+  const b=$('#sideCards');if(b)b.onclick=()=>{btab='cards';go('brain')};
+}
+addEventListener('resize',()=>{clearTimeout(renderSide._t);renderSide._t=setTimeout(renderSide,200)});
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.add('hide'),1800)}
 
 const IC={
@@ -1123,6 +1193,7 @@ function acctHTML(where){
 }
 function drawAcct(){
   document.querySelectorAll('[data-acctbox]').forEach(el=>{el.innerHTML=acctHTML(el.dataset.acctbox)});
+  renderSide();
   const big=document.querySelector('.prof .big');if(big)big.textContent=FU?(FU.displayName||FU.email||'R')[0].toUpperCase():'R';
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-acct]');if(!a)return;if(a.dataset.acct==='in')signIn();else signOutAsk()});
@@ -1134,7 +1205,7 @@ if(!ONCLAUDE){
   drawAcct();
 }
 
-function renderAll(){renderStories();renderFeed();head()}
+function renderAll(){renderStories();renderFeed();head();renderSide()}
 renderAll();
 
 /* installable app (works on GitHub Pages; ignored where service workers are blocked) */

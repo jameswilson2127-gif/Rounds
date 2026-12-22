@@ -630,9 +630,9 @@ function renderProfile(){
   syncL();$('#sM').textContent=st.liked.length;$('#dueN').textContent=all().filter(p=>isDue(p.id)).length;$('#revd').textContent=st.revDay===dstr(new Date())?(st.rev||0):0;$('#sS').textContent=st.saved.length;$('#sR').textContent=tot?Math.round(st.known*100/tot)+'%':'–';
   $('#bars').innerHTML=Object.keys(T).filter(k=>all().some(p=>p.t===k)).map(k=>{const ps=all().filter(p=>p.t===k),d=ps.filter(p=>st.liked.includes(p.id)).length,pc=Math.round(d*100/ps.length);return `<div class="bar"><span>${esc(T[k].n)}</span><div><i style="width:${pc}%;background:${T[k].c}"></i></div><span>${d}/${ps.length}</span></div>`}).join('');
   ['saved','mine','notes'].forEach(x=>$('#t'+x[0].toUpperCase()+x.slice(1)).classList.toggle('on',ptab===x));
-  let list=ptab==='saved'?all().filter(p=>st.saved.includes(p.id)):ptab==='mine'?st.gen:all().filter(p=>st.notes[p.id]);
+  let list=ptab==='saved'?all().filter(p=>st.saved.includes(p.id)):ptab==='mine'?[...st.gen,...BP()]:all().filter(p=>st.notes[p.id]);
   if(ptab==='notes'){$('#pgrid').innerHTML=list.length?'<div class="pad">'+list.map(p=>`<button class="mynote" style="display:block;width:100%;text-align:left;margin-bottom:8px" data-open="${esc(p.id)}"><small>${esc(p.title)}</small>${esc(st.notes[p.id])}</button>`).join('')+'</div>':'<div class="empty">Tap the speech bubble on a post to add a note.</div>';return}
-  $('#pgrid').innerHTML=list.length?'<div class="grid">'+list.map(p=>`<button class="tile" style="background:${top(p.t).c}" data-open="${esc(p.id)}"><small>${esc(top(p.t).n)}</small>${esc(p.title)}</button>`).join('')+'</div>':`<div class="empty">${ptab==='saved'?'Tap the bookmark on a post to save it here.':'Posts you make with the + tab show up here.'}</div>`;
+  $('#pgrid').innerHTML=list.length?'<div class="grid">'+list.map(p=>`<button class="tile" style="background:${top(p.t).c}" data-open="${esc(p.id)}"><small>${esc(top(p.t).n)}</small>${esc(p.title)}</button>`).join('')+'</div>':`<div class="empty">${ptab==='saved'?'Tap the bookmark on a post to save it here.':'Posts you make, and posts from My Brain, show up here.'}</div>`;
 }
 $('#tSaved').onclick=()=>{ptab='saved';renderProfile()};
 $('#tMine').onclick=()=>{ptab='mine';renderProfile()};

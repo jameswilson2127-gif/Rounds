@@ -1,6 +1,122 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "posts": [
+  {
+   "id": "d20261222-1",
+   "day": "2026-12-22",
+   "t": "heme",
+   "title": "HIT: stop heparin, keep anticoagulating",
+   "hook": "Day 7 on heparin, platelets halved, new leg clot. What now?",
+   "ctx": "Heparin-induced thrombocytopenia (HIT) is an immune reaction to heparin that drops platelets and, oddly, causes clots.",
+   "s": [
+    [
+     "Score it first",
+     "Use the 4Ts score, not a gut feeling.\nLow score: ASH says do not test for HIT and keep the heparin.\nTypical onset: 5 to 14 days after heparin starts."
+    ],
+    [
+     "Intermediate or high score",
+     "Stop all heparin, flushes included.\nStart a non-heparin thinner: argatroban, bivalirudin, danaparoid, fondaparinux or a DOAC.\nHigh score: full treatment dose."
+    ],
+    [
+     "Three things not to do",
+     "No routine platelet transfusion.\nNo warfarin until platelets recover, usually to 150 or more.\nNo routine IVC filter."
+    ],
+    [
+     "Look for hidden clots",
+     "Silent leg DVT is found in 12 to 44% of HIT patients.\nSo ASH suggests a leg ultrasound.\nNo clot: treat at least until platelets recover."
+    ]
+   ],
+   "cap": "HIT: 4Ts not low? Stop all heparin, start a non-heparin thinner. No warfarin until platelets recover.",
+   "ex": "Why do low platelets cause clots? The body makes antibodies against heparin stuck to a platelet protein (PF4). These antibodies switch platelets on. Switched-on platelets clump into clots and get used up. So the count falls because platelets are busy clotting, not because they are missing.\n\nWhy is stopping heparin not enough? The clotting storm keeps going for days after the trigger is gone. Like a fire that keeps burning after you remove the match. You need a different thinner to hold it down.\n\nWhy no platelet transfusion? New platelets get switched on too. It is adding fuel.\n\nWhy no early warfarin? It first lowers the body's own natural anticoagulant (protein C), so for a short time clotting gets worse. Wait until platelets recover.\n\nWhy 5 to 14 days? The body needs time to make antibodies. Heparin in the last 30 days can drop platelets within hours.",
+   "tags": "#HIT #ASH",
+   "src": "ASH 2018 Guidelines for VTE: Heparin-Induced Thrombocytopenia (Cuker et al., Blood Adv 2018;2:3360-92); Harrison's 22nd ed."
+  },
+  {
+   "id": "d20261222-2",
+   "day": "2026-12-22",
+   "t": "nephro",
+   "title": "CKD: the SGLT2 inhibitor rules",
+   "hook": "eGFR 28, ACR 350 mg/g, no diabetes. Start an SGLT2 inhibitor?",
+   "ctx": "SGLT2 inhibitors (dapagliflozin, empagliflozin) make the kidney pass sugar and salt in the urine, and they protect the kidney.",
+   "s": [
+    [
+     "Who gets one (KDIGO 2024)",
+     "Type 2 diabetes + CKD, eGFR 20 or more.\nAny CKD, eGFR 20 or more, with ACR 200 mg/g or more.\nCKD with heart failure, any ACR.\nAll strong (1A)."
+    ],
+    [
+     "Diabetes not needed",
+     "eGFR 20 to 45 with ACR under 200 mg/g: KDIGO suggests one too (2B).\nThe kidney benefit does not depend on sugar."
+    ],
+    [
+     "The early eGFR dip",
+     "eGFR often falls a little after starting.\nThis is expected and reversible.\nKDIGO: not a reason to stop."
+    ],
+    [
+     "Pause, but keep",
+     "Pause in long fasting, surgery or critical illness: ketosis risk.\nOnce started, keep it even if eGFR falls below 20, until dialysis or transplant."
+    ]
+   ],
+   "cap": "CKD with eGFR 20 or more: start an SGLT2 inhibitor. Expect a small eGFR dip. Keep it going, even below 20.",
+   "ex": "Why do these drugs protect the kidney? In CKD the surviving filters work overtime under high pressure. That wears them out. SGLT2 inhibitors send more salt down the tubule. The kidney senses this and tightens the small artery going into the filter. Less pressure, less wear. Like turning down the tap on a hose that is about to burst.\n\nWhy the early eGFR dip? It is the same effect. Lower pressure means a little less filtering at first. It is the drug working, not damage. Over the years, kidney function falls more slowly.\n\nWhy does it work without diabetes? The protection comes from the pressure effect, not from lowering sugar.\n\nWhy pause when someone is very ill or not eating? The body starts burning fat for fuel, and these drugs push that further. Ketones can build up even when sugar looks normal.",
+   "tags": "#CKD #KDIGO",
+   "src": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024), section 3.7"
+  },
+  {
+   "id": "d20261222-3",
+   "day": "2026-12-22",
+   "t": "rheum",
+   "title": "RA: methotrexate first, then sort",
+   "hook": "New RA, anti-CCP positive, very active. What is step one?",
+   "ctx": "Rheumatoid arthritis is an autoimmune disease where the joint lining swells and, if left alone, eats into bone.",
+   "s": [
+    [
+     "Start on day one",
+     "Start a DMARD as soon as RA is diagnosed.\nMethotrexate should be part of the first plan.\nCannot take it? Leflunomide or sulfasalazine."
+    ],
+    [
+     "Aim and check",
+     "Target: lasting remission or low disease activity.\nCheck every 1 to 3 months while active.\nNo real gain by 3 months, or target missed by 6: change."
+    ],
+    [
+     "Steroids as a bridge",
+     "Short-term steroids when starting or changing a DMARD.\nTaper and stop them as fast as you safely can."
+    ],
+    [
+     "First DMARD failed",
+     "No bad signs: try another conventional DMARD.\nBad signs (autoantibodies, high activity, early erosions): add a biologic.\nJAK inhibitor only after weighing heart, cancer and clot risk."
+    ]
+   ],
+   "cap": "RA: methotrexate plus short steroids now. Target missed at 3 to 6 months with bad signs: add a biologic.",
+   "ex": "Why start at once? Joint damage happens early and is permanent. Bone that is eaten away does not grow back. Like putting out a kitchen fire before it reaches the walls.\n\nWhy steroids, and why short? Methotrexate takes weeks to work. Steroids calm the joints in days, so they bridge the gap. Used for long, they thin bones, raise sugar and invite infection.\n\nWhy look for bad signs? Autoantibodies, high activity and early erosions predict fast damage. These patients need a stronger drug sooner. Others can try a second tablet first.\n\nWhy keep methotrexate with the biologic? EULAR advises adding the biologic to the conventional drug, because they work better together.\n\nWhy care with JAK inhibitors? A large safety trial (ORAL Surveillance) found more heart events and cancers with tofacitinib than with TNF blockers in older people with risk factors.",
+   "tags": "#RA #EULAR",
+   "src": "EULAR recommendations for RA, 2022 update (Smolen et al., Ann Rheum Dis 2023;82:3-18); ORAL Surveillance (Ytterberg et al., NEJM 2022)"
+  },
+  {
+   "id": "d20261222-4",
+   "day": "2026-12-22",
+   "t": "cardio",
+   "title": "Very high BP: treat organs, not numbers",
+   "hook": "Ward call: BP 196/112, patient feels fine. Push IV drugs?",
+   "ctx": "Severely raised BP is above about 180/110; it is an emergency only when an organ is being newly damaged.",
+   "s": [
+    [
+     "Two very different patients",
+     "Above 180/110 with new organ damage: hypertensive emergency.\nSame BP, no organ damage: asymptomatic markedly raised BP.\nThe word 'urgency' has been dropped."
+    ],
+    [
+     "No organ damage",
+     "Often needs no rapid treatment.\nFirst check for a wrong reading or a temporary, fixable cause.\nAHA advises caution with IV drugs here."
+    ],
+    [
+     "Emergency: the organ sets the goal",
+     "Aortic dissection: SBP under 120, fast.\nPulmonary oedema or ACS: SBP under 140.\nEncephalopathy: MAP down 20 to 25%.\nKidney injury: MAP down 20 to 25% over hours."
+    ]
+   ],
+   "cap": "High BP alone is not an emergency. New organ damage is. Then the organ decides how low and how fast.",
+   "ex": "Why not drop BP fast in a well patient? In long-standing high BP, the brain and kidneys get used to high pressure. They need it to get enough blood. A sudden fall leaves them short, and that can cause a stroke or kidney injury. Like a tall building used to strong water pressure: cut it suddenly and the top floors run dry.\n\nWhy check the reading first? Very high numbers are often a wrong cuff, pain or another passing cause. Treating the number can overshoot and harm.\n\nWhy is dissection so fast and so low? Every heartbeat pushes the tear further open. Lowering the pressure stops the split from spreading. Here high pressure is the bigger danger.\n\nWhy lower BP in pulmonary oedema? A tired heart is pumping against high pressure. Lower the pressure and it pumps easier, so fluid drains from the lungs.",
+   "tags": "#Hypertension #AHA",
+   "src": "AHA Scientific Statement: Management of Elevated BP in the Acute Care Setting (Hypertension 2024), as summarised in Am Fam Physician 2026;113(1):100-101; Harrison's 22nd ed."
+  },
   {
    "id": "d20261221-1",
    "day": "2026-12-21",
@@ -698,6 +814,26 @@
    "t": "pulm",
    "q": "AHA/ACC 2026: PE with normal BP but high lactate and AKI?",
    "a": "Category D2, normotensive shock. Organs are starving even though BP holds."
+  },
+  {
+   "t": "heme",
+   "q": "Suspected HIT, low 4Ts score: what does ASH advise?",
+   "a": "No HIT test, keep the heparin. With a low chance, tests mislead more than they help."
+  },
+  {
+   "t": "nephro",
+   "q": "KDIGO 2024: on an SGLT2 inhibitor, eGFR now 18. Stop it?",
+   "a": "No. Keep it unless not tolerated or dialysis/transplant starts."
+  },
+  {
+   "t": "rheum",
+   "q": "EULAR 2022: which drug belongs in the first RA plan?",
+   "a": "Methotrexate, with short-term steroids as a bridge while it starts working."
+  },
+  {
+   "t": "cardio",
+   "q": "Aortic dissection: SBP target?",
+   "a": "Under 120 mm Hg, fast. Each heartbeat pushes the tear further open."
   }
  ]
 }

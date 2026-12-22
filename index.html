@@ -158,10 +158,12 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 .file{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px dashed var(--line);border-radius:12px;margin:10px 0;font-weight:700;cursor:pointer;position:relative}
 .file input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .mute{color:var(--mute);font-size:14px}
+.setup{background:var(--card);border-radius:12px;padding:14px 16px;margin-bottom:12px}.setup ol{margin:8px 0 0;padding-left:20px}.setup li{margin:4px 0}.setup a,.mute a{color:#3a6fd8}
 .orig{width:100%;border-radius:10px;margin:6px 0}
 .otext{white-space:pre-wrap;background:var(--card);border-radius:12px;padding:12px;font-size:14px;max-height:50dvh;overflow:auto;margin:8px 0}
 </style>
 <div class="pad"><h2>My Brain</h2><p id="bstat">Paste or upload anything you studied. It turns into posts and flashcards that come back on a revision schedule.</p>
+<button class="lnk mute hide" id="gset">Gemini settings</button>
 <div id="bctrl"><button class="btn" id="badd">Add what you studied</button>
 <label class="swl"><input type="checkbox" id="bfeedsw" checked> Show My Brain posts in the main feed</label></div></div>
 <div class="tabh" id="btabs"><button data-bt="rev" class="on">Revise</button><button data-bt="cards">Cards</button><button data-bt="notes">Notes</button><button data-bt="ask">Ask</button></div>
@@ -642,20 +644,20 @@ $('#gbtn').onclick=async()=>{
   const topic=$('#gtopic').value.trim();
   if(!topic){$('#gstat').textContent='Type a topic first.';return}
   if(!sample){try{sample=await window.claude?.use('sample')}catch(e){}}
-  if(!sample){$('#gstat').textContent='Making posts needs Claude, which is not available in this view. Open the app from claude.ai while signed in.';return}
+  if(!sample&&!(!ONCLAUDE&&gkey())){$('#gstat').textContent=ONCLAUDE?'Claude is not available in this view.':'Add your Gemini key in My Brain → Gemini settings first.';return}
   const b=$('#gbtn');b.disabled=true;b.textContent='Writing your post…';$('#gstat').textContent='';
   const prompt=`You write high-yield internal medicine revision posts for a medicine postgraduate preparing for INICET and NEET SS super-speciality exams. Topic: "${topic}".
 Write it so a tired reader learns it without effort: plain everyday words, short sentences, one idea per slide, explain WHY things happen, use a simple analogy where it helps. Assume the reader has forgotten the basics.
 Return only JSON: {"t": one of ["cardio","neuro","nephro","heme","endo","id","pulm","gi","rheum","misc"], "title": short title under 45 characters, "hook": a curious one-line question or bedside scenario under 70 characters, "ctx": one plain sentence recapping what the condition or drug is, "slides": 3 to 5 items of {"h": heading under 40 characters, "b": body under 200 characters, may use \\n line breaks}, "cap": the one thing to remember, under 110 characters, "ex": a simple explanation of the why behind the post in 3 to 5 short paragraphs separated by \\n\\n, under 900 characters, "tags": 2 or 3 hashtags in one string}.
 Be accurate and current (follow latest major guidelines), numbers where they matter, no fluff. If unsure of a figure, leave it out.`;
   try{
-    const v=await sample.json(prompt,{modelTier:'complex'});
-    if(!v||!v.title||!Array.isArray(v.slides)||!v.slides.length)throw new Error('bad');
+    const v=sample?await sample.json(prompt,{modelTier:'complex'}):await gemini(prompt,null,true);
+    if(!v||!v.title||!Array.isArray(v.slides)||!v.slides.length)throw new Error('Could not make that post. Try rewording the topic.');
     const p={id:'g'+Date.now(),mine:true,t:T[v.t]?v.t:'misc',title:String(v.title).slice(0,80),s:v.slides.slice(0,6).map(x=>[String(x.h||'').slice(0,80),String(x.b||'').slice(0,400)]),cap:String(v.cap||'').slice(0,200),hook:String(v.hook||'').slice(0,120),ctx:String(v.ctx||'').slice(0,300),ex:String(v.ex||'').slice(0,1400),tags:String(v.tags||'').slice(0,80)};
     st.gen=[p,...st.gen].slice(0,60);touch();renderFeed();$('#gtopic').value='';
     go('home');toast('Posted to your feed');
   }catch(e){
-    $('#gstat').textContent=e&&e.code==='rate_limited'?'Too many requests right now. Try again in a minute.':e&&e.code==='not_granted'?'Permission to ask Claude was declined.':'Could not make that post. Try rewording the topic.';
+    $('#gstat').textContent=e&&e.message&&!e.code?e.message:e&&e.code==='rate_limited'?'Too many requests right now. Try again in a minute.':e&&e.code==='not_granted'?'Permission to ask Claude was declined.':'Could not make that post. Try rewording the topic.';
   }
   b.disabled=false;b.textContent='Create post';
 };
@@ -666,10 +668,45 @@ const CLAUDE_URL='https://claude.ai/artifact/TWnThWT2v1qGdqLXorcCPU';
 const BKEY='rounds-brain';
 let BR=[],DBH=null,UID=null,ASSETS=null;
 try{const l=localStorage.getItem(BKEY);if(l)BR=JSON.parse(l)||[]}catch(e){}
+/* on-device store (GitHub version): IndexedDB holds notes and photos */
+const idb=(()=>{let p;const open=()=>p||(p=new Promise((ok,no)=>{const q=indexedDB.open('rounds',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}));
+  const tx=async(m,f)=>{const d=await open();return new Promise((ok,no)=>{const t=d.transaction('kv',m);const q=f(t.objectStore('kv'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)})};
+  return{get:k=>tx('readonly',o=>o.get(k)),set:(k,v)=>tx('readwrite',o=>o.put(v,k)),del:k=>tx('readwrite',o=>o.delete(k))}})();
+if(!ONCLAUDE){idb.get('brain').then(v=>{if(Array.isArray(v)){BR=v;renderFeed();if(!$('#brain').classList.contains('hide'))renderBrain()}}).catch(()=>{})}
+/* Gemini (GitHub version): the key stays on this device and is sent only to Google */
+const GKEY='rounds-gemini-key';
+const GMODELS=['gemini-3.8-flash','gemini-3.5-flash'];
+const gkey=()=>{try{return localStorage.getItem(GKEY)||''}catch(e){return ''}};
+const b64=blob=>new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]);fr.onerror=()=>no(fr.error);fr.readAsDataURL(blob)});
+async function gemini(prompt,imgs,json){
+  const k=gkey();if(!k)throw new Error('Add your Gemini key first (Gemini settings in My Brain).');
+  const parts=[{text:prompt}];for(const im of imgs||[])parts.push({inline_data:{mime_type:'image/jpeg',data:await b64(im)}});
+  const body={contents:[{role:'user',parts}]};if(json)body.generationConfig={responseMimeType:'application/json'};
+  let last='';
+  for(const m of GMODELS){
+    const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify(body)});
+    if(res.status===404){last='Model not available';continue}
+    const j=await res.json().catch(()=>({}));
+    if(!res.ok){const msg=(j.error&&j.error.message)||('Error '+res.status);if(res.status===400&&/API key/i.test(msg))throw new Error('Gemini says the key is not valid. Check it in Gemini settings.');if(res.status===429)throw new Error('Gemini limit reached. Wait a minute and try again.');throw new Error('Gemini: '+msg)}
+    const t=((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('');
+    if(!json)return t;
+    try{return JSON.parse(t.replace(/^```(json)?|```$/g,'').trim())}catch(e){return null}
+  }
+  throw new Error('Gemini: '+last);
+}
+/* one helper for both versions: Claude inside Claude, Gemini on GitHub */
+async function aiJson(prompt,imgs){
+  if(ONCLAUDE){const sm=await window.claude.use('sample');if(!sm)throw new Error('Claude is not available here.');return await sm.json(prompt,imgs&&imgs.length?{modelTier:'complex',images:imgs}:{modelTier:'complex'})}
+  return await gemini(prompt,imgs,true);
+}
+async function aiText(prompt,onText){
+  if(ONCLAUDE){const sm=await window.claude.use('sample');if(!sm)throw new Error('Claude is not available here.');const r=await sm(prompt,{onText});return r&&r.text||''}
+  const t=await gemini(prompt,null,false);onText&&onText({text:t});return t;
+}
 const BP=()=>BR.flatMap(b=>b.posts||[]);
 const BC=()=>BR.flatMap(b=>b.cards||[]);
 const bpath=()=>'data/users/'+UID+'/lists/brain';
-function bLocal(){try{localStorage.setItem(BKEY,JSON.stringify(BR.map(b=>({...b,imgs:b.imgs||[]}))))}catch(e){}}
+function bLocal(){if(!ONCLAUDE){idb.set('brain',JSON.parse(JSON.stringify(BR))).catch(()=>toast('Could not save on this device'));return}try{localStorage.setItem(BKEY,JSON.stringify(BR))}catch(e){}}
 async function bSave(item){
   bLocal();
   if(DBH&&UID){try{await DBH.doc(bpath()+'/'+item.id).set(JSON.parse(JSON.stringify(item)))}catch(e){toast('Saved on this device only')}}
@@ -678,7 +715,7 @@ async function bDel(item){
   BR=BR.filter(b=>b.id!==item.id);bLocal();
   (item.posts||[]).forEach(p=>delete st.sr[p.id]);(item.cards||[]).forEach(c=>delete st.srC[c.id]);syncL();persist();
   if(DBH&&UID){try{await DBH.doc(bpath()+'/'+item.id).delete()}catch(e){}}
-  if(ASSETS)for(const im of item.imgs||[]){try{await ASSETS.delete(im.id)}catch(e){}}
+  for(const im of item.imgs||[]){try{if(im.k)await idb.del(im.k);else if(ASSETS)await ASSETS.delete(im.id)}catch(e){}}
 }
 async function bLoad(){
   try{
@@ -733,9 +770,9 @@ Return only JSON:
  "posts": [{"t": one of ["cardio","neuro","nephro","heme","endo","id","pulm","gi","rheum","misc"], "title": under 45 characters, "hook": a curious one-line question or bedside scenario under 70 characters, "ctx": one plain sentence recapping what the condition or drug is, "s": [[heading under 40 characters, body under 200 characters, may use \\n line breaks], 2 to 5 slides], "cap": the one thing to remember, under 110 characters, "ex": simple explanation of the why in 2 to 4 short paragraphs separated by \\n\\n, under 800 characters, "flag": "" or a short note on what to double-check}],
  "cards": [{"q": question, "a": short answer}]}`;
 async function brainAdd(title,text,files,prog){
-  const sample=await window.claude.use('sample');
-  if(!sample)throw new Error('Claude is not available here.');
-  let lim={};try{lim=await sample.limits()}catch(e){}
+  let lim={images:true};
+  if(ONCLAUDE){const sample=await window.claude.use('sample');if(!sample)throw new Error('Claude is not available here.');try{lim=await sample.limits()}catch(e){lim={}}}
+  else if(!gkey())throw new Error('Add your Gemini key first (Gemini settings above).');
   let allText=text.trim(),imgs=[],kinds=[],more=false;
   for(const f of files){
     const n=f.name.toLowerCase();
@@ -754,15 +791,16 @@ async function brainAdd(title,text,files,prog){
   const id='b'+Date.now().toString(36);
   const item={id,title:title||'',created:Date.now(),kind:kinds.length?[...new Set(kinds)].join(', '):'text',text:allText.slice(0,40000),imgs:[],posts:[],cards:[]};
   /* keep the original photos */
-  if(imgs.length&&ASSETS){for(let i=0;i<imgs.length;i++){prog('Saving photo '+(i+1)+' of '+imgs.length);try{const a=await ASSETS.upload(imgs[i]);item.imgs.push({id:a.id,url:a.url})}catch(e){}}}
+  if(imgs.length&&!ONCLAUDE){for(let i=0;i<imgs.length;i++){const k='img-'+id+'-'+i;try{await idb.set(k,imgs[i]);item.imgs.push({k})}catch(e){}}}
+  else if(imgs.length&&ASSETS){for(let i=0;i<imgs.length;i++){prog('Saving photo '+(i+1)+' of '+imgs.length);try{const a=await ASSETS.upload(imgs[i]);item.imgs.push({id:a.id,url:a.url})}catch(e){}}}
   let pn=0,cn=0,firstTitle='';
   for(let j=0;j<todo.length;j++){
     prog(todo.length>1?`Turning part ${j+1} of ${todo.length} into revision…`:'Turning your notes into revision…');
     const job=todo[j];
     const input=job.text?BPROMPT+'\n\nNOTES:\n"""\n'+job.text+'\n"""':BPROMPT+'\n\nThe notes are in the attached images (handwritten notes, slides or book pages). Read them carefully. Skip any word you cannot read rather than guessing.';
     let v;
-    try{v=await sample.json(input,job.imgs?{modelTier:'complex',images:job.imgs}:{modelTier:'complex'})}
-    catch(e){if(e&&e.code==='rate_limited')throw new Error('Too many requests right now. Try again in a minute.');if(e&&e.code==='not_granted')throw new Error('Permission to ask Claude was declined.');continue}
+    try{v=await aiJson(input,job.imgs)}
+    catch(e){if(e&&e.code==='rate_limited')throw new Error('Too many requests right now. Try again in a minute.');if(e&&e.code==='not_granted')throw new Error('Permission to ask Claude was declined.');if(!ONCLAUDE)throw e;continue}
     if(!v)continue;
     if(!firstTitle&&v.title)firstTitle=String(v.title).slice(0,80);
     (Array.isArray(v.posts)?v.posts:[]).forEach(p=>{
@@ -783,10 +821,14 @@ let btab='rev',bfilter=null,cq=[],ci=0,cshow=false;
 function bdue(){const t=dnum();return BC().filter(c=>!st.srC[c.id]||st.srC[c.id].due<=t)}
 function renderBrain(){
   $('#bfeedsw').checked=st.brainFeed!==false;
-  if(!ONCLAUDE){
+  $('#gset').classList.toggle('hide',ONCLAUDE);
+  if(!ONCLAUDE&&!gkey()){
     $('#bctrl').classList.add('hide');$('#btabs').classList.add('hide');
-    $('#bbody').innerHTML=`<div class="pad"><p>My Brain keeps your own notes private, so it lives in the Claude version of Rounds.</p><a class="btn" href="${CLAUDE_URL}" target="_blank" rel="noopener">Open My Brain in Claude</a></div>`;return;
+    $('#bstat').textContent='Turn anything you studied into posts and flashcards, using Google Gemini.';
+    $('#bbody').innerHTML=`<div class="pad"><div class="setup"><b>One-time setup</b><ol><li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in with Google.</li><li>Tap <b>Create API key</b> and copy it.</li><li>Paste it below. It is saved only on this device and sent only to Google.</li></ol></div><button class="btn" id="gopen">Add Gemini key</button></div>`;
+    $('#gopen').onclick=openGemini;return;
   }
+  $('#bctrl').classList.remove('hide');$('#btabs').classList.remove('hide');
   const np=BP().length,dueP=BP().filter(p=>isDue(p.id)).length,dueC=bdue().length;
   $('#bstat').textContent=BR.length?`${BR.length} notes · ${np} posts · ${BC().length} cards · ${dueP+dueC} to revise now`:'Paste or upload anything you studied. It turns into posts and flashcards that come back on a revision schedule.';
   document.querySelectorAll('#btabs button').forEach(b=>b.classList.toggle('on',b.dataset.bt===btab));
@@ -822,11 +864,12 @@ function drawCard(){
 function openSrc(id){
   const b=BR.find(x=>x.id===id);if(!b)return;
   $('#shbox').innerHTML=`<h3>${esc(b.title)}</h3><p class="mute">${esc(new Date(b.created).toLocaleString())} · ${esc(b.kind)}</p>
-  ${(b.imgs||[]).map(im=>`<img class="orig" alt="Your notes" src="${esc(String(im.url).startsWith('https://')||String(im.url).startsWith('/_blob/')?im.url:'/_blob/'+im.id)}">`).join('')}
+  ${(b.imgs||[]).map(im=>im.k?`<img class="orig" alt="Your notes" data-k="${esc(im.k)}">`:`<img class="orig" alt="Your notes" src="${esc(String(im.url).startsWith('https://')||String(im.url).startsWith('/_blob/')?im.url:'/_blob/'+im.id)}">`).join('')}
   ${b.text?`<div class="otext">${esc(b.text)}</div>`:''}
   <div class="row"><button class="btn ghost" id="sdel">Delete</button><button class="btn" id="srev">Revise these posts</button></div>
   <button class="btn ghost" id="sclose">Close</button>`;
   $('#sh').classList.remove('hide');
+  document.querySelectorAll('#shbox img[data-k]').forEach(async im=>{try{const bl=await idb.get(im.dataset.k);if(bl)im.src=URL.createObjectURL(bl)}catch(e){}});
   $('#sclose').onclick=closeSheet;
   $('#srev').onclick=()=>{bfilter=id;btab='rev';closeSheet();go('brain')};
   $('#sdel').onclick=()=>{
@@ -860,15 +903,29 @@ function openAdd(){
 async function askBrain(){
   const q=$('#bq').value.trim();if(!q)return;
   const box=$('#bans');box.classList.remove('hide');box.textContent='Thinking…';
-  const sample=await window.claude.use('sample');if(!sample){box.textContent='Claude is not available here.';return}
   const words=q.toLowerCase().match(/[a-z0-9]{3,}/g)||[];
   const docs=BR.map(b=>{const body=(b.text||'')+'\n'+(b.posts||[]).map(p=>p.title+'\n'+p.s.map(x=>x.join(': ')).join('\n')+'\n'+p.ex).join('\n')+'\n'+(b.cards||[]).map(c=>c.q+' '+c.a).join('\n');const lo=body.toLowerCase();return {t:b.title,body,sc:words.reduce((s,w)=>s+(lo.split(w).length-1),0)}}).sort((a,b)=>b.sc-a.sc);
   let ctx='',n=0;for(const d of docs){if(n>=24000)break;const piece=d.body.slice(0,24000-n);ctx+=`### ${d.t}\n${piece}\n\n`;n+=piece.length}
   try{
-    const res=await sample(`Answer the question using ONLY the student's own notes below. Plain simple words, short. Say which note it came from. If the notes don't cover it, say "That's not in your brain yet."\n\nQUESTION: ${q}\n\nNOTES:\n${ctx}`,{onText:({text})=>{box.textContent=text}});
-    if(res&&res.text)box.textContent=res.text;
-  }catch(e){box.textContent=e&&e.code==='rate_limited'?'Too many requests right now. Try again in a minute.':'Could not answer right now.'}
+    await aiText(`Answer the question using ONLY the student's own notes below. Plain simple words, short. Say which note it came from. If the notes don't cover it, say "That's not in your brain yet."\n\nQUESTION: ${q}\n\nNOTES:\n${ctx}`,({text})=>{box.textContent=text});
+  }catch(e){box.textContent=e&&e.code==='rate_limited'?'Too many requests right now. Try again in a minute.':(e&&e.message)||'Could not answer right now.'}
 }
+function openGemini(){
+  const has=!!gkey();
+  $('#shbox').innerHTML=`<h3>Gemini settings</h3><p class="mute">Your key is saved only on this device and sent only to Google's Gemini service. Get one free at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</p>
+  <input id="gkeyin" class="inp" type="password" autocomplete="off" placeholder="${has?'Key saved. Paste a new one to replace it':'Paste your Gemini API key'}">
+  <div class="row"><button class="btn ghost" id="gcan">${has?'Remove key':'Cancel'}</button><button class="btn" id="gsave">Save and test</button></div><div id="gmsg" class="mute" role="status"></div>`;
+  $('#sh').classList.remove('hide');
+  $('#gcan').onclick=()=>{if(has){try{localStorage.removeItem(GKEY)}catch(e){}toast('Key removed')}closeSheet();renderBrain()};
+  $('#gsave').onclick=async()=>{
+    const v=$('#gkeyin').value.trim();if(!v){$('#gmsg').textContent='Paste a key first.';return}
+    const old=gkey();try{localStorage.setItem(GKEY,v)}catch(e){$('#gmsg').textContent='This browser blocked saving.';return}
+    $('#gmsg').textContent='Testing…';
+    try{await gemini('Reply with the single word OK.',null,false);closeSheet();renderBrain();toast('Gemini connected')}
+    catch(e){try{old?localStorage.setItem(GKEY,old):localStorage.removeItem(GKEY)}catch(x){}$('#gmsg').textContent=e.message||'That key did not work.'}
+  };
+}
+$('#gset').onclick=openGemini;
 $('#badd').onclick=openAdd;
 $('#bmake').onclick=()=>go('create');
 $('#bfeedsw').onchange=e=>{st.brainFeed=e.target.checked;persist();renderFeed();toast(e.target.checked?'My Brain posts will show in your feed':'My Brain posts stay in My Brain')};

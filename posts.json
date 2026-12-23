@@ -1,6 +1,126 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "posts": [
+  {
+   "id": "d20261223-1",
+   "day": "2026-12-23",
+   "t": "neuro",
+   "title": "Minor stroke or TIA: two antiplatelets",
+   "hook": "Weakness that fixed itself in an hour. Is aspirin alone enough?",
+   "ctx": "A TIA is a short brain warning attack; a minor stroke is a small stroke with mild deficits. Both often come back soon.",
+   "s": [
+    [
+     "Who gets two drugs",
+     "Minor stroke: NIHSS 3 or less.\nOr high-risk TIA: ABCD2 score 4 or more.\nNot caused by a clot from the heart (non-cardioembolic)."
+    ],
+    [
+     "The usual plan",
+     "Start within 24 hours of symptom onset.\nAspirin plus clopidogrel for 21 days.\nThen one antiplatelet only, long term."
+    ],
+    [
+     "The other option",
+     "ESO suggests aspirin plus ticagrelor for 30 days.\nFor minor stroke up to NIHSS 5.\nThen back to one drug."
+    ],
+    [
+     "Guidelines differ a little",
+     "AHA/ASA 2021 allows 21 to 90 days of dual therapy.\nESO 2021 says 21 days.\nBoth agree: start early, keep it short."
+    ]
+   ],
+   "cap": "Minor stroke (NIHSS 3 or less) or high-risk TIA: aspirin plus clopidogrel within 24 h, for 21 days, then one.",
+   "ex": "Why rush? The risk of a second stroke is highest in the first days after a TIA or minor stroke. The clot-forming process in the artery is still active. So the drugs help most if they start early.\n\nWhy two drugs? Aspirin and clopidogrel block platelets in two different ways. Think of two locks on one door. Together they stop platelets sticking much better than one alone.\n\nWhy stop after 21 days? The benefit is mostly early, while the danger is high. Bleeding risk keeps adding up every day you stay on two drugs. After a few weeks, the bleeding cost is bigger than the benefit.\n\nWhy not for heart clots? Those clots come from AF and need an anticoagulant, not antiplatelets.",
+   "tags": "#stroke #TIA",
+   "src": "ESO expedited recommendation on short-term DAPT after minor stroke and high-risk TIA (Dawson et al., Eur Stroke J 2021); AHA/ASA 2021 Guideline for Prevention of Stroke in Patients with Stroke and TIA"
+  },
+  {
+   "id": "d20261223-2",
+   "day": "2026-12-23",
+   "t": "id",
+   "title": "Septic shock: the first hours",
+   "hook": "Fever, BP 80/50, lactate high. What happens in the next hour?",
+   "ctx": "Sepsis is organ damage from the body's response to infection; septic shock is sepsis with low BP needing vasopressors.",
+   "s": [
+    [
+     "Antibiotics: the clock",
+     "Septic shock: antibiotics within 1 hour.\nSepsis without shock: within 3 hours of recognition.\nCheck lactate early. High lactate means higher risk of death."
+    ],
+    [
+     "Fluids",
+     "Low BP or poor perfusion: 30 mL/kg crystalloid in the first 3 hours.\nPrefer balanced fluid like Ringer lactate over normal saline."
+    ],
+    [
+     "Pressure and drugs",
+     "Target MAP 65 mmHg. Higher targets do not help survival.\nNorepinephrine first.\nAdd vasopressin if norepinephrine reaches 0.25 to 0.5 mcg/kg/min."
+    ],
+    [
+     "Steroids and screening",
+     "Still on vasopressors: hydrocortisone 200 mg a day.\nDo not use qSOFA alone to screen. It misses too many cases."
+    ]
+   ],
+   "cap": "Septic shock: antibiotics in 1 h, 30 mL/kg crystalloid, MAP 65, norepinephrine first, then vasopressin.",
+   "ex": "Why so fast with antibiotics? In shock, every hour the bugs keep growing, more organs get damaged. Starting early shrinks the fire before it spreads.\n\nWhy fluids first? Infection makes blood vessels leaky and wide open. The tank looks empty even if no blood was lost. Fluid refills the tank.\n\nWhy norepinephrine? It tightens the floppy vessels and gently helps the heart. Vasopressin works through a different switch, so it adds pressure when norepinephrine alone is not enough.\n\nWhy balanced fluid? Ringer lactate is closer to plasma than saline, and the guideline found weak evidence of fewer deaths with it.\n\nWhy only MAP 65? Pushing pressure higher means more drug and more side effects, with no survival gain.",
+   "tags": "#sepsis #SSC",
+   "src": "Surviving Sepsis Campaign: International Guidelines 2021 (Evans et al., Crit Care Med 2021), as summarised in Am Fam Physician 2022;106(5):589-590"
+  },
+  {
+   "id": "d20261223-3",
+   "day": "2026-12-23",
+   "t": "gi",
+   "title": "H. pylori: bismuth quadruple first",
+   "hook": "Ulcer patient, H. pylori positive. Is old triple therapy still OK?",
+   "ctx": "H. pylori is a stomach bacterium that causes gastritis, peptic ulcers and raises stomach cancer risk.",
+   "s": [
+    [
+     "First choice",
+     "Bismuth quadruple therapy for 14 days.\nPPI + bismuth + tetracycline + metronidazole.\nPreferred when antibiotic sensitivity is unknown, which is most of the time."
+    ],
+    [
+     "Other first-line options",
+     "Only if no penicillin allergy:\nVonoprazan plus amoxicillin (dual) for 14 days.\nOr rifabutin triple therapy.\nPenicillin allergy: stick to bismuth quadruple."
+    ],
+    [
+     "Avoid blind use",
+     "Clarithromycin or levofloxacin regimens:\nuse only if the strain is shown to be sensitive."
+    ],
+    [
+     "Always prove cure",
+     "Test everyone after treatment.\nAt least 4 weeks after finishing.\nBreath test, stool antigen or biopsy."
+    ]
+   ],
+   "cap": "H. pylori: bismuth quadruple for 14 days first. No blind clarithromycin. Test of cure in everyone.",
+   "ex": "Why drop clarithromycin triple therapy? Many strains now resist clarithromycin. Giving it blind is like using a key that often does not fit. The infection survives, and the next try is harder.\n\nWhy bismuth quadruple? It hits the germ with several drugs at once, for a full 14 days. The guideline prefers it when you do not know which antibiotics the strain can resist, which is the usual case.\n\nWhy vonoprazan? It is a newer, stronger acid blocker than a PPI. Paired with amoxicillin, it is a suitable first-line choice if there is no penicillin allergy.\n\nWhy test everyone afterwards? Treatment failure is common and silent. A patient left infected keeps the ulcer and cancer risk. So the guideline asks for proof of cure in all.",
+   "tags": "#Hpylori #ACG",
+   "src": "ACG Clinical Guideline: Treatment of Helicobacter pylori Infection (Chey et al., Am J Gastroenterol 2024;119:1730-53)"
+  },
+  {
+   "id": "d20261223-4",
+   "day": "2026-12-23",
+   "t": "pulm",
+   "title": "Asthma: never a reliever alone",
+   "hook": "Mild asthma, uses salbutamol twice a week. Is that fine?",
+   "ctx": "Asthma is airway inflammation that causes episodes of narrowing; relievers open airways, steroids calm the inflammation.",
+   "s": [
+    [
+     "The rule",
+     "GINA: adults and teenagers should not be treated with a SABA (like salbutamol) alone.\nEven mild asthma needs an inhaled steroid."
+    ],
+    [
+     "Track 1, preferred",
+     "Reliever is as-needed low-dose ICS-formoterol.\nOne inhaler opens the airway and gives steroid each time."
+    ],
+    [
+     "Track 2, the other way",
+     "SABA as reliever plus a separate daily ICS.\nCheck they really take the ICS.\nOtherwise they are on SABA alone."
+    ],
+    [
+     "Red flags in the history",
+     "3 or more SABA canisters a year: more ED visits and admissions.\n12 or more a year: higher risk of death."
+    ]
+   ],
+   "cap": "Asthma: no SABA alone. Preferred reliever is as-needed low-dose ICS-formoterol.",
+   "ex": "Why is a SABA alone risky? It opens the airway but does nothing to the swelling underneath. The patient feels better, so the inflammation keeps growing quietly. Like painting over a damp wall.\n\nWhy ICS-formoterol? Formoterol opens the airway fast, like salbutamol. Each puff also gives a little steroid. So every time symptoms flare, the inflammation gets treated too.\n\nThis cuts severe attacks and urgent visits compared with SABA-based plans.\n\nWhy count canisters? Heavy SABA use means the asthma is not controlled. It is a simple warning sign of danger you can spot from the prescription history.",
+   "tags": "#asthma #GINA",
+   "src": "GINA Global Strategy for Asthma Management and Prevention 2025 (summary in Lancet Respir Med 2025); Update on Asthma Management Guidelines, Mo Med 2024"
+  },
   {
    "id": "d20261222-1",
    "day": "2026-12-22",
@@ -834,9 +954,68 @@
    "t": "cardio",
    "q": "Aortic dissection: SBP target?",
    "a": "Under 120 mm Hg, fast. Each heartbeat pushes the tear further open."
+  },
+  {
+   "t": "neuro",
+   "q": "Minor stroke (NIHSS 3 or less): which antiplatelets, and for how long?",
+   "a": "Aspirin plus clopidogrel, started within 24 h, for 21 days. Then one antiplatelet."
+  },
+  {
+   "t": "id",
+   "q": "Septic shock: second vasopressor and when to add it?",
+   "a": "Vasopressin, when norepinephrine reaches 0.25 to 0.5 mcg/kg/min."
+  },
+  {
+   "t": "gi",
+   "q": "Preferred first-line H. pylori regimen when sensitivity is unknown (ACG 2024)?",
+   "a": "Bismuth quadruple therapy for 14 days."
+  },
+  {
+   "t": "pulm",
+   "q": "GINA Track 1 reliever in adults?",
+   "a": "As-needed low-dose ICS-formoterol. Never SABA alone."
   }
  ],
  "stories": [
+  {
+   "id": "s20261223-1",
+   "day": "2026-12-23",
+   "t": "rheum",
+   "f": [
+    "Scleroderma renal crisis: sudden high BP and AKI. Treat with an ACE inhibitor, such as captopril.",
+    "Steroids of 15 mg a day or more in the past 6 months raise the risk of scleroderma renal crisis.",
+    "Anti-RNA polymerase III antibodies: diffuse skin disease and a strong link to scleroderma renal crisis.",
+    "Antisynthetase syndrome: anti-Jo-1 most often. Myositis, interstitial lung disease, mechanic's hands, arthritis, Raynaud.",
+    "Triple-positive antiphospholipid syndrome: do not use rivaroxaban. Use warfarin (a vitamin K antagonist)."
+   ],
+   "src": "EULAR 2019 recommendations for APS in adults (Ann Rheum Dis 2019) and MHRA Drug Safety Update 2019 on DOACs in APS; Shanmugam and Steen, Scleroderma renal crisis, Curr Opin Rheumatol 2012; Zanframundo et al., Clin Exp Rheumatol 2022"
+  },
+  {
+   "id": "s20261223-2",
+   "day": "2026-12-23",
+   "t": "cardio",
+   "f": [
+    "AF with WPW (fast, wide, irregular): avoid adenosine, calcium channel blockers and beta-blockers. They push impulses down the accessory pathway.",
+    "AF with WPW can turn into VF. Unstable: cardiovert. Stable: procainamide or ibutilide.",
+    "Torsades de pointes: give magnesium sulfate 2 g IV.",
+    "Torsades that keeps coming back: raise the heart rate with pacing or isoproterenol.",
+    "Severe aortic stenosis: Vmax 4 m/s or more, mean gradient 40 mmHg or more, valve area 1.0 cm2 or less."
+   ],
+   "src": "2020 ACC/AHA Valvular Heart Disease Guideline; MSD Manual Professional: Torsades de pointes; pre-excited AF case review with discussion (PMC6166305)"
+  },
+  {
+   "id": "s20261223-3",
+   "day": "2026-12-23",
+   "t": "nephro",
+   "f": [
+    "Distal (type 1) RTA: urine pH stays above 5.5 even when the blood is acidic.",
+    "Distal RTA: low potassium, often below 3.0 when untreated.",
+    "Distal RTA: kidney calcium deposits or stones in about 65% of patients.",
+    "Primary membranous nephropathy: anti-PLA2R antibodies in about 70% of patients.",
+    "KDIGO 2021: typical nephrotic syndrome with positive anti-PLA2R can be called membranous without a biopsy."
+   ],
+   "src": "KDIGO 2021 Guideline for the Management of Glomerular Diseases; ERKNet/ESPN clinical practice points on distal RTA (Trepiccione et al., Nephrol Dial Transplant 2021)"
+  },
   {
    "id": "s20261222-1",
    "day": "2026-12-22",

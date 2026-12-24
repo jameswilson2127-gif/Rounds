@@ -1,6 +1,126 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "posts": [
+  {
+   "id": "d20261224-1",
+   "day": "2026-12-24",
+   "t": "cardio",
+   "title": "LDL targets: lower is better",
+   "hook": "Heart attack last month. LDL is 80 on a statin. Good enough?",
+   "ctx": "LDL is the 'bad' cholesterol. It slips into artery walls and builds the plaque that causes heart attacks and strokes.",
+   "s": [
+    [
+     "Targets by risk (ESC/EAS)",
+     "Very high risk: below 55 mg/dL.\nHigh risk: below 70 mg/dL.\nModerate risk: below 100 mg/dL.\nLow risk: below 116 mg/dL."
+    ],
+    [
+     "Two rules, not one",
+     "In high and very high risk:\nreach the number AND cut LDL by at least half from where it started."
+    ],
+    [
+     "How to get there",
+     "High-intensity statin, up to the highest dose tolerated.\nGoal not met: add ezetimibe.\nAfter ACS, still above goal at 4 to 6 weeks on both: add a PCSK9 inhibitor."
+    ],
+    [
+     "What 2025 added",
+     "Targets did not change.\nIn ACS, statin plus ezetimibe can start in hospital if the goal looks out of reach.\nCheck Lp(a) once in every adult."
+    ]
+   ],
+   "cap": "Very high risk: LDL below 55 mg/dL and at least 50% lower than baseline. No safe lower limit is known.",
+   "ex": "Why chase low numbers? LDL particles are the bricks of plaque. Fewer bricks in the blood means less new plaque. The ESC says no LDL level is known to be too low to be safe, and lowering it helps whatever the starting value.\n\nWhy the 50% rule too? Someone who starts near the target could reach it with a tiny drop. Halving LDL makes sure the treatment really changes their risk.\n\nWhy ezetimibe next? A statin cuts the cholesterol the liver makes. Ezetimibe blocks cholesterol taken up from the gut. Two taps, both turned down.\n\nSo for the hook: after a heart attack he is very high risk. 80 is too high. Push the statin, then add ezetimibe.",
+   "tags": "#lipids #LDL",
+   "src": "2019 ESC/EAS Guidelines for the management of dyslipidaemias (Mach et al., Eur Heart J 2020); 2025 Focused Update of the 2019 ESC/EAS dyslipidaemia guidelines (Eur Heart J 2025)"
+  },
+  {
+   "id": "d20261224-2",
+   "day": "2026-12-24",
+   "t": "endo",
+   "title": "Hyperparathyroidism: when to operate",
+   "hook": "Calcium mildly high, no symptoms, age 62. Does she need surgery?",
+   "ctx": "In primary hyperparathyroidism a parathyroid gland makes too much PTH, so blood calcium runs high.",
+   "s": [
+    [
+     "Operate if any one is true",
+     "Calcium more than 1 mg/dL above normal.\nAge under 50.\nThese count even with no symptoms."
+    ],
+    [
+     "Bone and kidney triggers",
+     "T-score -2.5 or lower, or a vertebral fracture.\neGFR below 60.\nKidney stones or nephrocalcinosis.\nUrine calcium over 250 mg/day (women) or 300 (men)."
+    ],
+    [
+     "Scans do not diagnose",
+     "Diagnosis is made with blood tests.\nNeck ultrasound or sestamibi only find the gland before surgery."
+    ],
+    [
+     "If no surgery",
+     "Keep vitamin D above 30 ng/mL.\nCinacalcet brings calcium down.\nAlendronate or denosumab protect bone."
+    ]
+   ],
+   "cap": "PHPT: operate if calcium is >1 mg/dL above normal, age <50, or bone or kidney harm. Scans only localise.",
+   "ex": "Why operate at all? Surgery is the only cure. The workshop recommends it for anyone who meets one of the criteria, with or without symptoms.\n\nWhy bones and kidneys? PTH pulls calcium out of bone, like steady withdrawals from a bank account. The kidneys then have to filter the extra calcium, which can form stones and lower kidney function.\n\nWhy age under 50? A young person has many decades of high calcium ahead. That alone is enough reason.\n\nWhy no scan for diagnosis? The disease is defined by blood calcium and PTH. A scan only tells the surgeon where to cut. A normal scan does not mean there is no disease.",
+   "tags": "#calcium #PTH",
+   "src": "Bilezikian et al., Evaluation and management of primary hyperparathyroidism: summary statement and guidelines from the Fifth International Workshop, J Bone Miner Res 2022"
+  },
+  {
+   "id": "d20261224-3",
+   "day": "2026-12-24",
+   "t": "nephro",
+   "title": "IgA nephropathy: KDIGO 2025",
+   "hook": "Biopsy shows IgA. Protein 0.8 g a day. Is an ACE inhibitor enough?",
+   "ctx": "IgA nephropathy is a kidney disease where faulty IgA antibodies form clumps that lodge in the kidney filters and slowly scar them.",
+   "s": [
+    [
+     "Who is at risk",
+     "Proteinuria 0.5 g a day or more, on or off treatment.\nThe old cut-off was 1 g.\nDiagnosis needs a kidney biopsy."
+    ],
+    [
+     "The targets",
+     "Proteinuria below 0.5 g a day, ideally below 0.3.\nLose less than 1 mL/min of eGFR a year.\nBP 120/70 or lower."
+    ],
+    [
+     "Prong 1: stop bad IgA",
+     "Nefecon (targeted-release budesonide) for 9 months.\nNo Nefecon: reduced-dose steroids plus infection prophylaxis."
+    ],
+    [
+     "Prong 2: protect nephrons",
+     "Max tolerated ACE inhibitor or ARB for all.\nOr sparsentan in its place, never with it.\nSGLT2 inhibitor can be added."
+    ]
+   ],
+   "cap": "IgAN: at risk if protein is 0.5 g/day or more. Aim below 0.5, ideally 0.3. Treat both prongs together.",
+   "ex": "Think of a leaking roof. One job is to stop the rain. The other is to protect the room from water already coming in. KDIGO 2025 says do both at the same time.\n\nProng 1 stops the rain: it reduces the making of faulty IgA and its clumps. That is Nefecon, or steroids where it is not available.\n\nProng 2 protects the room. As nephrons are lost, the rest work too hard, leak protein and scar. ACE inhibitors, ARBs, sparsentan and SGLT2 inhibitors lower that strain.\n\nWhy no sparsentan with an ARB? Sparsentan already blocks the angiotensin receptor. Together they double up.\n\nSo for the hook: 0.8 g is above 0.5. An ACE inhibitor alone is not enough.",
+   "tags": "#IgAN #KDIGO",
+   "src": "KDIGO 2025 Clinical Practice Guideline for the Management of IgA Nephropathy and IgA Vasculitis (Top 12 Takeaways, IgAN)"
+  },
+  {
+   "id": "d20261224-4",
+   "day": "2026-12-24",
+   "t": "rheum",
+   "title": "Lupus: hydroxychloroquine for all",
+   "hook": "Her lupus has been quiet for a year. Can she stop hydroxychloroquine?",
+   "ctx": "SLE (lupus) is an autoimmune disease where the immune system attacks the body's own skin, joints, kidneys and blood cells.",
+   "s": [
+    [
+     "The base drug",
+     "Hydroxychloroquine for every lupus patient, unless it cannot be used.\nTarget: 5 mg/kg real body weight a day."
+    ],
+    [
+     "Steroids: a bridge",
+     "Use steroids to calm a flare.\nThen cut to 5 mg a day of prednisone or less.\nStop them when possible."
+    ],
+    [
+     "Can't get steroids down?",
+     "Add methotrexate, azathioprine or mycophenolate.\nOr a biologic: belimumab or anifrolumab."
+    ],
+    [
+     "Lupus nephritis",
+     "Anchor: steroids plus mycophenolate or low-dose IV cyclophosphamide.\nConsider adding belimumab, or voclosporin or tacrolimus."
+    ]
+   ],
+   "cap": "SLE: hydroxychloroquine for all, about 5 mg/kg a day. Steroids down to 5 mg or less, then off.",
+   "ex": "Think of hydroxychloroquine as the smoke alarm and sprinkler that stay on all the time. It is the base of treatment for everyone, even when lupus is quiet. So for the hook: no, she keeps taking it.\n\nWhy dose by weight? The main long-term worry is damage to the retina. The dose is set by real body weight and adjusted to each person's flare risk and eye risk.\n\nSteroids are the fire extinguisher. Great in a flare, harmful if left on for years. So EULAR wants them at 5 mg or less, and off if possible.\n\nIf steroids cannot come down, add a steroid-sparing drug early. That lets the taper happen.",
+   "tags": "#SLE #lupus",
+   "src": "EULAR recommendations for the management of systemic lupus erythematosus: 2023 update (Fanouriakis et al., Ann Rheum Dis 2024)"
+  },
   {
    "id": "d20261223-1",
    "day": "2026-12-23",
@@ -974,9 +1094,68 @@
    "t": "pulm",
    "q": "GINA Track 1 reliever in adults?",
    "a": "As-needed low-dose ICS-formoterol. Never SABA alone."
+  },
+  {
+   "t": "cardio",
+   "q": "ESC/EAS LDL-C goal in very high-risk patients?",
+   "a": "Below 55 mg/dL, and at least a 50% cut from baseline."
+  },
+  {
+   "t": "endo",
+   "q": "Asymptomatic PHPT: what serum calcium level calls for surgery?",
+   "a": "More than 1 mg/dL (0.25 mmol/L) above the upper limit of normal."
+  },
+  {
+   "t": "nephro",
+   "q": "KDIGO 2025 proteinuria target in IgA nephropathy?",
+   "a": "Below 0.5 g/day, ideally below 0.3 g/day."
+  },
+  {
+   "t": "rheum",
+   "q": "EULAR 2023 target dose of hydroxychloroquine in SLE?",
+   "a": "5 mg/kg real body weight per day, for all patients unless contraindicated."
   }
  ],
  "stories": [
+  {
+   "id": "s20261224-1",
+   "day": "2026-12-24",
+   "t": "heme",
+   "f": [
+    "Adult ITP with platelets below 30 and no major bleeding: give steroids. At 30 or above, ASH advises against them.",
+    "ITP: keep prednisone to 6 weeks or less, taper included. Dexamethasone 40 mg a day for 4 days is the other option.",
+    "Anaemia with ferritin below 45 ng/mL: that is iron deficiency (AGA 2020).",
+    "Iron deficiency anaemia in men and postmenopausal women: look at both ends. Upper endoscopy plus colonoscopy.",
+    "Protamine: 1 mg reverses about 100 units of heparin. Inject slowly over about 10 minutes. Never more than 50 mg at once."
+   ],
+   "src": "ASH 2019 guidelines for immune thrombocytopenia (Neunert et al., Blood Adv 2019); AGA 2020 guideline on GI evaluation of iron deficiency anaemia (Ko et al., Gastroenterology 2020); Protamine sulfate SmPC (UK)"
+  },
+  {
+   "id": "s20261224-2",
+   "day": "2026-12-24",
+   "t": "pulm",
+   "f": [
+    "COPD is confirmed by a post-bronchodilator FEV1/FVC below 0.7.",
+    "Normal pre-bronchodilator spirometry usually rules out COPD. One blow is often enough.",
+    "Asthma: FEV1 rises by more than 12% and more than 200 mL after a bronchodilator.",
+    "CURB-65 in hospital: 0 or 1 is low risk, usually home. 2 is intermediate. 3 to 5 is high risk.",
+    "Sleep apnoea severity by AHI (events per hour): mild 5 to 14, moderate 15 to 30, severe over 30."
+   ],
+   "src": "GOLD 2025 Report (spirometry for diagnosis of COPD); GINA asthma report; NICE NG250 Pneumonia (2025) and AASM Task Force report on sleep-related breathing disorders (Sleep 1999)"
+  },
+  {
+   "id": "s20261224-3",
+   "day": "2026-12-24",
+   "t": "gi",
+   "f": [
+    "Coeliac screen: tTG-IgA plus a total IgA level, while the patient is still eating gluten.",
+    "Coeliac with IgA deficiency: test tTG-IgG or deamidated gliadin peptide antibodies instead.",
+    "PBC: cholestatic LFTs plus AMA above 1:40 usually make the diagnosis. First drug: UDCA 13 to 15 mg/kg a day.",
+    "Acute severe UC (Truelove and Witts): 6 or more bloody stools a day plus fever, pulse over 90, Hb below 10.5 or high ESR/CRP.",
+    "Acute severe UC: IV methylprednisolone 60 mg a day. No response by day 3: rescue with infliximab or ciclosporin."
+   ],
+   "src": "ACG 2023 guideline on coeliac disease (Rubio-Tapia et al., Am J Gastroenterol 2023); BSG/UK-PBC 2018 guideline on primary biliary cholangitis (Hirschfield et al., Gut 2018); ACG 2025 ulcerative colitis guideline (Rubin et al., Am J Gastroenterol 2025)"
+  },
   {
    "id": "s20261223-1",
    "day": "2026-12-23",

@@ -1,6 +1,126 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "posts": [
+  {
+   "id": "d20261225-1",
+   "day": "2026-12-25",
+   "t": "heme",
+   "title": "Bleeding on a blood thinner: reverse it",
+   "hook": "Big GI bleed on warfarin, INR 5. What do you give first?",
+   "ctx": "Warfarin and the DOACs stop blood clotting. In a major bleed we may need to switch that effect off fast.",
+   "s": [
+    [
+     "Warfarin: always two drugs",
+     "4-factor PCC works in minutes.\nVitamin K 5 to 10 mg IV makes the fix last.\nGive both together."
+    ],
+    [
+     "PCC dose by INR",
+     "INR 2 to below 4: 25 units/kg.\nINR 4 to 6: 35 units/kg.\nINR above 6: 50 units/kg.\nNo PCC? Plasma 10 to 15 mL/kg."
+    ],
+    [
+     "Dabigatran",
+     "Antidote: idarucizumab 5 g IV.\nNot available: PCC or aPCC 50 units/kg."
+    ],
+    [
+     "Apixaban, rivaroxaban",
+     "Antidote: andexanet alfa.\nNot available: PCC or aPCC 50 units/kg.\nTablet taken in the last 2 to 4 hours: think of activated charcoal."
+    ]
+   ],
+   "cap": "Major bleed on warfarin: 4-factor PCC plus vitamin K 5 to 10 mg IV. Never PCC alone.",
+   "ex": "Why two drugs for warfarin? Warfarin stops the liver making working clotting factors II, VII, IX and X. PCC is a ready-made pack of those four factors. It refills the tank in minutes.\n\nBut the warfarin is still there. Vitamin K lets the liver make its own factors again. It is slow, but it makes the fix last. That is why the ACC says to always give vitamin K with PCC.\n\nWhy different antidotes for DOACs? Each DOAC blocks one factor directly. Idarucizumab is an antibody that grabs dabigatran. Andexanet is a decoy factor Xa that soaks up apixaban and rivaroxaban.\n\nSo for the hook: INR 5 means PCC 35 units/kg, plus IV vitamin K.",
+   "tags": "#anticoagulation #bleeding",
+   "src": "2020 ACC Expert Consensus Decision Pathway on Management of Bleeding in Patients on Oral Anticoagulants (Tomaselli et al., J Am Coll Cardiol 2020); Harrison's Principles of Internal Medicine, 21st ed (anticoagulant pharmacology)"
+  },
+  {
+   "id": "d20261225-2",
+   "day": "2026-12-25",
+   "t": "gi",
+   "title": "Fatty liver: look for the scar",
+   "hook": "Fatty liver on ultrasound, normal LFTs. Is that harmless?",
+   "ctx": "MASLD is the new name for NAFLD: fat in the liver plus at least one metabolic risk factor, like obesity or diabetes.",
+   "s": [
+    [
+     "The new name",
+     "MASLD replaced NAFLD.\nLiver fat plus 1 or more cardiometabolic risk factor.\nNo harmful alcohol intake."
+    ],
+    [
+     "Step 1: FIB-4",
+     "A score from age, AST, ALT and platelets.\nBelow 1.3: low risk of advanced fibrosis.\n1.3 or more (2.0 or more if over 65): go to step 2."
+    ],
+    [
+     "Step 2: liver stiffness",
+     "Elastography (VCTE, like FibroScan).\nBelow 8 kPa: advanced fibrosis unlikely.\n12 kPa or more: advanced fibrosis likely."
+    ],
+    [
+     "Treatment",
+     "Weight loss: 5% cuts fat, 7 to 10% calms inflammation, 10% or more improves fibrosis.\nResmetirom: non-cirrhotic MASH with fibrosis stage 2 or more."
+    ]
+   ],
+   "cap": "In fatty liver, the fat is not the danger. The scar is. FIB-4 first, then liver stiffness.",
+   "ex": "Why hunt for scarring, not fat? Scarring (fibrosis) is what leads to cirrhosis and liver cancer. How much scar there is predicts what happens to the liver. So that is the real question.\n\nWhy FIB-4 first? It uses blood tests you already have. It is free. A low score safely rules out serious scarring in most people. Only those above the cut-off need a scan.\n\nWhy weight loss? Less fat means less stress on liver cells, so less inflammation and less scarring. Bigger losses give bigger gains.\n\nResmetirom was the first drug approved for this by the FDA, in March 2024, used with diet and exercise.\n\nSo for the hook: normal LFTs do not answer it. Work out FIB-4.",
+   "tags": "#MASLD #liver",
+   "src": "EASL-EASD-EASO Clinical Practice Guidelines on the management of MASLD (J Hepatol 2024); FDA approval of Rezdiffra (resmetirom), March 14, 2024"
+  },
+  {
+   "id": "d20261225-3",
+   "day": "2026-12-25",
+   "t": "neuro",
+   "title": "Venous sinus clot: anticoagulate",
+   "hook": "Young woman on the pill: new headache, then a seizure. What scan?",
+   "ctx": "Cerebral venous thrombosis (CVT) is a clot in the brain's veins or venous sinuses, so blood cannot drain out of the brain.",
+   "s": [
+    [
+     "Who and how",
+     "Mostly under 55, two-thirds women.\nPill, pregnancy, postpartum, thrombophilia.\nHeadache in nearly 90%.\nSeizures in 20 to 40%."
+    ],
+    [
+     "The scan",
+     "MRI with MR venography is preferred.\nCT venography is a fair alternative, especially where MRI is hard to get."
+    ],
+    [
+     "Treat",
+     "Start heparin. LMWH is preferred.\nA venous bleed on the scan is NOT a reason to hold it.\nLater: a DOAC or warfarin."
+    ],
+    [
+     "How long",
+     "3 to 12 months if the trigger was temporary.\nIndefinite with thrombophilia or repeat clots.\nFuture pregnancy is allowed. LMWH cover is probably helpful."
+    ]
+   ],
+   "cap": "CVT: anticoagulate with LMWH even if there is a bleed. The blocked vein caused the bleed.",
+   "ex": "Why does a clot cause a bleed? Think of a blocked sink drain. Blood keeps flowing in through the arteries but cannot leave through the veins. Pressure builds up and small vessels burst.\n\nSo the bleed comes from the clot. Clearing the drain lowers the pressure. That is why the AHA says a venous bleed is not a reason to avoid anticoagulation.\n\nWhy the pill and pregnancy? Oestrogen and pregnancy make blood clot more easily. About 80% of pregnancy-related CVT happens after delivery.\n\nWhy DOACs now? RE-SPECT CVT and ACTION-CVT found them a safe alternative to warfarin, with less major bleeding in ACTION-CVT.\n\nSo for the hook: MRI with MR venography.",
+   "tags": "#CVT #stroke",
+   "src": "AHA Scientific Statement: Diagnosis and Management of Cerebral Venous Thrombosis (Saposnik et al., Stroke 2024)"
+  },
+  {
+   "id": "d20261225-4",
+   "day": "2026-12-25",
+   "t": "pulm",
+   "title": "Pneumothorax: symptoms, not size",
+   "hook": "Big pneumothorax on X-ray, but he is barely breathless. Drain?",
+   "ctx": "A pneumothorax is air between the lung and the chest wall, so the lung partly collapses.",
+   "s": [
+    [
+     "The 2023 shift",
+     "BTS 2023: primary pneumothorax with few or no symptoms can be managed conservatively, whatever its size."
+    ],
+    [
+     "Three options",
+     "1. Conservative: watch and follow up.\n2. Ambulatory device, if good support and expertise.\n3. Needle aspiration or chest drain if neither fits."
+    ],
+    [
+     "When to think of surgery",
+     "Second one on the same side.\nFirst one on the other side.\nTension at first episode, or high-risk jobs like divers and pilots."
+    ],
+    [
+     "Secondary pneumothorax",
+     "This means there is lung disease underneath, like COPD.\nConsider chemical pleurodesis to stop it coming back, even after the first episode if they got very sick."
+    ]
+   ],
+   "cap": "Primary pneumothorax with few symptoms: conservative care is an option, whatever the size.",
+   "ex": "Why not drain every big one? A drain is a tube pushed through the chest wall. It means pain, a risk of infection and a stay in hospital. If the leak has sealed, the body slowly absorbs the air by itself.\n\nSo BTS now asks how the patient is doing, not how big the X-ray looks. Few symptoms and stable vital signs: watching is allowed.\n\nWhy is lung disease different? In COPD the lung has little reserve. Even a small pneumothorax can make them very sick, and a repeat could be dangerous. So preventing the next one matters more.\n\nSo for the hook: barely breathless and stable, conservative care is a fair choice, with close follow-up.",
+   "tags": "#pneumothorax #BTS",
+   "src": "British Thoracic Society Guideline for Pleural Disease (Roberts et al., Thorax 2023)"
+  },
   {
    "id": "d20261224-1",
    "day": "2026-12-24",
@@ -1114,9 +1234,68 @@
    "t": "rheum",
    "q": "EULAR 2023 target dose of hydroxychloroquine in SLE?",
    "a": "5 mg/kg real body weight per day, for all patients unless contraindicated."
+  },
+  {
+   "t": "heme",
+   "q": "Major bleed on warfarin: which two drugs?",
+   "a": "4-factor PCC (dosed by INR) plus vitamin K 5 to 10 mg IV."
+  },
+  {
+   "t": "gi",
+   "q": "MASLD: FIB-4 value meaning low risk of advanced fibrosis?",
+   "a": "Below 1.3. Higher values need liver stiffness (elastography)."
+  },
+  {
+   "t": "neuro",
+   "q": "CVT with a venous haemorrhage on the scan: anticoagulate?",
+   "a": "Yes. LMWH is preferred. The bleed is not a contraindication."
+  },
+  {
+   "t": "pulm",
+   "q": "BTS 2023: minimally symptomatic primary pneumothorax?",
+   "a": "Conservative management can be considered, regardless of size."
   }
  ],
  "stories": [
+  {
+   "id": "s20261225-1",
+   "day": "2026-12-25",
+   "t": "endo",
+   "f": [
+    "Diabetes (ADA): HbA1c 6.5% or more, fasting glucose 126 mg/dL or more, or 2-hour OGTT glucose 200 mg/dL or more.",
+    "No obvious hyperglycaemia? Diabetes needs two abnormal results: two different tests at once, or the same test twice.",
+    "Random glucose 200 mg/dL or more with classic symptoms or a crisis is enough on its own to diagnose diabetes.",
+    "DKA (2024 consensus): glucose 200 mg/dL or more (or known diabetes), beta-hydroxybutyrate 3.0 mmol/L or more, pH below 7.3 or bicarbonate below 18.",
+    "HHS (2024 consensus): glucose 600 mg/dL or more, effective osmolality over 300, no big ketones, pH 7.3 or more and bicarbonate 15 or more."
+   ],
+   "src": "ADA Standards of Care in Diabetes 2026, Section 2: Diagnosis and Classification (Diabetes Care 2026;49 Suppl 1); Hyperglycemic crises in adults with diabetes: a consensus report (Umpierrez et al., Diabetes Care 2024)"
+  },
+  {
+   "id": "s20261225-2",
+   "day": "2026-12-25",
+   "t": "id",
+   "f": [
+    "P. vivax (India): chloroquine 25 mg/kg over 3 days, plus primaquine 0.25 mg/kg daily for 14 days.",
+    "Uncomplicated falciparum (India): artesunate plus SP. In the northeast, artemether-lumefantrine instead, because of SP resistance.",
+    "Falciparum: add one dose of primaquine 0.75 mg/kg on day 2. Not in pregnancy or infants under 1 year.",
+    "Primary or secondary syphilis: benzathine penicillin G 2.4 million units IM, one single dose.",
+    "HIV with CD4 below 200: start TMP-SMX to prevent Pneumocystis. Stop once CD4 stays 200 or more for 3 months on ART."
+   ],
+   "src": "National Drug Policy on Malaria 2013, NVBDCP India; CDC Sexually Transmitted Infections Treatment Guidelines 2021; NIH/CDC/IDSA Guidelines for Prevention and Treatment of Opportunistic Infections in Adults with HIV (Pneumocystis section)"
+  },
+  {
+   "id": "s20261225-3",
+   "day": "2026-12-25",
+   "t": "rheum",
+   "f": [
+    "Polymyalgia rheumatica: start prednisone 12.5 to 25 mg a day. Avoid 7.5 mg or less, and never start above 30 mg.",
+    "PMR taper: reach 10 mg a day within 4 to 8 weeks. Once in remission, cut by 1 mg every 4 weeks.",
+    "Axial spondyloarthritis: the first drug is an NSAID, pushed up to the maximum dose.",
+    "Pure axial spondyloarthritis: no long-term steroids and no csDMARDs. Sulfasalazine only helps peripheral arthritis.",
+    "Axial SpA still active (ASDAS 2.1 or more) after 2 NSAIDs over 4 weeks: usually start a TNF or IL-17 inhibitor."
+   ],
+   "src": "2015 EULAR/ACR recommendations for polymyalgia rheumatica (Dejaco et al., Ann Rheum Dis 2015); ASAS-EULAR recommendations for axial spondyloarthritis, 2022 update (Ramiro et al., Ann Rheum Dis 2023)"
+  },
   {
    "id": "s20261224-1",
    "day": "2026-12-24",

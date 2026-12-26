@@ -1,6 +1,126 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "posts": [
+  {
+   "id": "d20261226-1",
+   "day": "2026-12-26",
+   "t": "id",
+   "title": "Cryptococcal meningitis: one big dose",
+   "hook": "HIV, CD4 of 30, two weeks of headache. How do you start treatment?",
+   "ctx": "Cryptococcus is a yeast that infects the brain lining in people with very weak immunity, mostly advanced HIV.",
+   "s": [
+    [
+     "WHO preferred start",
+     "One single dose of liposomal amphotericin B.\nWHO 2022 strongly recommends this as the preferred induction."
+    ],
+    [
+     "The AMBITION recipe",
+     "Liposomal amphotericin B 10 mg/kg, once.\nPlus flucytosine 100 mg/kg/day for 14 days.\nPlus fluconazole 1200 mg/day for 14 days."
+    ],
+    [
+     "Why it won",
+     "Deaths at 10 weeks: 24.8% vs 28.7% with the old 7-day regimen.\nSerious side effects: 50% vs 62%."
+    ],
+    [
+     "Watch the pressure",
+     "Raised CSF pressure is common.\nIn AMBITION it was treated with daily lumbar taps until below 20 cm H2O."
+    ]
+   ],
+   "cap": "Crypto meningitis: 1 dose of liposomal amphotericin B 10 mg/kg, plus 2 weeks of flucytosine and fluconazole.",
+   "ex": "Amphotericin kills the yeast fast, but it is hard on the kidneys and blood. The old way gave it every day for a week, and many patients got kidney injury, low potassium and anaemia.\n\nThe liposomal form wraps the drug in a tiny fat bubble. More of it reaches the infection and less damages the kidney. That is why one big dose can be given safely.\n\nOne drug alone is not enough. Flucytosine and fluconazole keep killing the yeast for the next two weeks, so it cannot regrow.\n\nIn the AMBITION trial, this simple one-dose plan was at least as good at saving lives, with fewer serious side effects. So WHO made it the preferred start.",
+   "tags": "#cryptococcus #HIV",
+   "src": "WHO Guidelines for diagnosing, preventing and managing cryptococcal disease among adults, adolescents and children living with HIV (2022); AMBITION-cm trial: Single-dose liposomal amphotericin B for cryptococcal meningitis (Jarvis et al., N Engl J Med 2022)"
+  },
+  {
+   "id": "d20261226-2",
+   "day": "2026-12-26",
+   "t": "endo",
+   "title": "Low sugar: the rule of 15",
+   "hook": "Patient on insulin, sweaty and shaky, sugar 52. What now?",
+   "ctx": "Hypoglycaemia means blood sugar too low for the brain, usually caused by diabetes drugs like insulin.",
+   "s": [
+    [
+     "Three levels (ADA)",
+     "Level 1: below 70 but 54 or more mg/dL.\nLevel 2: below 54 mg/dL.\nLevel 3: confused or needs help from someone, whatever the number."
+    ],
+    [
+     "Awake? Rule of 15",
+     "Give 15 g of fast-acting sugar.\nRecheck in 15 minutes.\nRepeat every 15 minutes until it is fixed."
+    ],
+    [
+     "Cannot swallow?",
+     "Give glucagon. Even family can give it.\nPrescribe glucagon for everyone on insulin.\nReady-to-use forms are preferred."
+    ],
+    [
+     "Then prevent it",
+     "Level 2 or 3 episode: rethink the plan.\nInsulin, sulfonylureas and meglitinides are the usual culprits. Ease them off in high-risk people."
+    ]
+   ],
+   "cap": "Rule of 15: 15 g of fast sugar, recheck in 15 minutes, repeat. Glucagon for anyone on insulin.",
+   "ex": "The brain runs almost only on glucose and cannot store it. So when sugar falls, the brain is the first to suffer. First come warning signs like shaking and sweating. Then come confusion, fits and coma.\n\nWhy 15 g and wait 15 minutes? Fast sugar takes a few minutes to be absorbed. Eating more and more at once just causes a high later. So give a measured dose, wait, check, and repeat if needed.\n\nGlucagon tells the liver to release its stored sugar into the blood. It works even when the person cannot swallow.\n\nFor the hook: sugar 52 is level 2. Give 15 g of fast sugar now, recheck in 15 minutes, then review the insulin dose.",
+   "tags": "#hypoglycaemia #diabetes",
+   "src": "ADA Standards of Care in Diabetes 2026, Section 6: Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises (Diabetes Care 2026;49 Suppl 1); ADA 2025 hypoglycemia visual guide for health care professionals"
+  },
+  {
+   "id": "d20261226-3",
+   "day": "2026-12-26",
+   "t": "rheum",
+   "title": "Antiphospholipid syndrome: warfarin rules",
+   "hook": "Young woman with an unprovoked DVT. Which blood thinner, how long?",
+   "ctx": "In antiphospholipid syndrome (APS), antibodies make the blood clot too easily, in veins, arteries and the placenta.",
+   "s": [
+    [
+     "First vein clot",
+     "Warfarin (a vitamin K antagonist), INR 2 to 3.\nUnprovoked clot: continue long-term."
+    ],
+    [
+     "First artery clot",
+     "Warfarin is preferred over aspirin alone.\nINR 2 to 3 or 3 to 4, weighed against bleeding risk."
+    ],
+    [
+     "DOACs: be careful",
+     "Triple positive: no rivaroxaban.\nArterial events: DOACs are not recommended."
+    ],
+    [
+     "Pregnancy",
+     "Warfarin harms the baby. Switch to therapeutic heparin (LMWH) before week 6.\nAdd low-dose aspirin."
+    ]
+   ],
+   "cap": "APS clot: warfarin, INR 2 to 3. Avoid DOACs if triple positive or arterial. Pregnant: switch to heparin.",
+   "ex": "Why lifelong blood thinners? In APS the antibodies do not go away. They keep switching on the clotting system. So once a clot happens without a clear trigger, the risk of another stays high.\n\nWhy not the newer tablets (DOACs)? EULAR warns that rivaroxaban carries a high risk of repeat clots in triple positive patients. After an artery clot, DOACs are not recommended at all.\n\nWhy switch in pregnancy? Warfarin crosses the placenta and can cause birth defects. Heparin is a large molecule that does not cross, so it is safe for the baby.\n\nAsymptomatic but high-risk antibody profile? Low-dose aspirin 75 to 100 mg daily is recommended.",
+   "tags": "#APS #anticoagulation",
+   "src": "EULAR recommendations for the management of antiphospholipid syndrome in adults (Tektonidou et al., Ann Rheum Dis 2019)"
+  },
+  {
+   "id": "d20261226-4",
+   "day": "2026-12-26",
+   "t": "heme",
+   "title": "Myeloma: SLiM CRAB",
+   "hook": "Back pain, anaemia and a high calcium. When is it myeloma?",
+   "ctx": "Multiple myeloma is a cancer of plasma cells, the bone marrow cells that make antibodies.",
+   "s": [
+    [
+     "Step 1: the clone",
+     "Clonal plasma cells 10% or more in the marrow.\nOr a biopsy-proven plasmacytoma."
+    ],
+    [
+     "Step 2: CRAB damage",
+     "Calcium above 11 mg/dL, or 1 above normal.\nRenal: creatinine above 2 mg/dL or CrCl below 40 mL/min.\nAnaemia: Hb below 10 g/dL.\nBone: one or more lytic lesions."
+    ],
+    [
+     "Or SLiM markers",
+     "Sixty: plasma cells 60% or more.\nLight chains: FLC ratio 100 or more.\nMRI: more than one focal lesion.\nNo damage needed."
+    ],
+    [
+     "Not yet myeloma",
+     "MGUS: M protein below 3 g/dL, plasma cells below 10%.\nSmouldering: M protein 3 g/dL or more, or cells 10 to 60%, no CRAB or SLiM."
+    ]
+   ],
+   "cap": "Myeloma = clonal plasma cells 10% or more, plus one CRAB feature or one SLiM marker.",
+   "ex": "Myeloma cells fill the marrow and make one useless antibody, the M protein. Each CRAB feature comes from this.\n\nThey switch on cells that eat bone. So bone breaks down, giving lytic lesions and pain, and calcium leaks into the blood.\n\nThe extra light chains clog the kidney tubules, so creatinine rises. And the crowded marrow has less room to make red cells, so anaemia follows.\n\nWhy SLiM? Some patients have no damage yet, but these three markers mean damage is very likely soon. So IMWG 2014 lets us treat them early, before the bones or kidneys are hurt.",
+   "tags": "#myeloma #CRAB",
+   "src": "International Myeloma Working Group updated criteria for the diagnosis of multiple myeloma (Rajkumar et al., Lancet Oncol 2014)"
+  },
   {
    "id": "d20261225-1",
    "day": "2026-12-25",
@@ -1254,9 +1374,68 @@
    "t": "pulm",
    "q": "BTS 2023: minimally symptomatic primary pneumothorax?",
    "a": "Conservative management can be considered, regardless of size."
+  },
+  {
+   "t": "id",
+   "q": "WHO preferred induction for HIV cryptococcal meningitis?",
+   "a": "Single dose liposomal amphotericin B 10 mg/kg, plus 14 days of flucytosine and fluconazole."
+  },
+  {
+   "t": "endo",
+   "q": "ADA: what is level 2 hypoglycaemia?",
+   "a": "Blood glucose below 54 mg/dL."
+  },
+  {
+   "t": "rheum",
+   "q": "APS with a first unprovoked DVT: drug and INR target?",
+   "a": "Warfarin (a vitamin K antagonist), INR 2 to 3, long-term."
+  },
+  {
+   "t": "heme",
+   "q": "What does SLiM stand for in myeloma?",
+   "a": "Sixty percent plasma cells, Light chain ratio 100 or more, MRI with more than one focal lesion."
   }
  ],
  "stories": [
+  {
+   "id": "s20261226-1",
+   "day": "2026-12-26",
+   "t": "neuro",
+   "f": [
+    "Trigeminal neuralgia: carbamazepine or oxcarbazepine are the first-choice drugs.",
+    "Trigeminal neuralgia: get an MRI in every patient to rule out a secondary cause, like a tumour or MS.",
+    "Classical trigeminal neuralgia not controlled by drugs: microvascular decompression is the first-line surgery.",
+    "McDonald 2017: in a typical first MS attack with dissemination in space, CSF oligoclonal bands can stand in for dissemination in time.",
+    "AAN 2024: avoid valproate where possible in people who could become pregnant. Prefer lamotrigine, levetiracetam or oxcarbazepine."
+   ],
+   "src": "European Academy of Neurology guideline on trigeminal neuralgia (Bendtsen et al., Eur J Neurol 2019); Diagnosis of multiple sclerosis: 2017 revisions of the McDonald criteria (Thompson et al., Lancet Neurol 2018); AAN 2024 practice guideline on teratogenesis and outcomes after in utero antiseizure medication exposure (Pack et al., Neurology 2024)"
+  },
+  {
+   "id": "s20261226-2",
+   "day": "2026-12-26",
+   "t": "cardio",
+   "f": [
+    "Long QT syndrome: beta-blockers, ideally non-selective (nadolol or propranolol), lower the risk of arrhythmias.",
+    "Jones criteria: first rheumatic fever = 2 major, or 1 major + 2 minor criteria, plus proof of recent strep infection.",
+    "Jones in moderate or high-risk populations: monoarthritis or polyarthralgia can count as a major criterion.",
+    "Jones 2015: carditis seen only on echo (subclinical) counts as carditis, a major criterion.",
+    "Acute aortic dissection: IV beta-blocker first, heart rate 60 to 80, systolic BP below 120. Add a vasodilator only if BP stays high."
+   ],
+   "src": "2022 ESC Guidelines for the management of patients with ventricular arrhythmias and the prevention of sudden cardiac death; AHA Scientific Statement: Revision of the Jones Criteria for acute rheumatic fever (Gewitz et al., Circulation 2015); 2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease"
+  },
+  {
+   "id": "s20261226-3",
+   "day": "2026-12-26",
+   "t": "nephro",
+   "f": [
+    "Adult minimal change disease: start high-dose steroids. Give the high dose for no longer than 16 weeks.",
+    "Minimal change disease that keeps relapsing: cyclophosphamide, rituximab, a calcineurin inhibitor or MMF.",
+    "ADPKD: tolvaptan for adults with eGFR 25 or more at risk of fast decline, such as Mayo imaging class 1C to 1E.",
+    "Tolvaptan can injure the liver. Check liver tests monthly for the first 18 months, then every 3 months.",
+    "ADPKD: PKD1 is worse than PKD2. Kidney failure usually comes in the 50s with PKD1, the 70s with PKD2."
+   ],
+   "src": "KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases (minimal change disease chapter); KDIGO 2025 Clinical Practice Guideline for the Evaluation, Management, and Treatment of ADPKD"
+  },
   {
    "id": "s20261225-1",
    "day": "2026-12-25",

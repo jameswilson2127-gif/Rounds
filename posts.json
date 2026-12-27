@@ -1,6 +1,126 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "posts": [
+  {
+   "id": "d20261227-1",
+   "day": "2026-12-27",
+   "t": "cardio",
+   "title": "HFpEF: an SGLT2 inhibitor for all",
+   "hook": "EF 58%, breathless, swollen legs. What helps beyond a diuretic?",
+   "ctx": "HFpEF is heart failure where the heart pumps a normal share of blood, but the muscle is stiff and fills poorly.",
+   "s": [
+    [
+     "The ESC 2023 rule",
+     "Dapagliflozin or empagliflozin.\nClass I, level A in HFpEF and HFmrEF.\nGoal: fewer HF admissions or CV deaths."
+    ],
+    [
+     "The two trials",
+     "EMPEROR-Preserved (empagliflozin): HR 0.79.\nDELIVER (dapagliflozin): HR 0.82.\nBoth met their main endpoint."
+    ],
+    [
+     "What really fell",
+     "The gain was mostly fewer HF hospital stays.\nCV death did not clearly fall."
+    ],
+    [
+     "The other two jobs",
+     "Diuretics for fluid overload.\nTreat the cause, and the other illnesses that come with it, heart and non-heart."
+    ]
+   ],
+   "cap": "HFpEF or HFmrEF: add dapagliflozin or empagliflozin (ESC 2023, class I). It mainly cuts HF admissions.",
+   "ex": "For years, almost no drug helped HFpEF. Doctors could only treat the fluid and the other illnesses around it.\n\nSGLT2 inhibitors changed that. Two big trials, EMPEROR-Preserved and DELIVER, showed fewer HF admissions or CV deaths. So in 2023 the ESC made them class I.\n\nThese drugs make the kidney pass extra sugar and salt into the urine. Part of the benefit likely comes from this gentle loss of salt and water. The full reason is still not known.\n\nBe precise in the exam: the gain was mainly fewer hospital stays for heart failure. Deaths from heart causes did not clearly fall.",
+   "tags": "#HFpEF #SGLT2",
+   "src": "2023 Focused Update of the 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure (McDonagh et al., Eur Heart J 2023;44:3627-3639)"
+  },
+  {
+   "id": "d20261227-2",
+   "day": "2026-12-27",
+   "t": "nephro",
+   "title": "Metformin in CKD: follow the eGFR",
+   "hook": "eGFR is 38. Stop metformin, or keep going?",
+   "ctx": "Metformin is the usual first tablet for type 2 diabetes. The kidney clears it, so kidney function sets the dose.",
+   "s": [
+    [
+     "eGFR 30 or more",
+     "KDIGO 2022: use metformin (grade 1B).\nIt works, it is cheap, and it is safe here."
+    ],
+    [
+     "eGFR below 45",
+     "Lower the dose.\nSome patients need a lower dose at 45 to 59 too."
+    ],
+    [
+     "eGFR below 30",
+     "Do not use metformin."
+    ],
+    [
+     "Check more often",
+     "eGFR below 60: test kidney function more often.\nOn metformin more than 4 years: check vitamin B12."
+    ]
+   ],
+   "cap": "Metformin: use at eGFR 30 or more, lower the dose below 45, do not use below 30.",
+   "ex": "Metformin leaves the body through the kidney. When the kidney slows down, the drug builds up in the blood.\n\nThink of a sink with a narrow drain. If the drain gets narrower, you turn the tap down. If it is almost blocked, you turn the tap off. eGFR tells you how wide the drain is.\n\nSo at eGFR 30 or more, metformin stays. Below 45, the dose comes down. Below 30, it stops.\n\nKidney function can change, so check it more often once eGFR is below 60. Long use can lower vitamin B12, so check B12 after about 4 years.\n\nKDIGO 2022 also advises an SGLT2 inhibitor for type 2 diabetes with CKD and eGFR 20 or more.",
+   "tags": "#metformin #CKD",
+   "src": "KDIGO 2022 Clinical Practice Guideline for Diabetes Management in Chronic Kidney Disease (Kidney Int 2022;102(5S):S1-S127)"
+  },
+  {
+   "id": "d20261227-3",
+   "day": "2026-12-27",
+   "t": "neuro",
+   "title": "Migraine prevention: CGRP drugs first",
+   "hook": "Many migraine days a month. Must she fail two old drugs first?",
+   "ctx": "Migraine prevention means a regular drug that cuts how often attacks come, not one taken during an attack.",
+   "s": [
+    [
+     "The AHS position",
+     "CGRP-targeting drugs are a first-line option to prevent migraine.\nNo need to fail older drugs first."
+    ],
+    [
+     "What CGRP is",
+     "A messenger protein released by nerves around the brain's blood vessels.\nIt helps drive migraine pain."
+    ],
+    [
+     "Two kinds of drug",
+     "Monoclonal antibodies: injections that block CGRP or its receptor.\nGepants: tablets that block the receptor."
+    ],
+    [
+     "Old drugs still count",
+     "It is a first-line option, not the only one.\nOlder preventives still suit some people."
+    ]
+   ],
+   "cap": "CGRP antibodies and gepants: a first-line option for migraine prevention. No need to fail old drugs first.",
+   "ex": "For years, patients had to try and fail older preventive drugs before they could get a CGRP drug. This step-by-step rule made sense when the drugs were new and costly.\n\nCGRP is a messenger released by nerves around the blood vessels of the brain's coverings. During an attack it helps switch on pain. Block it, and attacks come less often.\n\nSince then, more than 150 trials and real-world studies have shown these drugs work and are well tolerated. They help even people who failed many older drugs.\n\nSo the AHS now says they are a first-line option. Note the wording: an option, not the only first choice. For some people, an older drug may still be best.",
+   "tags": "#migraine #CGRP",
+   "src": "American Headache Society position statement update: CGRP-targeting therapies are a first-line option for the prevention of migraine (Charles et al., Headache 2024); Harrison's Principles of Internal Medicine, 22nd ed. (Migraine)"
+  },
+  {
+   "id": "d20261227-4",
+   "day": "2026-12-27",
+   "t": "pulm",
+   "title": "Progressive fibrosis: the 2022 rules",
+   "hook": "Her RA lung scars keep spreading. When do you call it progressive?",
+   "ctx": "Pulmonary fibrosis is scarring of the lung. IPF is the classic type, but many other lung diseases can scar too.",
+   "s": [
+    [
+     "What PPF means",
+     "A fibrotic ILD that is not IPF.\nAt least 2 of 3 signs in the past year, with no other cause."
+    ],
+    [
+     "The three signs",
+     "1. Worse symptoms\n2. More scarring on CT\n3. Falling lung tests: FVC down 5% or more, or DLCO down 10% or more"
+    ],
+    [
+     "The drug",
+     "Nintedanib is suggested if PPF goes on despite standard treatment.\nConditional recommendation."
+    ],
+    [
+     "Also in 2022",
+     "IPF: no acid drugs or reflux surgery just to help the lungs.\nCryobiopsy is an OK alternative to surgical biopsy in expert centres."
+    ]
+   ],
+   "cap": "PPF = 2 of 3 in a year: worse symptoms, more CT scarring, falling FVC or DLCO. Think nintedanib.",
+   "ex": "Many lung diseases can scar the lung: RA, scleroderma, hypersensitivity pneumonitis and others. In some, the scarring keeps spreading even when the first disease is treated.\n\nThink of a fire that keeps burning after the match is gone. Once scarring feeds itself, it starts to behave like IPF, whatever the cause.\n\nThe 2022 guideline gave this a name, progressive pulmonary fibrosis. It needs 2 of 3 signs in one year: worse symptoms, more scarring on CT, or falling lung tests.\n\nNintedanib, already used in IPF, is suggested for PPF when standard treatment fails. It slows the scarring. It does not undo it. For pirfenidone in PPF, the panel asked for more research.",
+   "tags": "#ILD #fibrosis",
+   "src": "ATS/ERS/JRS/ALAT Clinical Practice Guideline: Idiopathic Pulmonary Fibrosis (an Update) and Progressive Pulmonary Fibrosis in Adults (Raghu et al., Am J Respir Crit Care Med 2022;205:e18-e47)"
+  },
   {
    "id": "d20261226-1",
    "day": "2026-12-26",
@@ -1394,9 +1514,68 @@
    "t": "heme",
    "q": "What does SLiM stand for in myeloma?",
    "a": "Sixty percent plasma cells, Light chain ratio 100 or more, MRI with more than one focal lesion."
+  },
+  {
+   "t": "cardio",
+   "q": "ESC 2023: which drug class is class I in HFpEF and HFmrEF?",
+   "a": "An SGLT2 inhibitor: dapagliflozin or empagliflozin. It mainly cuts HF admissions."
+  },
+  {
+   "t": "nephro",
+   "q": "KDIGO 2022: the metformin eGFR cut-offs?",
+   "a": "Use at 30 or more. Lower the dose below 45. Do not use below 30."
+  },
+  {
+   "t": "neuro",
+   "q": "AHS: must a patient fail older preventives before a CGRP drug?",
+   "a": "No. CGRP-targeting drugs are a first-line option for migraine prevention."
+  },
+  {
+   "t": "pulm",
+   "q": "Progressive pulmonary fibrosis: the lung function cut-offs?",
+   "a": "Within 1 year: FVC down 5% or more, or DLCO down 10% or more."
   }
  ],
  "stories": [
+  {
+   "id": "s20261227-1",
+   "day": "2026-12-27",
+   "t": "heme",
+   "f": [
+    "Hereditary spherocytosis: family history, spherocytes, high MCHC and high reticulocytes? No more tests needed.",
+    "Spherocytosis but diagnosis unclear: do the EMA binding test or cryohaemolysis. Osmotic fragility is not advised routinely.",
+    "Hereditary spherocytosis: give folic acid in moderate and severe disease. Not needed in mild disease.",
+    "Spherocytosis splenectomy: do it in severe disease, consider it in moderate. Ideally after age 6.",
+    "Eculizumab (PNH): vaccinate against meningococcus at least 2 weeks before the first dose."
+   ],
+   "src": "BCSH Guidelines for the Diagnosis and Management of Hereditary Spherocytosis (Bolton-Maggs et al., 2011); Soliris (eculizumab) US Prescribing Information, FDA (rev. 06/2026)"
+  },
+  {
+   "id": "s20261227-2",
+   "day": "2026-12-27",
+   "t": "gi",
+   "f": [
+    "Hepatitis C, no cirrhosis, never treated: glecaprevir/pibrentasvir for 8 weeks, or sofosbuvir/velpatasvir for 12 weeks.",
+    "Hepatitis C cure check: HCV RNA 12 weeks or more after finishing treatment. Undetectable means cure (SVR).",
+    "Simple HCV treatment is not for: prior treatment, cirrhosis, HBsAg positive, pregnancy, liver cancer or a liver transplant.",
+    "Barrett's oesophagus (ACG 2022): at least 1 cm of columnar lining, plus intestinal metaplasia on biopsy.",
+    "Barrett's with high-grade dysplasia: endoscopic eradication therapy. Low-grade dysplasia: eradication is suggested too."
+   ],
+   "src": "AASLD-IDSA HCV Guidance: Simplified HCV treatment for treatment-naive adults without cirrhosis; ACG Clinical Guideline: Diagnosis and Management of Barrett's Esophagus (Shaheen et al., Am J Gastroenterol 2022)"
+  },
+  {
+   "id": "s20261227-3",
+   "day": "2026-12-27",
+   "t": "endo",
+   "f": [
+    "Thyroid nodule with a low TSH: do a radionuclide scan, ideally with iodine-123.",
+    "Hot (overactive) thyroid nodule: rarely cancer. No FNA needed.",
+    "Thyroid nodule FNA: high or intermediate suspicion on ultrasound at 1 cm or more. Low suspicion at 1.5 cm or more.",
+    "Very low suspicion (spongiform) nodule: consider FNA at 2 cm or more, or just watch. Purely cystic: no biopsy.",
+    "Thyroid nodule work-up: routine serum thyroglobulin is not recommended."
+   ],
+   "src": "2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer (Haugen et al., Thyroid 2016)"
+  },
   {
    "id": "s20261226-1",
    "day": "2026-12-26",

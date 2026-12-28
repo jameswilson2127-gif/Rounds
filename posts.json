@@ -1,6 +1,126 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "posts": [
+  {
+   "id": "d20261228-1",
+   "day": "2026-12-28",
+   "t": "endo",
+   "title": "HHS: fluids first, gentle insulin",
+   "hook": "Glucose 900, drowsy, hardly any ketones. Why go slow?",
+   "ctx": "HHS is a diabetes emergency with very high sugar and very concentrated blood, but little or no acid.",
+   "s": [
+    [
+     "The four criteria (2024)",
+     "Glucose 600 mg/dL or more.\nEffective osmolality over 300 (or total over 320).\nLow ketones: BHB below 3.0 mmol/L.\npH 7.3 or more, HCO3 15 or more."
+    ],
+    [
+     "Fluid is the main drug",
+     "Isotonic saline or a balanced crystalloid.\n500 to 1000 mL/h for the first 2 to 4 hours.\nOld, heart failure or dialysis: smaller 250 mL boluses."
+    ],
+    [
+     "Insulin: half the DKA dose",
+     "Fixed rate 0.05 U/kg/h.\nHigh ketones too (mixed DKA/HHS)? Treat as DKA: 0.1 U/kg/h.\nPotassium below 3.5? Hold insulin, replace it first."
+    ],
+    [
+     "Go slow, stop clots",
+     "Glucose: fall no faster than 90 to 120 mg/dL per hour.\nSodium: fall no more than 10 mmol/L in 24 h.\nGive prophylactic LMWH."
+    ]
+   ],
+   "cap": "HHS: fluids first, insulin at 0.05 U/kg/h, bring sugar and sodium down slowly, and give LMWH.",
+   "ex": "In HHS, high sugar drags water out through the urine, often for days. The patient slowly dries out. So fluid, not insulin, is the main treatment.\n\nThere is usually enough insulin to stop ketones forming. So there is little acid. That is the key difference from DKA.\n\nThe blood is very concentrated. Brain cells adapt by holding on to extra particles. If sugar and sodium fall too fast, water rushes into those cells and the brain can swell. So go slow.\n\nFluid alone already brings sugar down. That is why insulin starts at a low rate, half the DKA dose.\n\nThick, concentrated blood clots easily. So give preventive LMWH, unless a clot is already suspected.",
+   "tags": "#HHS #diabetes",
+   "src": "Hyperglycaemic crises in adults with diabetes: a consensus report (Umpierrez et al., ADA/EASD/JBDS/AACE/DTS, Diabetologia and Diabetes Care 2024); Morey-Vargas et al., Cleve Clin J Med 2025;92(3):152 (review of the 2024 consensus)"
+  },
+  {
+   "id": "d20261228-2",
+   "day": "2026-12-28",
+   "t": "heme",
+   "title": "ITP: treat the patient, not the count",
+   "hook": "Platelets 45,000, a few bruises. Do you start steroids?",
+   "ctx": "ITP is when the immune system destroys platelets, so the count falls with no other cause found.",
+   "s": [
+    [
+     "When to treat (ASH 2019)",
+     "Adults with new ITP:\nPlatelets below 30 x10^9/L: steroids suggested.\n30 or more, no major bleeding: just watch."
+    ],
+    [
+     "Which steroid, how long",
+     "Prednisone 0.5 to 2 mg/kg a day,\nor dexamethasone 40 mg a day for 4 days.\nWhole prednisone course, taper included: 6 weeks or less."
+    ],
+    [
+     "Admit or not?",
+     "New ITP, platelets below 20: suggest admission.\nKnown ITP, same count: outpatient is fine.\n20 or more: outpatient."
+    ],
+    [
+     "ITP for 3 months or more",
+     "Steroid-dependent or no response:\nTPO receptor agonist (eltrombopag, romiplostim), rituximab, or splenectomy.\nDelay splenectomy at least 1 year if possible."
+    ]
+   ],
+   "cap": "Adult ITP: steroids only if platelets below 30. Prednisone 6 weeks or less. Splenectomy waits a year.",
+   "ex": "In ITP, antibodies coat the platelets. The spleen sees this coat and removes them. So the count falls even though the marrow is working.\n\nA low number alone rarely causes serious bleeding. At 30 or more the risk is low, and steroids would add side effects without real gain. So ASH says just watch.\n\nSteroids calm the immune attack. But long courses bring weight gain, high sugar, bone loss and infection. That is why the course is kept short: 6 weeks at most.\n\nSome adults get better on their own in the first year. Splenectomy cannot be undone. So ASH advises waiting at least a year if possible.",
+   "tags": "#ITP #platelets",
+   "src": "American Society of Hematology 2019 guidelines for immune thrombocytopenia (Neunert et al., Blood Adv 2019;3(23):3829-3866)"
+  },
+  {
+   "id": "d20261228-3",
+   "day": "2026-12-28",
+   "t": "cardio",
+   "title": "Aortic stenosis: TAVI from age 70",
+   "hook": "Age 72, severe AS, breathless on stairs. Surgery or catheter?",
+   "ctx": "Aortic stenosis is narrowing of the aortic valve, so the left ventricle must push hard to get blood out.",
+   "s": [
+    [
+     "The new age line",
+     "ESC/EACTS 2025: TAVI at age 70 or more, class I.\nWhatever the surgical risk.\nNeeds a tricuspid valve, suitable anatomy and transfemoral access."
+    ],
+    [
+     "Under 70?",
+     "Surgery (SAVR) stays the standard if surgical risk is low.\nThere are no randomised TAVI data yet below 70."
+    ],
+    [
+     "Bicuspid valve",
+     "Surgery keeps a key role.\nTAVI only for high surgical risk with suitable anatomy."
+    ],
+    [
+     "No symptoms yet?",
+     "Severe high-gradient AS, LVEF 50% or more, low procedure risk:\nearly intervention should be considered (class IIa).\nAn alternative to watchful waiting."
+    ]
+   ],
+   "cap": "ESC 2025: TAVI from 70 with a tricuspid valve and transfemoral access. Under 70 or bicuspid: think surgery.",
+   "ex": "A tissue valve wears out with time. A younger patient may outlive it and need another procedure. That is why age matters when choosing how to replace the valve.\n\nTrials showed TAVI does as well as surgery in older patients, even those at low surgical risk. So in 2025 the ESC lowered the age line from 75 to 70.\n\nBelow 70 there are no randomised trials yet. Surgery stays the standard.\n\nA bicuspid valve is often oddly shaped and heavily calcified. A catheter valve may not sit well in it. So surgery keeps a key role.\n\nWaiting for symptoms can cost heart muscle. So the new guideline allows early treatment in chosen patients without symptoms.",
+   "tags": "#aorticstenosis #TAVI",
+   "src": "2025 ESC/EACTS Guidelines for the management of valvular heart disease (Eur Heart J 2025, doi 10.1093/eurheartj/ehaf194), as summarised by ESC (escardio.org) and PCRonline"
+  },
+  {
+   "id": "d20261228-4",
+   "day": "2026-12-28",
+   "t": "gi",
+   "title": "Acute severe UC: the day 3 rule",
+   "hook": "UC flare, 8 bloody stools a day, pulse 110. What now?",
+   "ctx": "Ulcerative colitis is inflammation of the colon lining. It starts at the rectum and spreads upwards.",
+   "s": [
+    [
+     "Spot it: Truelove and Witts",
+     "Bloody stools 6 or more a day, plus one of:\npulse over 90, temp over 37.8°C,\nHb below 10.5 g/dL, ESR over 30.\nAdmit."
+    ],
+    [
+     "Day 1 bundle (ACG 2025)",
+     "IV methylprednisolone 60 mg/day,\nor hydrocortisone 100 mg 3 to 4 times a day.\nTest stool for C. difficile.\nLMWH to prevent clots. No routine antibiotics."
+    ],
+    [
+     "Day 3: is it working?",
+     "No good response to IV steroids by day 3:\nrescue with infliximab or ciclosporin."
+    ],
+    [
+     "Still failing?",
+     "No response within 7 days of rescue: consider colectomy.\nAvoid opioids, antidiarrhoeals and NSAIDs. They can trigger toxic megacolon."
+    ]
+   ],
+   "cap": "Acute severe UC: IV steroids, C. diff test, LMWH. Not better by day 3: infliximab or ciclosporin.",
+   "ex": "In a severe flare, the colon lining is raw and bleeding. A fast pulse and fever show the illness is affecting the whole body. That is why these patients are admitted.\n\nIV steroids calm the inflammation quickly. If there is no clear gain by day 3, more days of steroids rarely help. Waiting only delays rescue.\n\nRescue drugs act on the immune system in other ways. Infliximab blocks TNF. Ciclosporin blocks T cells.\n\nInflamed bowel makes the blood clot easily, so give heparin even though the stool has blood in it.\n\nDrugs that slow the gut, like opioids, let the sick colon swell. That swelling is toxic megacolon.",
+   "tags": "#ulcerativecolitis #IBD",
+   "src": "ACG Clinical Guideline Update: Ulcerative Colitis in Adults (Rubin et al., Am J Gastroenterol 2025;120(6):1187-1224); Rosiou and Selinger, Acute severe ulcerative colitis: management advice (Intern Emerg Med 2021)"
+  },
   {
    "id": "d20261227-1",
    "day": "2026-12-27",
@@ -1534,9 +1654,68 @@
    "t": "pulm",
    "q": "Progressive pulmonary fibrosis: the lung function cut-offs?",
    "a": "Within 1 year: FVC down 5% or more, or DLCO down 10% or more."
+  },
+  {
+   "t": "endo",
+   "q": "HHS: starting insulin rate?",
+   "a": "Fixed rate 0.05 U/kg/h.\nMixed DKA/HHS with high ketones: 0.1 U/kg/h, as for DKA."
+  },
+  {
+   "t": "heme",
+   "q": "Adult ITP: below what platelet count are steroids suggested?",
+   "a": "Below 30 x10^9/L (ASH 2019). Keep prednisone to 6 weeks or less."
+  },
+  {
+   "t": "cardio",
+   "q": "ESC 2025: from what age is TAVI class I for severe AS?",
+   "a": "70 or older, with a tricuspid valve and transfemoral access."
+  },
+  {
+   "t": "gi",
+   "q": "Acute severe UC not better on IV steroids by day 3?",
+   "a": "Rescue with infliximab or ciclosporin (ACG 2025)."
   }
  ],
  "stories": [
+  {
+   "id": "s20261228-1",
+   "day": "2026-12-28",
+   "t": "pulm",
+   "f": [
+    "Pleural infection: fluid pH 7.2 or less means high risk. Put in a chest drain if it is safe to do so.",
+    "No pleural pH available? A pleural glucose below 3.3 mmol/L also points to likely pleural infection.",
+    "Pleural infection with a collection left after drainage: consider tPA plus DNase together. Never either one alone.",
+    "Malignant effusion, lung able to expand: offer a choice of indwelling pleural catheter or pleurodesis first.",
+    "Pulmonary hypertension now means mean PA pressure over 20 mmHg. Precapillary: PAWP 15 or less and PVR over 2 Wood units."
+   ],
+   "src": "BTS Guideline for Pleural Disease (Roberts et al., Thorax 2023;78:1143); 2022 ESC/ERS Guidelines for pulmonary hypertension (as reviewed in Cullivan et al., Eur Respir Rev 2023;32:220211)"
+  },
+  {
+   "id": "s20261228-2",
+   "day": "2026-12-28",
+   "t": "id",
+   "f": [
+    "Neurocysticercosis, 1 or 2 live cysts: albendazole 15 mg/kg/day for 10 to 14 days.",
+    "Neurocysticercosis, more than 2 live cysts: albendazole plus praziquantel. Start steroids before the antiparasitic drugs.",
+    "Neurocysticercosis: check the fundus before antiparasitic drugs. Untreated hydrocephalus or diffuse oedema? Treat the pressure, not the parasite.",
+    "Kala-azar in South Asia: WHO first line is liposomal amphotericin B, 10 mg/kg as one single infusion.",
+    "MRSA bacteraemia: echo for every adult, TEE preferred. Even uncomplicated cases need at least 2 weeks of IV therapy."
+   ],
+   "src": "IDSA/ASTMH Clinical Practice Guidelines for Neurocysticercosis (White et al., Clin Infect Dis 2018;66:1159); IDSA 2011 MRSA guideline (Liu et al., Clin Infect Dis 2011, as summarised in Am Fam Physician 2011;84:455); WHO TRS 949 (2010), as cited in Pandey et al., Am J Trop Med Hyg 2017;97:1498"
+  },
+  {
+   "id": "s20261228-3",
+   "day": "2026-12-28",
+   "t": "rheum",
+   "f": [
+    "2010 ACR/EULAR RA criteria: use them only if at least 1 joint is clearly swollen and no other disease explains it better.",
+    "RA criteria: joints up to 5 points, RF or anti-CCP up to 3, raised CRP or ESR 1, symptoms 6 weeks or more 1. Need 6 of 10.",
+    "Gout flare, first line: colchicine, an NSAID, or a steroid (by mouth, into the joint, or IM).",
+    "Gout flare colchicine: low dose works as well as high dose, with fewer side effects. So use low dose.",
+    "Gout on febuxostat with a history of heart disease: ACR advises switching to another urate-lowering drug."
+   ],
+   "src": "2010 ACR/EULAR rheumatoid arthritis classification criteria (Aletaha et al., Arthritis Rheum 2010;62:2569); 2020 ACR Guideline for the Management of Gout (FitzGerald et al., Arthritis Rheumatol 2020;72:879)"
+  },
   {
    "id": "s20261227-1",
    "day": "2026-12-27",

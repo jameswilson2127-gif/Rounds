@@ -1,6 +1,126 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "posts": [
+  {
+   "id": "d20261229-1",
+   "day": "2026-12-29",
+   "t": "id",
+   "title": "TB: 2HRZE, then 4HRE (NTEP)",
+   "hook": "New TB, drug-sensitive. Why four drugs first, then three?",
+   "ctx": "Drug-sensitive TB is TB that the usual first-line drugs can still kill.",
+   "s": [
+    [
+     "The regimen: 2HRZE/4HRE",
+     "Intensive phase: 8 weeks of H, R, Z and E.\nContinuation phase: 16 weeks of H, R and E.\nOnly pyrazinamide stops. Total: 6 months."
+    ],
+    [
+     "Daily, by weight band",
+     "Fixed-dose combination tablets, every day.\nWeight goes up by more than 5 kg and crosses into the next band? Move up to that band's dose."
+    ],
+    [
+     "The doses per kg",
+     "Isoniazid 5 mg/kg. Rifampicin 10 mg/kg.\nPyrazinamide 25 mg/kg. Ethambutol 15 mg/kg.\nPyridoxine 10 mg a day may be added."
+    ],
+    [
+     "When to go longer",
+     "CNS TB and bone TB: stretch the continuation phase to 24 weeks.\nDisseminated TB or slow response: the doctor may extend, case by case."
+    ]
+   ],
+   "cap": "Drug-sensitive TB (NTEP): 2HRZE then 4HRE, daily, dosed by weight band. Only pyrazinamide stops.",
+   "ex": "At the start, the lungs hold huge numbers of TB bacteria. A few are already resistant to any one drug. Give four drugs together and every bacterium meets at least one drug it cannot resist.\n\nPyrazinamide works best in the early, inflamed, acidic lesions where many bacteria hide. After 8 weeks that job is done, so it stops.\n\nThe bacteria left behind are slow and sleepy. They die slowly, so the continuation phase lasts months. Ethambutol stays on as a guard, because the full sensitivity pattern is often not known.\n\nToo little drug lets resistance grow. That is why the dose follows weight, and why the band changes if weight rises.",
+   "tags": "#TB #NTEP",
+   "src": "ICMR Standard Treatment Workflow: Drug-sensitive TB treatment as per NTEP (ICMR and National TB Elimination Programme, March 2022)"
+  },
+  {
+   "id": "d20261229-2",
+   "day": "2026-12-29",
+   "t": "rheum",
+   "title": "ANCA vasculitis: rituximab to start",
+   "hook": "Coughing blood, blood in the urine, ANCA positive. What now?",
+   "ctx": "ANCA vasculitis (GPA, MPA, EGPA) is inflammation of small blood vessels, driven by ANCA antibodies.",
+   "s": [
+    [
+     "Test both antibodies",
+     "Ask for PR3-ANCA and MPO-ANCA.\nUse a good antigen-specific test."
+    ],
+    [
+     "Severe GPA or MPA: induce",
+     "Steroids plus rituximab or cyclophosphamide.\nRelapsing disease: rituximab is preferred."
+    ],
+    [
+     "Use less steroid",
+     "A fast-reducing steroid taper (PEXIVAS style).\nAvacopan with rituximab or cyclophosphamide can cut steroids further."
+    ],
+    [
+     "Kidneys, then maintenance",
+     "Creatinine over 300 µmol/L from active GN: consider plasma exchange.\nIn remission: rituximab for 24 to 48 months.\nCotrimoxazole to prevent PCP."
+    ]
+   ],
+   "cap": "Severe GPA or MPA: steroids plus rituximab or cyclophosphamide, then rituximab for 24 to 48 months.",
+   "ex": "ANCA antibodies switch on neutrophils. The neutrophils then attack the walls of small vessels. The lungs and kidneys are full of small vessels, so they bleed first.\n\nRituximab removes B cells, the factories that make the antibodies. Cyclophosphamide works too, but is harsher. In relapsing disease, rituximab is preferred.\n\nSteroids calm things fast but bring infections. A faster taper worked as well, with fewer serious infections. Avacopan blocks a complement signal that calls neutrophils in, so less steroid is needed.\n\nThis disease likes to come back. So after remission, keep going with rituximab for 2 to 4 years. Strong immune drugs invite Pneumocystis, so give cotrimoxazole.",
+   "tags": "#vasculitis #ANCA",
+   "src": "EULAR recommendations for the management of ANCA-associated vasculitis: 2022 update (Hellmich et al., Ann Rheum Dis), as summarised in BMJ Rheumatology Summaries 2023; Chalkia and Jayne, ANCA-associated vasculitis treatment standard, Nephrol Dial Transplant 2024"
+  },
+  {
+   "id": "d20261229-3",
+   "day": "2026-12-29",
+   "t": "pulm",
+   "title": "ARDS: small breaths, lie prone",
+   "hook": "Stiff, wet lungs on the ventilator. Why give smaller breaths?",
+   "ctx": "ARDS is sudden, leaky inflammation of both lungs, so they fill with fluid and turn stiff.",
+   "s": [
+    [
+     "Protect the lung",
+     "Tidal volume 4 to 8 mL/kg predicted body weight.\nPlateau pressure below 30 cmH2O."
+    ],
+    [
+     "Severe ARDS: turn them",
+     "Prone position for more than 12 hours a day."
+    ],
+    [
+     "New in ATS 2024",
+     "Steroids: suggested in ARDS.\nModerate to severe: higher PEEP.\nNo prolonged recruitment manoeuvres (PEEP 35 or more for over 60 s)."
+    ],
+    [
+     "When oxygen still fails",
+     "Early severe ARDS: a neuromuscular blocker can be used.\nSelected severe cases: VV-ECMO."
+    ]
+   ],
+   "cap": "ARDS: 4 to 8 mL/kg predicted weight, plateau below 30, prone over 12 h a day if severe, consider steroids.",
+   "ex": "In ARDS, much of the lung is flooded or collapsed. Only a small part is still open. Think of it as a baby lung inside an adult.\n\nA normal-sized breath all goes into that small open part and overstretches it, like blowing too hard into a small balloon. So we give small breaths and keep the pressure low.\n\nWe use predicted weight, from height, because lung size follows height, not body fat.\n\nLying on the back, the heavy wet lung squashes the back parts shut. Turning the patient face down opens them and spreads the stretch more evenly.\n\nHigher PEEP keeps air sacs open at the end of each breath, so they do not snap open and shut. Steroids calm the inflammation, but starting after 2 weeks may harm.",
+   "tags": "#ARDS #ventilation",
+   "src": "An Update on Management of Adult Patients with Acute Respiratory Distress Syndrome: An Official ATS Clinical Practice Guideline (Qadir et al., Am J Respir Crit Care Med 2024;209:24-36)"
+  },
+  {
+   "id": "d20261229-4",
+   "day": "2026-12-29",
+   "t": "gi",
+   "title": "Hepatitis B: WHO 2024 treats more",
+   "hook": "HBsAg positive, feels fine. Treat now or just watch?",
+   "ctx": "Chronic hepatitis B is a long-lasting liver infection that can slowly scar the liver and cause cancer.",
+   "s": [
+    [
+     "Treat if: scarring",
+     "Significant fibrosis: APRI over 0.5, or elastography over 7 kPa.\nTreat whatever the HBV DNA or ALT."
+    ],
+    [
+     "Treat if: virus plus ALT",
+     "HBV DNA over 2000 IU/mL and ALT above normal.\nThe old cut-off was 20,000."
+    ],
+    [
+     "Treat if: a risk factor",
+     "HIV, HDV or HCV coinfection. Family history of liver cancer or cirrhosis.\nImmune suppression. Diabetes or MASLD.\nNo DNA test? Persistently high ALT."
+    ],
+    [
+     "Which drug",
+     "Tenofovir (TDF) or entecavir first.\nPregnant with DNA 200,000 or more, or HBeAg positive: TDF to protect the baby."
+    ]
+   ],
+   "cap": "WHO 2024: treat HBV if fibrosis, DNA over 2000 with high ALT, or a risk factor. Use TDF or entecavir.",
+   "ex": "The old rules needed many tests, so most people never qualified for treatment. Yet cirrhosis and liver cancer can grow silently. WHO 2024 made the rules simpler, so at least half of HBsAg-positive people now qualify.\n\nIf the liver is already scarring, damage is happening now. The viral load no longer matters, so treat.\n\nSome things speed up liver damage: another virus, immune suppression, diabetes or fatty liver. A family history of liver cancer also raises the risk. These people are treated too.\n\nIn pregnancy, a high viral load is what passes the virus to the baby. Tenofovir lowers it before birth.",
+   "tags": "#hepatitisB #liver",
+   "src": "WHO Guidelines for the prevention, diagnosis, care and treatment for people with chronic hepatitis B infection, March 2024 (Executive summary, Infect Dis Immun 2024;4(3):103-105)"
+  },
   {
    "id": "d20261228-1",
    "day": "2026-12-28",
@@ -1674,9 +1794,68 @@
    "t": "gi",
    "q": "Acute severe UC not better on IV steroids by day 3?",
    "a": "Rescue with infliximab or ciclosporin (ACG 2025)."
+  },
+  {
+   "t": "id",
+   "q": "Drug-sensitive TB regimen under NTEP?",
+   "a": "2HRZE then 4HRE, daily, by weight band. Only pyrazinamide stops after 8 weeks."
+  },
+  {
+   "t": "rheum",
+   "q": "Severe GPA or MPA in remission: maintenance drug and length?",
+   "a": "Rituximab, for 24 to 48 months (EULAR 2022)."
+  },
+  {
+   "t": "pulm",
+   "q": "Severe ARDS: how long prone each day?",
+   "a": "More than 12 hours a day (ATS)."
+  },
+  {
+   "t": "gi",
+   "q": "WHO 2024: HBV DNA cut-off to treat when ALT is high?",
+   "a": "Over 2000 IU/mL. The old cut-off was 20,000."
   }
  ],
  "stories": [
+  {
+   "id": "s20261229-1",
+   "day": "2026-12-29",
+   "t": "neuro",
+   "f": [
+    "GBS, unable to walk unaided, within 2 weeks of onset: IVIg 0.4 g/kg a day for 5 days.",
+    "GBS plasma exchange: 12 to 15 L in 4 to 5 exchanges over 1 to 2 weeks. Start within 4 weeks of onset.",
+    "GBS with a poor prognosis: do not give a second IVIg course. And no plasma exchange followed straight by IVIg.",
+    "GBS: a normal CSF protein does not rule it out, especially early. CSF cells over 50 make GBS less likely.",
+    "Suspect Miller Fisher syndrome? Test for anti-GQ1b antibodies. They are usually present."
+   ],
+   "src": "European Academy of Neurology/Peripheral Nerve Society Guideline on diagnosis and treatment of Guillain-Barré syndrome (van Doorn et al., Eur J Neurol 2023;30:3646-3674)"
+  },
+  {
+   "id": "s20261229-2",
+   "day": "2026-12-29",
+   "t": "cardio",
+   "f": [
+    "STEMI: choose primary PCI if the expected time from diagnosis to PCI is under 120 minutes.",
+    "STEMI, PCI not possible within 120 minutes: fibrinolysis within 12 h of symptom onset. Aim for the bolus within 10 minutes.",
+    "After successful fibrinolysis: angiography, and PCI if needed, between 2 and 24 hours later.",
+    "Failed fibrinolysis (ST resolution under 50% at 60 to 90 minutes): rescue PCI.",
+    "NSTE-ACS going for angiography within 24 h: no routine P2Y12 pretreatment before the coronary anatomy is known."
+   ],
+   "src": "2023 ESC Guidelines for the management of acute coronary syndromes (Byrne et al., Eur Heart J 2023;44:3720-3826)"
+  },
+  {
+   "id": "s20261229-3",
+   "day": "2026-12-29",
+   "t": "nephro",
+   "f": [
+    "Lupus nephritis: hydroxychloroquine for every patient, unless there is a contraindication.",
+    "Active class III or IV lupus nephritis: steroids plus mycophenolate, low-dose IV cyclophosphamide, belimumab with either, or mycophenolate plus a CNI.",
+    "Low-dose IV cyclophosphamide for lupus nephritis: 500 mg every 2 weeks, 6 doses.",
+    "After induction for proliferative lupus nephritis, mycophenolate is preferred. Continue it for at least 36 months.",
+    "Pure class V lupus nephritis: RAS blockade, BP control and hydroxychloroquine. Add immunosuppression if proteinuria is nephrotic."
+   ],
+   "src": "KDIGO 2024 Clinical Practice Guideline for the Management of Lupus Nephritis (Executive Summary and Top 10 Takeaways for Clinicians, Kidney Int 2024)"
+  },
   {
    "id": "s20261228-1",
    "day": "2026-12-28",

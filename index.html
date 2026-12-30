@@ -148,6 +148,16 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 #brain .pad h2{margin:0 0 6px;font-size:30px;line-height:1.1}
 .swl{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;font-weight:600;min-height:44px}
 .swl input{width:22px;height:22px;accent-color:var(--acc)}
+.bchips{padding:12px 16px 4px;flex-wrap:nowrap}
+.ngroup h4{display:flex;align-items:center;gap:8px;margin:16px 0 8px;font-size:16px}.ngroup h4 small{color:var(--mute);font-weight:600;font-size:13px;margin-left:auto}
+.gdot{width:12px;height:12px;border-radius:50%;flex:none}
+.mcq{max-width:600px;margin-inline:auto}.mcq h3{font-size:20px;line-height:1.35;margin:8px 0 14px}
+.mk{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:13px;font-weight:700}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:2px solid transparent;border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:16px;min-height:48px}
+.opt span{font-weight:800;color:var(--mute);flex:none}
+.opt.right{border-color:#1a9e5c;background:light-dark(#e6f6ee,#123524)}.opt.wrong{border-color:var(--acc);background:light-dark(#fde8ec,#3a1219)}.opt.dim{opacity:.55}
+.why{background:var(--card);border-radius:12px;padding:12px 14px;margin:6px 0 4px;font-size:15px;white-space:pre-line}.why b{display:block;margin-bottom:4px}
+#btabs button{font-size:13px}
 .nrow{display:block;width:100%;text-align:left;background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px}
 .nrow b{display:block}.nrow small{color:var(--mute);font-size:13px}
 .bcard{position:relative}.cedit{position:absolute;top:14px;right:16px;color:#fff;opacity:.8;font-size:13px;font-weight:700;min-height:32px;text-decoration:underline}
@@ -181,7 +191,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 <button class="lnk mute hide" id="gset">Gemini settings</button>
 <div id="bctrl"><button class="btn" id="badd">Add what you studied</button>
 <label class="swl"><input type="checkbox" id="bfeedsw" checked> Show My Brain posts in the main feed</label></div></div>
-<div class="tabh" id="btabs"><button data-bt="rev" class="on">Revise</button><button data-bt="cards">Cards</button><button data-bt="notes">Notes</button><button data-bt="ask">Ask</button></div>
+<div class="tabh" id="btabs"><button data-bt="rev" class="on">Revise</button><button data-bt="cards">Cards</button><button data-bt="mcq">MCQs</button><button data-bt="notes">Notes</button><button data-bt="ask">Ask</button></div>
 <div id="bbody"></div>
 <div class="pad"><button class="btn ghost" id="bmake">Make a post on any new topic</button></div>
 </section>
@@ -480,7 +490,7 @@ const isDue=id=>!!st.sr[id]&&st.sr[id].due<=dnum();
 const isM=id=>!!st.sr[id]&&!isDue(id);
 const syncL=()=>{st.liked=Object.keys(st.sr)};
 const when=n=>n<=0?'today':n===1?'tomorrow':'in '+n+' days';
-function migrate(){st.sr=st.sr||{};st.srC=st.srC||{};(st.liked||[]).forEach(id=>{if(!st.sr[id])st.sr[id]={lvl:0,due:plus(1)}});syncL()}
+function migrate(){st.sr=st.sr||{};st.srC=st.srC||{};st.srM=st.srM||{};(st.liked||[]).forEach(id=>{if(!st.sr[id])st.sr[id]={lvl:0,due:plus(1)}});syncL()}
 migrate();
 /* feed order: unmastered posts, with due revisions mixed in; mastered-and-not-due posts stay out */
 function feedList(src){
@@ -839,6 +849,9 @@ async function aiText(prompt,onText){
 }
 const BP=()=>BR.flatMap(b=>b.posts||[]);
 const BC=()=>BR.flatMap(b=>b.cards||[]);
+const BM=()=>BR.flatMap(b=>b.mcqs||[]);
+/* each note belongs to one subject: chosen by you, or the most common subject among its posts */
+function noteT(b){if(!b)return 'misc';if(b.t&&T[b.t])return b.t;const c={};(b.posts||[]).forEach(p=>c[p.t]=(c[p.t]||0)+1);const k=Object.keys(c).sort((x,y)=>c[y]-c[x])[0];return k&&T[k]?k:'misc'}
 const bpath=()=>'data/users/'+UID+'/lists/brain';
 function bLocal(){if(!ONCLAUDE){idb.set('brain',JSON.parse(JSON.stringify(BR))).catch(()=>toast('Could not save on this device'));return}try{localStorage.setItem(BKEY,JSON.stringify(BR))}catch(e){}}
 async function bSave(item){
@@ -848,7 +861,7 @@ async function bSave(item){
 }
 async function bDel(item){
   BR=BR.filter(b=>b.id!==item.id);bLocal();
-  (item.posts||[]).forEach(p=>delete st.sr[p.id]);(item.cards||[]).forEach(c=>delete st.srC[c.id]);syncL();persist();
+  (item.posts||[]).forEach(p=>delete st.sr[p.id]);(item.cards||[]).forEach(c=>delete st.srC[c.id]);(item.mcqs||[]).forEach(m=>delete st.srM[m.id]);syncL();persist();
   if(DBH&&UID){try{await DBH.doc(bpath()+'/'+item.id).delete()}catch(e){}}
   if(!ONCLAUDE)fbDelItem(item.id);
   for(const im of item.imgs||[]){try{if(im.k)await idb.del(im.k);else if(ASSETS)await ASSETS.delete(im.id)}catch(e){}}
@@ -900,19 +913,41 @@ Rules:
 - Use ONLY facts that are in the notes. Do not add new facts, numbers or drugs.
 - If something in the notes looks clearly wrong or outdated compared with standard textbooks or current guidelines, keep the notes as they are and add a short "flag" saying what to double-check and why.
 - The reader is tired: plain everyday words, short sentences, one idea per slide, explain WHY things happen, use a simple analogy when it helps. No emoji.
-- Make 1 post for every distinct topic in the notes (1 to 4 posts), and 4 to 10 flashcards that test the key facts (short answers).
+- Make 1 post for every distinct topic in the notes (1 to 4 posts), 4 to 10 flashcards that test the key facts (short answers), and 3 to 6 single-best-answer MCQs in INICET / NEET SS style.
+- MCQs: built only from facts in the notes. Exactly 4 options, one clearly correct, three plausible distractors of the same kind (all drugs, all signs, all numbers). Prefer clinical vignettes or 'which of the following' stems. "why" explains in 1 to 3 plain sentences why the answer is right, using the notes.
 Return only JSON:
 {"title": short name for this material, under 50 characters,
  "posts": [{"t": one of ["cardio","neuro","nephro","heme","endo","id","pulm","gi","rheum","misc"], "title": under 45 characters, "hook": a curious one-line question or bedside scenario under 70 characters, "ctx": one plain sentence recapping what the condition or drug is, "s": [[heading under 40 characters, body under 200 characters, may use \\n line breaks], 2 to 5 slides], "cap": the one thing to remember, under 110 characters, "ex": simple explanation of the why in 2 to 4 short paragraphs separated by \\n\\n, under 800 characters, "flag": "" or a short note on what to double-check}],
- "cards": [{"q": question, "a": short answer}]}`;
+ "cards": [{"q": question, "a": short answer}],
+ "mcqs": [{"q": question stem, "o": [4 options], "a": index 0 to 3 of the correct option, "why": short explanation}]}`;
 const CPROMPT=`You are checking revision posts and flashcards that were drafted from a medicine student's own notes.
-Go through EVERY sentence of every post (title, hook, ctx, each slide, cap, ex) and every flashcard, and compare it with the notes.
+Go through EVERY sentence of every post (title, hook, ctx, each slide, cap, ex), every flashcard and every MCQ, and compare it with the notes.
+- For each MCQ: the marked answer must be correct according to the notes, exactly one option may be correct, and the explanation must match. Fix or delete any MCQ that fails.
 - Keep a sentence only if the notes support it. Pay special attention to numbers, doses, cut-offs, units and drug names: they must match the notes exactly.
 - Rewrite or delete anything the notes do not support. Do not add new facts.
 - Keep simple explanations of WHY only if they follow from the notes or are basic textbook physiology; otherwise cut them.
 - Keep existing "flag" notes. If something in the notes themselves looks wrong or outdated compared with standard textbooks or current guidelines, add or keep a short "flag".
 - If the notes are images, add to each post an "unsure" array listing any number, dose or word you could not read with full confidence (empty array if none).
-Return only JSON in exactly the same shape as the draft: {"title","posts":[{"t","title","hook","ctx","s","cap","ex","flag","unsure"}],"cards":[{"q","a"}]}.`;
+Return only JSON in exactly the same shape as the draft: {"title","posts":[{"t","title","hook","ctx","s","cap","ex","flag","unsure"}],"cards":[{"q","a"}],"mcqs":[{"q","o","a","why"}]}.`;
+function pushMcqs(item,list){
+  item.mcqs=item.mcqs||[];
+  (Array.isArray(list)?list:[]).forEach(m=>{
+    if(!m||!m.q||!Array.isArray(m.o)||m.o.length!==4)return;
+    const a=Number(m.a);if(!(a>=0&&a<=3))return;
+    item.mcqs.push({id:item.id+'-m'+Date.now().toString(36)+item.mcqs.length,from:item.id,q:String(m.q).slice(0,600),o:m.o.map(x=>String(x).slice(0,200)),a,why:String(m.why||'').slice(0,600)});
+  });
+}
+const MPROMPT=`From the student's own notes below, write 4 to 8 single-best-answer MCQs in INICET / NEET SS style.
+Rules: use ONLY facts in the notes. Exactly 4 options, one clearly correct, three plausible distractors of the same kind. Prefer clinical vignettes or 'which of the following' stems. Before answering, check each question: the marked answer must be correct according to the notes and only one option may be correct; drop any that fail. "why" explains the answer in 1 to 3 plain sentences using the notes.
+Return only JSON: {"mcqs":[{"q": question stem, "o": [4 options], "a": index 0 to 3 of the correct option, "why": short explanation}]}`;
+async function makeMcqs(b,btn){
+  const src=(b.text||'').slice(0,20000)||(b.posts||[]).map(p=>p.title+'\n'+(p.ctx||'')+'\n'+p.s.map(x=>x.join(': ')).join('\n')+'\n'+(p.cap||'')+'\n'+(p.ex||'')).join('\n\n')+'\n'+(b.cards||[]).map(c=>c.q+' '+c.a).join('\n');
+  if(!src.trim()){toast('Nothing in this note to make MCQs from');return}
+  if(!ONCLAUDE&&!gkey()){toast('Add your Gemini key first');return}
+  btn.disabled=true;btn.textContent='Writing MCQs…';
+  try{const v=await aiJson(MPROMPT+'\n\nNOTES:\n"""\n'+src+'\n"""');const n=(b.mcqs||[]).length;pushMcqs(b,v&&v.mcqs);const added=b.mcqs.length-n;if(!added)throw new Error('none');await bSave(b);closeSheet();btab='mcq';bfilter=b.id;bsub=null;renderBrain();toast(added+' MCQs added')}
+  catch(e){btn.disabled=false;btn.textContent='Make MCQs from this note';toast(e&&e.message&&e.message!=='none'?e.message:'Could not make MCQs. Try again.')}
+}
 async function brainAdd(title,text,files,prog){
   let lim={images:true};
   if(ONCLAUDE){const sample=await window.claude.use('sample');if(!sample)throw new Error('Claude is not available here.');try{lim=await sample.limits()}catch(e){lim={}}}
@@ -933,7 +968,7 @@ async function brainAdd(title,text,files,prog){
   const MAXJ=10;if(jobs.length>MAXJ)more=true;
   const todo=jobs.slice(0,MAXJ);
   const id='b'+Date.now().toString(36);
-  const item={id,title:title||'',created:Date.now(),kind:kinds.length?[...new Set(kinds)].join(', '):'text',text:allText.slice(0,40000),imgs:[],posts:[],cards:[]};
+  const item={mcqs:[],id,title:title||'',created:Date.now(),kind:kinds.length?[...new Set(kinds)].join(', '):'text',text:allText.slice(0,40000),imgs:[],posts:[],cards:[]};
   /* keep the original photos */
   if(imgs.length&&!ONCLAUDE){for(let i=0;i<imgs.length;i++){const k='img-'+id+'-'+i;try{await idb.set(k,imgs[i]);item.imgs.push({k})}catch(e){}}}
   else if(imgs.length&&ASSETS){for(let i=0;i<imgs.length;i++){prog('Saving photo '+(i+1)+' of '+imgs.length);try{const a=await ASSETS.upload(imgs[i]);item.imgs.push({id:a.id,url:a.url})}catch(e){}}}
@@ -950,15 +985,16 @@ async function brainAdd(title,text,files,prog){
     prog(todo.length>1?`Double-checking part ${j+1} of ${todo.length} against your notes…`:'Double-checking against your notes…');
     let checked=null;
     try{checked=await aiJson(CPROMPT+'\n\nDRAFT:\n'+JSON.stringify({title:v.title,posts:v.posts,cards:v.cards})+(job.text?'\n\nNOTES:\n"""\n'+job.text+'\n"""':'\n\nThe notes are in the attached images.'),job.imgs)}catch(e){}
-    if(checked&&Array.isArray(checked.posts)&&(checked.posts.length||Array.isArray(checked.cards)&&checked.cards.length)){v={title:checked.title||v.title,posts:checked.posts,cards:Array.isArray(checked.cards)?checked.cards:v.cards};v.ok=true}
+    if(checked&&Array.isArray(checked.posts)&&(checked.posts.length||Array.isArray(checked.cards)&&checked.cards.length)){v={title:checked.title||v.title,posts:checked.posts,cards:Array.isArray(checked.cards)?checked.cards:v.cards,mcqs:Array.isArray(checked.mcqs)?checked.mcqs:v.mcqs};v.ok=true}
     if(!firstTitle&&v.title)firstTitle=String(v.title).slice(0,80);
     (Array.isArray(v.posts)?v.posts:[]).forEach(p=>{
       if(!p||!p.title||!Array.isArray(p.s)||!p.s.length)return;
       item.posts.push({id:id+'-p'+(pn++),brain:true,from:id,t:T[p.t]?p.t:'misc',title:String(p.title).slice(0,80),hook:String(p.hook||'').slice(0,120),ctx:String(p.ctx||'').slice(0,300),s:p.s.slice(0,6).map(x=>[String(x[0]||'').slice(0,80),String(x[1]||'').slice(0,400)]),cap:String(p.cap||'').slice(0,200),ex:String(p.ex||'').slice(0,1400),flag:String(p.flag||'').slice(0,300),tags:'',photo:!!job.imgs,unsure:(Array.isArray(p.unsure)?p.unsure:[]).slice(0,8).map(x=>String(x).slice(0,60)),unchecked:!v.ok});
     });
+    pushMcqs(item,v.mcqs);
     (Array.isArray(v.cards)?v.cards:[]).forEach(c=>{if(c&&c.q&&c.a)item.cards.push({id:id+'-c'+(cn++),from:id,q:String(c.q).slice(0,300),a:String(c.a).slice(0,500)})});
   }
-  if(!item.posts.length&&!item.cards.length)throw new Error('Could not make revision from that. Try clearer photos or more text.');
+  if(!item.posts.length&&!item.cards.length&&!item.mcqs.length)throw new Error('Could not make revision from that. Try clearer photos or more text.');
   item.title=item.title||firstTitle||'My notes';
   item.posts.forEach(p=>p.src='Your notes: '+item.title);
   BR.unshift(item);await bSave(item);
@@ -966,8 +1002,15 @@ async function brainAdd(title,text,files,prog){
 }
 
 /* ---------- Brain screen ---------- */
-let btab='rev',bfilter=null,cq=[],ci=0,cshow=false;
-function bdue(){const t=dnum();return BC().filter(c=>!st.srC[c.id]||st.srC[c.id].due<=t)}
+let btab='rev',bfilter=null,bsub=null,cq=[],ci=0,cshow=false,mq=[],mi=0,mpick=-1,mright=0;
+function inScope(from){if(bfilter&&from!==bfilter)return false;if(bsub){const b=BR.find(x=>x.id===from);if(noteT(b)!==bsub)return false}return true}
+function mdue(){const t=dnum();return BM().filter(m=>(!st.srM[m.id]||st.srM[m.id].due<=t)&&inScope(m.from))}
+function scopeBar(){
+  const subs=[...new Set(BR.map(noteT))];
+  const nb=bfilter?BR.find(b=>b.id===bfilter):null;
+  return `<div class="chips bchips">${nb?`<button class="chip on" data-bscope="note">${esc(nb.title)}  ✕</button>`:''}<button class="chip ${!bsub?'on':''}" data-bsub="">All subjects</button>${subs.map(t=>`<button class="chip ${bsub===t?'on':''}" data-bsub="${t}">${esc(T[t].n)} · ${BR.filter(b=>noteT(b)===t).length}</button>`).join('')}</div>`;
+}
+function bdue(){const t=dnum();return BC().filter(c=>(!st.srC[c.id]||st.srC[c.id].due<=t)&&inScope(c.from))}
 function renderBrain(){
   $('#bfeedsw').checked=st.brainFeed!==false;
   $('#gset').classList.toggle('hide',ONCLAUDE);
@@ -979,20 +1022,20 @@ function renderBrain(){
   }
   $('#bctrl').classList.remove('hide');$('#btabs').classList.remove('hide');
   const np=BP().length,dueP=BP().filter(p=>isDue(p.id)).length,dueC=bdue().length;
-  $('#bstat').textContent=BR.length?`${BR.length} notes · ${np} posts · ${BC().length} cards · ${dueP+dueC} to revise now`:'Paste or upload anything you studied. It turns into posts and flashcards that come back on a revision schedule.';
+  $('#bstat').textContent=BR.length?`${BR.length} notes · ${np} posts · ${BC().length} cards · ${BM().length} MCQs · ${dueP+dueC+mdue().length} to revise now`:'Paste or upload anything you studied. It turns into posts and flashcards that come back on a revision schedule.';
   document.querySelectorAll('#btabs button').forEach(b=>b.classList.toggle('on',b.dataset.bt===btab));
   const B=$('#bbody');
   if(!BR.length){B.innerHTML='<div class="empty">Your brain is empty. Tap <b>Add what you studied</b> to begin.</div>';return}
   if(btab==='rev'){
-    let list=BP();if(bfilter)list=list.filter(p=>p.from===bfilter);
-    const ord=feedList(list);
-    const fb=bfilter?`<div class="pad" style="padding-bottom:0"><button class="chip on" id="bclr">${esc((BR.find(b=>b.id===bfilter)||{}).title||'')}  ✕</button></div>`:'';
-    B.innerHTML=fb+(ord.length?ord.map(postHTML).join(''):'')+`<div class="empty">${ord.length?'That\'s all for now.':'Nothing to revise right now.'} Mastered posts come back when they are due.</div>`;
-    const c=$('#bclr');if(c)c.onclick=()=>{bfilter=null;renderBrain()};
+    const ord=feedList(BP().filter(p=>inScope(p.from)));
+    B.innerHTML=scopeBar()+(ord.length?ord.map(postHTML).join(''):'')+`<div class="empty">${ord.length?'That\'s all for now.':'Nothing to revise right now.'} Mastered posts come back when they are due.</div>`;
   }
   if(btab==='cards'){cq=bdue().sort(()=>Math.random()-.5);ci=0;cshow=false;drawCard()}
+  if(btab==='mcq'){mq=mdue().sort(()=>Math.random()-.5);mi=0;mpick=-1;mright=0;drawMcq()}
   if(btab==='notes'){
-    B.innerHTML='<div class="pad">'+BR.map(b=>`<button class="nrow" data-src="${esc(b.id)}"><b>${esc(b.title)}</b><small>${esc(new Date(b.created).toLocaleDateString())} · ${esc(b.kind)} · ${(b.posts||[]).length} posts · ${(b.cards||[]).length} cards</small></button>`).join('')+'</div>';
+    const groups={};BR.forEach(b=>{const t=noteT(b);if(bsub&&t!==bsub)return;(groups[t]=groups[t]||[]).push(b)});
+    const order=Object.keys(T).filter(t=>groups[t]);
+    B.innerHTML=scopeBar().replace(/<button class="chip on" data-bscope="note">.*?<\/button>/,'')+'<div class="pad">'+(order.length?order.map(t=>`<div class="ngroup"><h4><span class="gdot" style="background:${T[t].c}"></span>${esc(T[t].n)}<small>${groups[t].length} note${groups[t].length>1?'s':''}</small></h4>${groups[t].map(b=>`<button class="nrow" data-src="${esc(b.id)}" style="border-left:4px solid ${T[t].c}"><b>${esc(b.title)}</b><small>${esc(new Date(b.created).toLocaleDateString())} · ${esc(b.kind)} · ${(b.posts||[]).length} posts · ${(b.cards||[]).length} cards · ${(b.mcqs||[]).length} MCQs</small></button>`).join('')}</div>`).join(''):'<div class="empty">No notes in this subject.</div>')+'</div>';
   }
   if(btab==='ask'){
     B.innerHTML=`<div class="pad"><textarea id="bq" placeholder="Ask anything from your notes, e.g. What did I write about SIADH?"></textarea><button class="btn" id="bask">Ask my brain</button><div id="bans" class="ans2 hide"></div></div>`;
@@ -1001,9 +1044,9 @@ function renderBrain(){
 }
 function drawCard(){
   const B=$('#bbody');
-  if(ci>=cq.length){B.innerHTML=`<div class="empty"><b>${cq.length?'Done for now':'No cards due'}</b><br>Cards come back on their revision day.</div>`;return}
+  if(ci>=cq.length){B.innerHTML=scopeBar()+`<div class="empty"><b>${cq.length?'Done for now':'No cards due'}</b><br>Cards come back on their revision day.</div>`;return}
   const c=cq[ci],src=BR.find(b=>b.id===c.from);
-  B.innerHTML=`<div class="pad"><div class="bcard"><span class="k">${ci+1} of ${cq.length} · ${esc(src?src.title:'')}</span><button class="cedit" id="ce">Edit</button><h3>${esc(c.q)}</h3>${cshow?`<div class="ans">${esc(c.a)}</div><div class="rb"><button class="miss" id="cw">Wrong</button><button class="got" id="cr">Correct</button></div>`:'<button class="tap" id="cs">Tap to reveal</button>'}</div></div>`;
+  B.innerHTML=scopeBar()+`<div class="pad"><div class="bcard"><span class="k">${ci+1} of ${cq.length} · ${esc(src?src.title:'')}</span><button class="cedit" id="ce">Edit</button><h3>${esc(c.q)}</h3>${cshow?`<div class="ans">${esc(c.a)}</div><div class="rb"><button class="miss" id="cw">Wrong</button><button class="got" id="cr">Correct</button></div>`:'<button class="tap" id="cs">Tap to reveal</button>'}</div></div>`;
   $('#ce').onclick=()=>editCard(c.id);
   if(!cshow)$('#cs').onclick=()=>{cshow=true;drawCard()};
   else{
@@ -1011,17 +1054,37 @@ function drawCard(){
     $('#cw').onclick=()=>{st.srC[c.id]={lvl:-1,due:plus(1)};touch();if(!c.again){cq.push({...c,again:1})}ci++;cshow=false;drawCard()};
   }
 }
+function drawMcq(){
+  const B=$('#bbody');
+  if(mi>=mq.length){B.innerHTML=scopeBar()+`<div class="empty"><b>${mq.length?`Done: ${mright} of ${mq.filter(x=>!x.again).length} right first time`:'No MCQs due'}</b><br>${mq.length?'Wrong ones come back tomorrow.':'MCQs come back on their revision day. Open a note to make MCQs from it.'}</div>`;return}
+  const m=mq[mi],src=BR.find(b=>b.id===m.from),done=mpick>=0;
+  B.innerHTML=scopeBar()+`<div class="pad"><div class="mcq"><div class="mk">${mi+1} of ${mq.length} · ${esc(src?src.title:'')}<button class="lnk" id="mdel">Remove</button></div><h3>${esc(m.q)}</h3>
+  ${m.o.map((o,i)=>`<button class="opt ${done?(i===m.a?'right':i===mpick?'wrong':'dim'):''}" data-opt="${i}" ${done?'disabled':''}><span>${'ABCD'[i]}</span>${esc(o)}</button>`).join('')}
+  ${done?`<div class="why"><b>${mpick===m.a?'Correct':'Not quite. Answer: '+'ABCD'[m.a]}</b>${esc(m.why)}</div><button class="btn" id="mnext">Next</button>`:''}</div></div>`;
+  B.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{
+    mpick=+b.dataset.opt;const ok=mpick===m.a;
+    if(ok){if(!m.again)mright++;const cur=st.srM[m.id],lvl=cur&&cur.lvl>=0?Math.min(cur.lvl+1,IV.length-1):0;st.srM[m.id]={lvl,due:plus(IV[lvl])}}
+    else{st.srM[m.id]={lvl:-1,due:plus(1)};if(!m.again)mq.push({...m,again:1})}
+    touch();drawMcq();
+  });
+  const n=$('#mnext');if(n){n.onclick=()=>{mi++;mpick=-1;drawMcq()};n.focus()}
+  $('#mdel').onclick=async()=>{const b=BR.find(x=>x.id===m.from);if(!b)return;b.mcqs=(b.mcqs||[]).filter(x=>x.id!==m.id);delete st.srM[m.id];persist();await bSave(b);mq=mq.filter(x=>x.id!==m.id);if(mi>mq.length)mi=mq.length;mpick=-1;drawMcq();toast('MCQ removed')};
+}
 function openSrc(id){
   const b=BR.find(x=>x.id===id);if(!b)return;
   $('#shbox').innerHTML=`<h3>${esc(b.title)}</h3><p class="mute">${esc(new Date(b.created).toLocaleString())} · ${esc(b.kind)}</p>
   ${(b.imgs||[]).map(im=>im.k?`<img class="orig" alt="Your notes" data-k="${esc(im.k)}">`:`<img class="orig" alt="Your notes" src="${esc(String(im.url).startsWith('https://')||String(im.url).startsWith('/_blob/')?im.url:'/_blob/'+im.id)}">`).join('')}
   ${b.text?`<div class="otext">${esc(b.text)}</div>`:''}
+  <label class="mute" for="ssub">Subject</label><select id="ssub" class="inp">${Object.keys(T).map(t=>`<option value="${t}" ${noteT(b)===t?'selected':''}>${esc(T[t].n)}</option>`).join('')}</select>
+  <button class="btn ghost" id="smcq">Make MCQs from this note</button>
   <div class="row"><button class="btn ghost" id="sdel">Delete</button><button class="btn" id="srev">Revise these posts</button></div>
   <button class="btn ghost" id="sclose">Close</button>`;
   $('#sh').classList.remove('hide');
   document.querySelectorAll('#shbox img[data-k]').forEach(async im=>{try{const bl=await idb.get(im.dataset.k);if(bl)im.src=URL.createObjectURL(bl)}catch(e){}});
   $('#sclose').onclick=closeSheet;
-  $('#srev').onclick=()=>{bfilter=id;btab='rev';closeSheet();go('brain')};
+  $('#srev').onclick=()=>{bfilter=id;bsub=null;btab='rev';closeSheet();go('brain')};
+  $('#ssub').onchange=async e=>{b.t=e.target.value;if(bsub&&bsub!==b.t)bsub=null;await bSave(b);if(!$('#brain').classList.contains('hide'))renderBrain();toast('Moved to '+T[b.t].n)};
+  $('#smcq').onclick=e=>makeMcqs(b,e.currentTarget);
   $('#sdel').onclick=()=>{
     $('#shbox').innerHTML=`<h3>Delete "${esc(b.title)}"?</h3><p>Its posts, cards and saved photos will be removed for good.</p><div class="row"><button class="btn ghost" id="dn">Cancel</button><button class="btn" id="dy">Delete</button></div>`;
     $('#dn').onclick=closeSheet;
@@ -1074,8 +1137,8 @@ function openAdd(){
     const prog=m=>{$('#bprog').textContent=m};
     try{
       const {item,more}=await brainAdd($('#btitle').value.trim(),$('#btext').value,files,prog);
-      closeSheet();btab='rev';bfilter=item.id;renderBrain();renderFeed();
-      toast(`Added ${item.posts.length} posts and ${item.cards.length} cards`+(more?'. Long file: only the first part was used':''));
+      closeSheet();btab='rev';bfilter=item.id;bsub=null;renderBrain();renderFeed();
+      toast(`Added ${item.posts.length} posts, ${item.cards.length} cards and ${(item.mcqs||[]).length} MCQs`+(more?'. Long file: only the first part was used':''));
     }catch(e){prog((e&&e.message)||'Something went wrong. Try again.');go1.disabled=false;$('#bcan').disabled=false}
   };
 }
@@ -1109,7 +1172,9 @@ $('#badd').onclick=openAdd;
 $('#bmake').onclick=()=>go('create');
 $('#bfeedsw').onchange=e=>{st.brainFeed=e.target.checked;persist();renderFeed();toast(e.target.checked?'My Brain posts will show in your feed':'My Brain posts stay in My Brain')};
 $('#btabs').addEventListener('click',e=>{const b=e.target.closest('[data-bt]');if(b){btab=b.dataset.bt;renderBrain()}});
-$('#bbody').addEventListener('click',e=>{const r=e.target.closest('[data-src]');if(r)openSrc(r.dataset.src)});
+$('#bbody').addEventListener('click',e=>{const r=e.target.closest('[data-src]');if(r){openSrc(r.dataset.src);return}
+  const sb=e.target.closest('[data-bsub]');if(sb){bsub=sb.dataset.bsub||null;bfilter=null;renderBrain();return}
+  const sc=e.target.closest('[data-bscope]');if(sc){bfilter=null;renderBrain()}});
 
 /* ================= ACCOUNTS: Google sign-in + sync with Firebase (GitHub version) ================= */
 const FBCFG={apiKey:"AIzaSyCzGhTDGV8Rk6_zSMZiwdz8uYJxhvAVWiU",authDomain:"rounds211.firebaseapp.com",projectId:"rounds211",storageBucket:"rounds211.firebasestorage.app",messagingSenderId:"249250790282",appId:"1:249250790282:web:addcba9ab819d84333a673"};

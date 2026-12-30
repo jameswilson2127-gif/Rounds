@@ -829,7 +829,7 @@ const idb=(()=>{let p;const open=()=>p||(p=new Promise((ok,no)=>{const q=indexed
 const brainLocalP=ONCLAUDE?Promise.resolve():idb.get('brain').then(v=>{if(Array.isArray(v)){BR=v;renderFeed();if(!$('#brain').classList.contains('hide'))renderBrain()}}).catch(()=>{});
 /* Gemini (GitHub version): the key stays on this device and is sent only to Google */
 const GKEY='rounds-gemini-key';
-let GMODELS=['gemini-3.5-flash','gemini-3.8-flash'];
+let GMODELS=['gemini-3.6-flash','gemini-3.8-flash','gemini-3.5-flash'];
 const goodModel=m=>{if(GMODELS[0]!==m)GMODELS=[m,...GMODELS.filter(x=>x!==m)]};
 /* Gemini sometimes says it is busy: wait and retry, then fall back to the next model */
 const BUSY=/high demand|overload|unavailable|\b50[0234]\b|try again later|deadline|internal error/i;
@@ -850,7 +850,7 @@ function classify(status,msg){
   return 'other';
 }
 /* No automatic retries: when Gemini is busy or out of quota, pause and ask the user which model to use. */
-const MNAME={'gemini-3.5-flash':'Gemini 3.5 Flash','gemini-3.8-flash':'Gemini 3.8 Flash'};
+const MNAME={'gemini-3.6-flash':'Gemini 3.6 Flash','gemini-3.5-flash':'Gemini 3.5 Flash','gemini-3.8-flash':'Gemini 3.8 Flash'};
 let askP=null;
 function askModel(kind,m,detail){
   if(askP)return askP;

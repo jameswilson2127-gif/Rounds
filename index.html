@@ -289,6 +289,7 @@ ol.hl{padding-left:20px}ol.hl li{margin:8px 0}
 .sheet h3{margin:0 0 10px}
 .sheet textarea{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:110px}
 .row{display:flex;gap:10px}.row .btn{flex:1}
+#mask{z-index:25}#mask .sheet .btn{margin-top:10px}
 .bgtrack{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.25);margin-top:6px;overflow:hidden}.bgtrack i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
 #bgbar{position:fixed;left:50%;translate:-50% 0;bottom:calc(66px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:456px;z-index:7;background:#16161a;color:#fff;border-radius:14px;padding:10px 14px;text-align:left;font-size:13px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 @media(min-width:768px){#bgbar{bottom:20px;left:auto;right:20px;translate:none;width:360px}}
@@ -297,6 +298,7 @@ ol.hl{padding-left:20px}ol.hl li{margin:8px 0}
 <div id="sv" class="ov hide"><div class="box" id="svbox"><div class="pb" id="pb"></div><div class="svh"><div class="av" id="svav"></div><button id="svn" class="svname"></button><button id="svx" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="svt" id="svt"></div><button class="zone l" id="svp" aria-label="Previous"></button><button class="zone r" id="svnx" aria-label="Next"></button></div></div>
 <div id="sh" class="ov hide"><div class="sheet" id="shbox"></div></div>
 <button id="bgbar" class="hide" aria-live="polite"><span id="bgt"></span><span class="bgtrack"><i id="bgp"></i></span></button>
+<div id="mask" class="ov hide" role="dialog" aria-modal="true"></div>
 <div id="toast" class="toast hide"></div>
 </div>
 
@@ -832,7 +834,6 @@ const goodModel=m=>{if(GMODELS[0]!==m)GMODELS=[m,...GMODELS.filter(x=>x!==m)]};
 const BUSY=/high demand|overload|unavailable|\b50[0234]\b|try again later|deadline|internal error/i;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let aiNote=null;
-const busyUntil={};const skipBusy=m=>busyUntil[m]>Date.now()&&GMODELS.some(x=>x!==m&&!(busyUntil[x]>Date.now()));
 const busyMsg='Gemini is very busy right now. Wait a few minutes and try again.';
 const gkey=()=>{try{return localStorage.getItem(GKEY)||''}catch(e){return ''}};
 const b64=blob=>new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]);fr.onerror=()=>no(fr.error);fr.readAsDataURL(blob)});
@@ -847,35 +848,40 @@ function classify(status,msg){
   if((status&&status>=500)||BUSY.test(msg)||/fetch|network/i.test(msg))return 'busy';
   return 'other';
 }
+/* No automatic retries: when Gemini is busy or out of quota, pause and ask the user which model to use. */
+const MNAME={'gemini-3.5-flash':'Gemini 3.5 Flash','gemini-3.8-flash':'Gemini 3.8 Flash'};
+let askP=null;
+function askModel(kind,m){
+  if(askP)return askP;
+  const others=GMODELS.filter(x=>x!==m&&!(limitUntil[x]>Date.now()));
+  const alt=others[0]||null;
+  const why=kind==='day'?`has used up today's free limit (it resets around 1:30 PM India time)`:kind==='minute'?'has hit its per-minute free limit':kind==='gone'?'is not available right now':'is busy right now';
+  notify(`${MNAME[m]||m} ${why}. Open Rounds to choose what to do.`,true);
+  askP=new Promise(res=>{
+    const box=$('#mask');
+    box.innerHTML=`<div class="sheet"><h3>Gemini needs your choice</h3><p>${esc(MNAME[m]||m)} ${esc(why)}. Your upload is paused.</p>
+    ${alt?`<button class="btn" data-m="${alt}">Use ${esc(MNAME[alt]||alt)} (recommended)</button>`:`<p class="mute">The other model has also hit today's limit. You can add your own key in Gemini settings, or use My Brain in the Claude version of Rounds.</p>`}
+    ${kind!=='day'&&kind!=='gone'?`<button class="btn ghost" data-m="${m}">Try ${esc(MNAME[m]||m)} again</button>`:''}
+    <button class="btn ghost" data-m="">Stop this upload</button></div>`;
+    box.classList.remove('hide');
+    box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{box.classList.add('hide');askP=null;res(b.dataset.m||null)});
+  });
+  return askP;
+}
 async function runModels(call){
-  let lastKind='',lastMsg='';
-  for(let round=0;round<5;round++){
-    let tried=false;
-    for(const m of GMODELS){
-      if(limitUntil[m]>Date.now()||busyUntil[m]>Date.now())continue;
-      tried=true;
-      for(let a=0;a<2;a++){
-        try{const v=await call(m);goodModel(m);return v}
-        catch(e){
-          const kind=e.kind||'other';lastKind=kind;lastMsg=e.message;
-          if(kind==='fatal'||kind==='other')throw e;
-          if(kind==='gone')break;
-          if(kind==='day'){limitUntil[m]=Date.now()+6*3600e3;break}
-          if(kind==='minute'){limitUntil[m]=Date.now()+62e3;break}
-          if(kind==='busy'){if(a<1){aiNote&&aiNote('Gemini is busy, retrying…');await sleep(4000);continue}busyUntil[m]=Date.now()+3*60e3;break}
-        }
-      }
-    }
-    const waits=GMODELS.map(m=>Math.max(limitUntil[m]||0,busyUntil[m]||0)-Date.now()).filter(x=>x>0);
-    if(GMODELS.every(m=>limitUntil[m]-Date.now()>3600e3))throw new Error("Today's free Gemini limit for Rounds is used up. It resets around 1:30 PM India time. Until then, add your own key in Gemini settings or use My Brain in the Claude version of Rounds.");
-    const w=Math.min(...(waits.length?waits:[0]));
-    if(!tried&&w<=0)break;
-    if(w>0){
-      if(w>90e3)break;
-      for(let left=Math.ceil(w/1000);left>0;left-=5){aiNote&&aiNote(`Waiting for Gemini's per-minute limit. Resuming in ${left}s…`);await sleep(Math.min(5000,left*1000))}
+  let m=GMODELS[0];
+  for(;;){
+    try{const v=await call(m);goodModel(m);return v}
+    catch(e){
+      const kind=e.kind||'other';
+      if(kind==='fatal'||kind==='other')throw e;
+      if(kind==='day')limitUntil[m]=Date.now()+6*3600e3;
+      aiNote&&aiNote('Paused: waiting for your choice');
+      const pick=await askModel(kind,m);
+      if(!pick){const err=new Error('Upload stopped.');err.stop=true;throw err}
+      m=pick;goodModel(m);aiNote&&aiNote('Continuing with '+(MNAME[m]||m)+'…');
     }
   }
-  throw new Error(lastKind==='busy'?busyMsg:lastKind==='minute'?'Gemini is getting too many requests right now. Try again in a few minutes.':'Gemini: '+String(lastMsg).slice(0,160));
 }
 async function gemini(prompt,imgs,json){
   const k=gkey();if(!k){if(!ONCLAUDE&&FU)return geminiFB(prompt,imgs,json);throw new Error('Sign in with Google to use My Brain.')}
@@ -1040,7 +1046,7 @@ async function brainAdd(title,text,files,prog){
     const input=job.text?BPROMPT+'\n\nNOTES:\n"""\n'+job.text+'\n"""':BPROMPT+'\n\nThe notes are in the attached images (handwritten notes, slides or book pages). Read them carefully. Skip any word you cannot read rather than guessing.';
     let v;
     try{v=await aiJson(input,job.imgs)}
-    catch(e){if(e&&e.code==='rate_limited'){fatal=new Error('Too many requests right now. Try again in a minute.');return}if(e&&e.code==='not_granted'){fatal=new Error('Permission to ask Claude was declined.');return}failed++;lastErr=e;done+=2;prog('A part was skipped'+tag,Math.round(5+done/total*90));return}
+    catch(e){if(e&&e.code==='rate_limited'){fatal=new Error('Too many requests right now. Try again in a minute.');return}if(e&&e.code==='not_granted'){fatal=new Error('Permission to ask Claude was declined.');return}if(e&&e.stop){fatal=e;return}failed++;lastErr=e;done+=2;prog('A part was skipped'+tag,Math.round(5+done/total*90));return}
     if(!v){done+=2;return}
     step('Drafted'+tag+'. Double-checking…');
     let checked=null;
@@ -1231,11 +1237,11 @@ async function bgRun(){
     const t=BQ[0];bpct=0;bmsg='Starting…';bgShow();
     try{
       const {item,more,failed}=await brainAdd(t.title,t.text,t.files,(m,p)=>{if(p!=null)bpct=p;bmsg=m;bgShow()});
-      const msg=`"${item.title}" is ready: ${item.posts.length} posts, ${item.cards.length} cards, ${(item.mcqs||[]).length} MCQs`+(more?'. Long file: only the first part was used':'')+(failed?`. ${failed} part${failed>1?'s':''} skipped because Gemini was busy`:'');
+      const msg=`"${item.title}" is ready: ${item.posts.length} posts, ${item.cards.length} cards, ${(item.mcqs||[]).length} MCQs`+(more?'. Long file: only the first part was used':'')+(failed?`. ${failed} part${failed>1?'s':''} could not be read`:'');
       notify(msg,true);toast(msg);
       if(!$('#brain').classList.contains('hide')){btab='rev';bfilter=item.id;bsub=null;renderBrain()}
       renderFeed();
-    }catch(e){const m=(e&&e.message)||'Something went wrong.';notify('Could not finish "'+(t.title||'your notes')+'": '+m,true);toast(m)}
+    }catch(e){if(e&&e.stop){notify('Upload stopped. Nothing was saved.',false);toast('Upload stopped');}else{const m=(e&&e.message)||'Something went wrong.';notify('Could not finish "'+(t.title||'your notes')+'": '+m,true);toast(m)}}
     BQ.shift();
   }
   brun=false;aiNote=null;bgShow();

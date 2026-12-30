@@ -836,32 +836,65 @@ const busyUntil={};const skipBusy=m=>busyUntil[m]>Date.now()&&GMODELS.some(x=>x!
 const busyMsg='Gemini is very busy right now. Wait a few minutes and try again.';
 const gkey=()=>{try{return localStorage.getItem(GKEY)||''}catch(e){return ''}};
 const b64=blob=>new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]);fr.onerror=()=>no(fr.error);fr.readAsDataURL(blob)});
+/* Gemini can refuse for being busy or for hitting the free limit. Limits are per model, so try the
+   other model first; for a per-minute limit wait it out (we run in the background), for a daily limit stop. */
+const limitUntil={};
+class GErr extends Error{constructor(kind,msg){super(msg);this.kind=kind}}
+function classify(status,msg){
+  msg=String(msg||'');
+  if(status===404||/not.?found|is not supported|404/i.test(msg))return 'gone';
+  if(status===429||/quota|resource.?exhausted|rate.?limit|429/i.test(msg))return /per.?day|daily|PerDay/i.test(msg)?'day':'minute';
+  if((status&&status>=500)||BUSY.test(msg)||/fetch|network/i.test(msg))return 'busy';
+  return 'other';
+}
+async function runModels(call){
+  let lastKind='',lastMsg='';
+  for(let round=0;round<5;round++){
+    let tried=false;
+    for(const m of GMODELS){
+      if(limitUntil[m]>Date.now()||busyUntil[m]>Date.now())continue;
+      tried=true;
+      for(let a=0;a<2;a++){
+        try{const v=await call(m);goodModel(m);return v}
+        catch(e){
+          const kind=e.kind||'other';lastKind=kind;lastMsg=e.message;
+          if(kind==='fatal'||kind==='other')throw e;
+          if(kind==='gone')break;
+          if(kind==='day'){limitUntil[m]=Date.now()+6*3600e3;break}
+          if(kind==='minute'){limitUntil[m]=Date.now()+62e3;break}
+          if(kind==='busy'){if(a<1){aiNote&&aiNote('Gemini is busy, retrying…');await sleep(4000);continue}busyUntil[m]=Date.now()+3*60e3;break}
+        }
+      }
+    }
+    const waits=GMODELS.map(m=>Math.max(limitUntil[m]||0,busyUntil[m]||0)-Date.now()).filter(x=>x>0);
+    if(GMODELS.every(m=>limitUntil[m]-Date.now()>3600e3))throw new Error("Today's free Gemini limit for Rounds is used up. It resets around 1:30 PM India time. Until then, add your own key in Gemini settings or use My Brain in the Claude version of Rounds.");
+    const w=Math.min(...(waits.length?waits:[0]));
+    if(!tried&&w<=0)break;
+    if(w>0){
+      if(w>90e3)break;
+      for(let left=Math.ceil(w/1000);left>0;left-=5){aiNote&&aiNote(`Waiting for Gemini's per-minute limit. Resuming in ${left}s…`);await sleep(Math.min(5000,left*1000))}
+    }
+  }
+  throw new Error(lastKind==='busy'?busyMsg:lastKind==='minute'?'Gemini is getting too many requests right now. Try again in a few minutes.':'Gemini: '+String(lastMsg).slice(0,160));
+}
 async function gemini(prompt,imgs,json){
   const k=gkey();if(!k){if(!ONCLAUDE&&FU)return geminiFB(prompt,imgs,json);throw new Error('Sign in with Google to use My Brain.')}
   const parts=[{text:prompt}];for(const im of imgs||[])parts.push({inline_data:{mime_type:'image/jpeg',data:await b64(im)}});
-  const body={contents:[{role:'user',parts}]};if(json)body.generationConfig={responseMimeType:'application/json'};
-  let last='';
-  for(const m of GMODELS){
-    if(skipBusy(m))continue;
-    for(let a=0;a<3;a++){
-      let res;
-      try{res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify(body)})}
-      catch(e){last='Network error';if(a<2){await sleep(2500);continue}break}
-      if(res.status===404){last='Model not available';break}
-      const j=await res.json().catch(()=>({}));
-      if(!res.ok){
-        const msg=(j.error&&j.error.message)||('Error '+res.status);last=msg;
-        if(res.status===400&&/API key/i.test(msg))throw new Error('Gemini says the key is not valid. Check it in Gemini settings.');
-        if(res.status===429){if(a<1){aiNote&&aiNote('Gemini is busy, waiting a moment…');await sleep(10000);continue}throw new Error('Gemini limit reached. Wait a minute and try again.')}
-        if(res.status>=500||BUSY.test(msg)){if(a<2){aiNote&&aiNote('Gemini is busy, retrying…');await sleep([3000,7000][a]);continue}busyUntil[m]=Date.now()+5*60e3;aiNote&&aiNote('Switching to a backup model…');break}
-        throw new Error('Gemini: '+msg);
-      }
-      const t=((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('');goodModel(m);
-      if(!json)return t;
-      try{return JSON.parse(t.replace(/^```(json)?|```$/g,'').trim())}catch(e){return null}
+  const body=JSON.stringify({contents:[{role:'user',parts}],...(json?{generationConfig:{responseMimeType:'application/json'}}:{})});
+  return runModels(async m=>{
+    let res;
+    try{res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},body})}
+    catch(e){throw new GErr('busy','Network error')}
+    const j=await res.json().catch(()=>({}));
+    if(!res.ok){
+      const msg=(j.error&&j.error.message)||('Error '+res.status);
+      if(res.status===400&&/API key/i.test(msg))throw new GErr('fatal','Gemini says the key is not valid. Check it in Gemini settings.');
+      throw new GErr(classify(res.status,msg),'Gemini: '+msg);
     }
-  }
-  throw new Error(BUSY.test(last)||last==='Network error'?busyMsg:'Gemini: '+last);
+    const t=((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('');
+    if(!json)return t;
+    try{return JSON.parse(t.replace(/^```(json)?|```$/g,'').trim())}catch(e){return null}
+  });
 }
 /* one helper for both versions: Claude inside Claude, Gemini on GitHub */
 async function aiJson(prompt,imgs){
@@ -988,7 +1021,7 @@ async function brainAdd(title,text,files,prog){
   allText=allText.trim();
   if(imgs.length&&!lim.images)throw new Error('Photos can\'t be read in this view. Paste the text instead.');
   const jobs=chunks(allText).map(c=>({text:c}));
-  for(let i=0;i<imgs.length;i+=3)jobs.push({imgs:imgs.slice(i,i+3)});
+  for(let i=0;i<imgs.length;i+=4)jobs.push({imgs:imgs.slice(i,i+4)});
   if(!jobs.length)throw new Error('Paste some text or add a file first.');
   const MAXJ=10;if(jobs.length>MAXJ)more=true;
   const todo=jobs.slice(0,MAXJ);
@@ -1001,7 +1034,7 @@ async function brainAdd(title,text,files,prog){
   /* parts run 3 at a time: each part is drafted, then double-checked against the notes */
   const results=new Array(todo.length),total=todo.length*2;let done=0,next=0;
   const step=m=>{done++;prog(m,Math.round(5+done/total*90))};
-  prog(todo.length>1?`Reading ${todo.length} parts at once…`:'Reading your notes…',5);
+  prog(todo.length>1?`Reading ${todo.length} parts…`:'Reading your notes…',5);
   async function runJob(j){
     const job=todo[j],tag=todo.length>1?` (part ${j+1} of ${todo.length})`:'';
     const input=job.text?BPROMPT+'\n\nNOTES:\n"""\n'+job.text+'\n"""':BPROMPT+'\n\nThe notes are in the attached images (handwritten notes, slides or book pages). Read them carefully. Skip any word you cannot read rather than guessing.';
@@ -1017,7 +1050,7 @@ async function brainAdd(title,text,files,prog){
     results[j]={v,job};
   }
   const worker=async()=>{while(next<todo.length&&!fatal){const j=next++;await runJob(j)}};
-  await Promise.all(Array.from({length:Math.min(3,todo.length)},worker));
+  await Promise.all(Array.from({length:Math.min(2,todo.length)},worker));
   if(fatal){aiNote=null;throw fatal}
   for(const res of results){
     if(!res)continue;const {v,job}=res;
@@ -1288,26 +1321,18 @@ async function geminiFB(prompt,imgs,json){
   await fbLoad();
   if(!FB.aiMod){FB.aiMod=await import(FBU+'firebase-ai.js');FB.ai=FB.aiMod.getAI(FB.app,{backend:new FB.aiMod.GoogleAIBackend()})}
   const parts=[prompt];for(const im of imgs||[])parts.push({inlineData:{mimeType:'image/jpeg',data:await b64(im)}});
-  let last='';
-  for(const m of GMODELS){
-    if(skipBusy(m))continue;
+  return runModels(async m=>{
     const model=FB.aiMod.getGenerativeModel(FB.ai,json?{model:m,generationConfig:{responseMimeType:'application/json'}}:{model:m});
-    for(let a=0;a<3;a++){
-      try{
-        const res=await model.generateContent(parts);const t=res.response.text();goodModel(m);
-        if(!json)return t;
-        try{return JSON.parse(t.replace(/^```(json)?|```$/g,'').trim())}catch(e){return null}
-      }catch(e){
-        const msg=String(e&&e.message||e);last=msg;
-        if(/not.?found|404|not supported/i.test(msg))break;
-        if(/api.?not.?enabled|has not been used|PERMISSION_DENIED|403/i.test(msg))throw new Error('Shared Gemini is not switched on yet in Firebase (AI Logic).');
-        if(/quota|429|exhausted/i.test(msg)){if(a<1){aiNote&&aiNote('Gemini is busy, waiting a moment…');await sleep(10000);continue}throw new Error('Rounds has hit its shared Gemini limit for now. Try again later, or add your own key in Gemini settings.')}
-        if(BUSY.test(msg)||/fetch|network/i.test(msg)){if(a<2){aiNote&&aiNote('Gemini is busy, retrying…');await sleep([3000,7000][a]);continue}busyUntil[m]=Date.now()+5*60e3;aiNote&&aiNote('Switching to a backup model…');break}
-        throw new Error('Gemini: '+msg.slice(0,160));
-      }
+    let t;
+    try{const res=await model.generateContent(parts);t=res.response.text()}
+    catch(e){
+      const msg=String(e&&e.message||e);
+      if(/api.?not.?enabled|has not been used|PERMISSION_DENIED|\b403\b/i.test(msg))throw new GErr('fatal','Shared Gemini is not switched on yet in Firebase (AI Logic).');
+      throw new GErr(classify(0,msg),'Gemini: '+msg.slice(0,200));
     }
-  }
-  throw new Error(BUSY.test(last)||/fetch|network/i.test(last)?busyMsg:'Gemini: '+last.slice(0,160));
+    if(!json)return t;
+    try{return JSON.parse(t.replace(/^```(json)?|```$/g,'').trim())}catch(e){return null}
+  });
 }
 function fbQueue(){if(!FU)return;clearTimeout(fbT);fbT=setTimeout(fbPush,1200)}
 async function fbPush(){

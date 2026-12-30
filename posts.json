@@ -1,6 +1,126 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "posts": [
+  {
+   "id": "d20261230-1",
+   "day": "2026-12-30",
+   "t": "neuro",
+   "title": "Myasthenia: pills, then the thymus",
+   "hook": "Young woman, droopy eyes by evening. Why remove a gland in her chest?",
+   "ctx": "Myasthenia gravis is an autoimmune disease where antibodies block the signal from nerve to muscle.",
+   "s": [
+    [
+     "Step 1: pyridostigmine",
+     "Part of the first treatment for most patients.\nIt keeps more acetylcholine at the nerve-muscle junction.\nAdjust the dose to the symptoms."
+    ],
+    [
+     "Step 2: calm the immune system",
+     "Goals not met on pyridostigmine? Add steroids or another immunosuppressant.\nSteroids not possible? A non-steroid drug alone, like azathioprine."
+    ],
+    [
+     "Thymectomy: who gets it",
+     "AChR antibody positive, generalised MG, age 18 to 50, no thymoma: consider surgery early.\nAny thymoma: remove it, with rare exceptions."
+    ],
+    [
+     "Crisis: breathing fails",
+     "IVIg or plasma exchange are the mainstay.\nExperts feel plasma exchange works faster.\nSteroids can worsen weakness at first."
+    ]
+   ],
+   "cap": "MG: pyridostigmine first, then immunosuppression. AChR+ generalised MG aged 18 to 50: think thymectomy early.",
+   "ex": "In myasthenia, antibodies sit on the muscle's receiver and block the nerve's message. The muscle tires quickly, so weakness gets worse as the day goes on.\n\nPyridostigmine slows the breakdown of acetylcholine, the messenger. More messenger stays around, so more gets through. It treats symptoms only. It does not stop the antibodies.\n\nThe thymus is a training school for immune cells. In MG it often trains the cells that make the bad antibodies. The MGTX trial showed that removing it in AChR-positive generalised MG improved strength and cut the steroid dose needed.\n\nSteroids can make weakness briefly worse when started. In crisis, experts may give IVIg or plasma exchange a few days to work first.",
+   "tags": "#myasthenia #neurology",
+   "src": "International Consensus Guidance for Management of Myasthenia Gravis: 2020 Update (Narayanaswami et al., Neurology 2021;96:114-122); Executive summary (Sanders et al., Neurology 2016;87:419-425)"
+  },
+  {
+   "id": "d20261230-2",
+   "day": "2026-12-30",
+   "t": "nephro",
+   "title": "Kidney stones: drink, keep calcium",
+   "hook": "Stone former asks: should I stop milk? Why is the answer no?",
+   "ctx": "Kidney stones are crystals, most often calcium oxalate, that form when urine is too concentrated.",
+   "s": [
+    [
+     "Water is the main drug",
+     "Aim for urine of more than 2.5 L a day.\nThat usually means drinking 2.5 to 3 L a day."
+    ],
+    [
+     "Do not cut calcium",
+     "Keep normal calcium: 1000 to 1200 mg a day.\nLimit salt to 4 to 5 g a day.\nLimit animal protein to 0.8 to 1 g/kg a day."
+    ],
+    [
+     "Drugs by the urine result",
+     "High urine calcium: thiazide.\nLow urine citrate: potassium citrate.\nHigh urine uric acid with calcium oxalate stones: allopurinol."
+    ],
+    [
+     "Who needs full tests",
+     "High-risk stone formers: two 24-hour urine collections.\nRepeat one 8 to 12 weeks after starting a drug."
+    ]
+   ],
+   "cap": "Stones: urine over 2.5 L a day, normal calcium, less salt. Then treat what the 24-hour urine shows.",
+   "ex": "A stone forms when too much crystal is packed into too little water. More urine means the crystals are diluted, so they cannot clump. That is why water comes first.\n\nCalcium in food binds oxalate in the gut, like a sponge. The bound oxalate leaves in the stool. Cut calcium and more oxalate is free to be absorbed and reach the urine. So low-calcium diets can make stones worse.\n\nSalt pulls calcium into the urine with it. Less salt means less urine calcium.\n\nCitrate grabs calcium in the urine and stops crystals growing. Thiazides make the kidney keep calcium back. Each drug fixes one problem, so you choose it from the 24-hour urine.",
+   "tags": "#stones #nephrology",
+   "src": "EAU Guidelines on Urolithiasis 2026, chapter 4: Metabolic evaluation and recurrence prevention; AUA Medical Management of Kidney Stones guideline (2014, validity confirmed 2019)"
+  },
+  {
+   "id": "d20261230-3",
+   "day": "2026-12-30",
+   "t": "cardio",
+   "title": "Endocarditis: when to call the surgeon",
+   "hook": "Fever, new murmur, now breathless. Antibiotics alone, or the knife?",
+   "ctx": "Infective endocarditis is an infection of the heart valves or inner lining of the heart.",
+   "s": [
+    [
+     "Look first with TTE",
+     "Transthoracic echo comes first.\nTOE if TTE is negative, if there is a prosthetic valve, or before switching to oral antibiotics."
+    ],
+    [
+     "Three reasons to operate",
+     "1. Heart failure.\n2. Infection out of control: abscess, fistula, growing vegetation, new AV block.\n3. Stopping emboli."
+    ],
+    [
+     "How fast",
+     "Pulmonary oedema not settling or shock: emergency, within 24 h.\nHeart failure or uncontrolled infection: urgent, in 3 to 5 days."
+    ],
+    [
+     "The 10 mm rule",
+     "Vegetation 10 mm or more after at least 1 embolic event: surgery to prevent the next one."
+    ]
+   ],
+   "cap": "Endocarditis surgery: heart failure, uncontrolled infection, or a 10 mm+ vegetation that has embolised.",
+   "ex": "A vegetation is a clump of clot and bacteria stuck on a valve. Antibiotics struggle to get inside it, because it has little blood supply.\n\nIf the infection eats the valve, it leaks badly. The heart cannot cope and the lungs fill with fluid. No antibiotic can rebuild a valve, so surgery is the fix.\n\nAn abscess is a walled-off pocket. Drugs cannot reach in, so the infection stays out of control. A new AV block hints that the abscess is eating near the conduction system.\n\nA big vegetation is a loose piece waiting to fly off to the brain. Once one piece has gone, removing the rest prevents a stroke.",
+   "tags": "#endocarditis #ESC2023",
+   "src": "2023 ESC Guidelines for the management of endocarditis (Delgado et al., Eur Heart J 2023;44:3948-4042), via ACC Ten Points to Remember summary (2023)"
+  },
+  {
+   "id": "d20261230-4",
+   "day": "2026-12-30",
+   "t": "rheum",
+   "title": "Psoriatic arthritis: EULAR 2023 steps",
+   "hook": "Psoriasis plus swollen fingers. Which drug first, and when to add?",
+   "ctx": "Psoriatic arthritis is joint and tendon inflammation that comes with psoriasis of the skin or nails.",
+   "s": [
+    [
+     "Aim and first aid",
+     "Target: remission, or at least low disease activity.\nNSAIDs for symptoms. Joint steroid injections can help.\nOral steroids: not recommended."
+    ],
+    [
+     "Peripheral arthritis",
+     "Polyarthritis, or few joints with bad signs: start a csDMARD quickly.\nSkin involved too? Methotrexate is preferred."
+    ],
+    [
+     "Not enough? Step up",
+     "Failed at least one csDMARD: start a biologic.\nFailed a biologic, or one is not right: consider a JAK inhibitor, minding safety."
+    ],
+    [
+     "Match the drug to the extra",
+     "Big skin disease: IL-17 or IL-23 type drugs.\nUveitis: anti-TNF antibody.\nEnthesitis or spine not settled by NSAIDs: a biologic."
+    ]
+   ],
+   "cap": "PsA: csDMARD fast (methotrexate if skin), then a biologic. Spine or entheses: skip straight to a biologic.",
+   "ex": "PsA attacks more than joints: tendons where they insert (entheses), whole fingers (dactylitis), the spine, skin, eyes and gut. So the drug is chosen for the part that is worst.\n\nMethotrexate calms joints and also helps skin, so it is the smart first choice when both are active.\n\nFor entheses and the spine, csDMARDs like methotrexate do not work well. That is why these patients go straight to a biologic after NSAIDs.\n\nBiologics block one messenger each. IL-17 and IL-23 drive psoriasis strongly, so blocking them clears skin well. Anti-TNF antibodies also treat uveitis, so they suit a patient with red, painful eyes.",
+   "tags": "#PsA #EULAR",
+   "src": "EULAR recommendations for the management of psoriatic arthritis with pharmacological therapies: 2023 update (Gossec et al., Ann Rheum Dis 2024;83:706-719)"
+  },
   {
    "id": "d20261229-1",
    "day": "2026-12-29",
@@ -1814,9 +1934,68 @@
    "t": "gi",
    "q": "WHO 2024: HBV DNA cut-off to treat when ALT is high?",
    "a": "Over 2000 IU/mL. The old cut-off was 20,000."
+  },
+  {
+   "t": "neuro",
+   "q": "MG: who should be offered early thymectomy?",
+   "a": "AChR antibody positive, generalised MG, age 18 to 50, no thymoma."
+  },
+  {
+   "t": "nephro",
+   "q": "Recurrent calcium stones: should dietary calcium be cut?",
+   "a": "No. Keep 1000 to 1200 mg a day. Calcium binds oxalate in the gut."
+  },
+  {
+   "t": "cardio",
+   "q": "Endocarditis: when is surgery an emergency (within 24 h)?",
+   "a": "Valve leak or blockage causing pulmonary oedema that will not settle, or cardiogenic shock."
+  },
+  {
+   "t": "rheum",
+   "q": "PsA with uveitis: which biologic is preferred?",
+   "a": "An anti-TNF monoclonal antibody."
   }
  ],
  "stories": [
+  {
+   "id": "s20261230-1",
+   "day": "2026-12-30",
+   "t": "heme",
+   "f": [
+    "Polycythaemia vera: JAK2 mutation plus Hb over 16.5 g/dL or Hct over 49% in men. In women: Hb 16 g/dL or Hct 48%.",
+    "Polycythaemia vera: almost all patients carry a JAK2 mutation, mostly V617F. Bone marrow is advised but not mandatory.",
+    "Every PV patient: phlebotomy to keep the haematocrit below 45%, plus low-dose aspirin, unless contraindicated.",
+    "High-risk PV: age over 60 or a past thrombosis. Low risk: neither.",
+    "High-risk PV: add cytoreduction. First line is hydroxyurea or pegylated interferon-alfa. Second line: busulfan or ruxolitinib."
+   ],
+   "src": "Tefferi A, Barbui T. Polycythemia vera: 2024 update on diagnosis, risk-stratification, and management (Am J Hematol 2023;98:1465-1487); Duan et al., Curr Hematol Malig Rep 2025"
+  },
+  {
+   "id": "s20261230-2",
+   "day": "2026-12-30",
+   "t": "gi",
+   "f": [
+    "Eosinophilic oesophagitis: symptoms of oesophageal dysfunction plus 15 or more eosinophils per high-power field.",
+    "Suspect EoE? Take at least 6 biopsies from 2 levels of the oesophagus.",
+    "EoE first line, by shared decision: a PPI, a swallowed topical steroid (budesonide or fluticasone), or a food elimination diet.",
+    "EoE with a stricture: dilate, but always alongside anti-inflammatory treatment. Never dilation alone.",
+    "EoE not responding to a PPI: consider dupilumab. Weight 40 kg or more: 300 mg under the skin every week."
+   ],
+   "src": "ACG Clinical Guideline: Diagnosis and Management of Eosinophilic Esophagitis (Dellon et al., Am J Gastroenterol 2025;120:31-59) and ACG guideline highlights 2025"
+  },
+  {
+   "id": "s20261230-3",
+   "day": "2026-12-30",
+   "t": "endo",
+   "f": [
+    "Graves disease on drugs: methimazole for almost everyone. PTU only in the first trimester, thyroid storm, or minor methimazole reactions.",
+    "Before starting antithyroid drugs: check a full blood count with differential and liver tests.",
+    "On methimazole or PTU with fever or a sore throat: stop the drug at once and call the doctor. Think agranulocytosis.",
+    "Symptomatic thyrotoxicosis: give a beta-blocker. Especially in the elderly, a heart rate over 90, or heart disease.",
+    "Radioactive iodine: never in pregnancy or breastfeeding. Do a pregnancy test within 48 hours before treatment."
+   ],
+   "src": "2016 American Thyroid Association Guidelines for Diagnosis and Management of Hyperthyroidism and Other Causes of Thyrotoxicosis (Ross et al., Thyroid 2016;26:1343-1421)"
+  },
   {
    "id": "s20261229-1",
    "day": "2026-12-29",

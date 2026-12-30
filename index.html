@@ -798,7 +798,7 @@ $('#gbtn').onclick=async()=>{
   const topic=$('#gtopic').value.trim();
   if(!topic){$('#gstat').textContent='Type a topic first.';return}
   if(!sample){try{sample=await window.claude?.use('sample')}catch(e){}}
-  if(!sample&&!(!ONCLAUDE&&(gkey()||FU))){$('#gstat').textContent=ONCLAUDE?'Claude is not available in this view.':'Sign in with Google first (Profile tab).';return}
+  if(!sample&&!(!ONCLAUDE&&gkey())){$('#gstat').textContent=ONCLAUDE?'Claude is not available in this view.':'Add your Gemini key in My Brain → Gemini settings first.';return}
   const b=$('#gbtn');b.disabled=true;b.textContent='Writing your post…';$('#gstat').textContent='';
   const prompt=`You write high-yield internal medicine revision posts for a medicine postgraduate preparing for INICET and NEET SS super-speciality exams. Topic: "${topic}".
 Write it so a tired reader learns it without effort: plain everyday words, short sentences, one idea per slide, explain WHY things happen, use a simple analogy where it helps. Assume the reader has forgotten the basics.
@@ -830,7 +830,8 @@ const brainLocalP=ONCLAUDE?Promise.resolve():idb.get('brain').then(v=>{if(Array.
 /* Gemini (GitHub version): the key stays on this device and is sent only to Google */
 const GKEY='rounds-gemini-key';
 let GMODELS=['gemini-3.6-flash','gemini-3.8-flash','gemini-3.5-flash'];
-const goodModel=m=>{if(GMODELS[0]!==m)GMODELS=[m,...GMODELS.filter(x=>x!==m)]};
+const goodModel=m=>{if(GMODELS[0]!==m){GMODELS=[m,...GMODELS.filter(x=>x!==m)];try{localStorage.setItem('rounds-gemini-model',m)}catch(e){}}};
+try{const pm=localStorage.getItem('rounds-gemini-model');if(pm&&GMODELS.includes(pm))GMODELS=[pm,...GMODELS.filter(x=>x!==pm)]}catch(e){}
 /* Gemini sometimes says it is busy: wait and retry, then fall back to the next model */
 const BUSY=/high demand|overload|unavailable|\b50[0234]\b|try again later|deadline|internal error/i;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -885,7 +886,7 @@ async function runModels(call){
   }
 }
 async function gemini(prompt,imgs,json){
-  const k=gkey()||(!ONCLAUDE&&FU?SHAREDKEY:'');if(!k){if(!ONCLAUDE&&FU)return geminiFB(prompt,imgs,json);throw new Error('Sign in with Google to use My Brain.')}
+  const k=gkey();if(!k)throw new Error('Add your Gemini key first (Gemini settings in My Brain).');
   const parts=[{text:prompt}];for(const im of imgs||[])parts.push({inline_data:{mime_type:'image/jpeg',data:await b64(im)}});
   const body=JSON.stringify({contents:[{role:'user',parts}],...(json?{generationConfig:{responseMimeType:'application/json'}}:{})});
   return runModels(async m=>{
@@ -1008,7 +1009,7 @@ Return only JSON: {"mcqs":[{"q": question stem, "o": [4 options], "a": index 0 t
 async function makeMcqs(b,btn){
   const src=(b.text||'').slice(0,20000)||(b.posts||[]).map(p=>p.title+'\n'+(p.ctx||'')+'\n'+p.s.map(x=>x.join(': ')).join('\n')+'\n'+(p.cap||'')+'\n'+(p.ex||'')).join('\n\n')+'\n'+(b.cards||[]).map(c=>c.q+' '+c.a).join('\n');
   if(!src.trim()){toast('Nothing in this note to make MCQs from');return}
-  if(!ONCLAUDE&&!gkey()&&!FU){toast('Sign in with Google first');return}
+  if(!ONCLAUDE&&!gkey()){toast('Add your Gemini key first');return}
   btn.disabled=true;btn.textContent='Writing MCQs…';
   try{const v=await aiJson(MPROMPT+'\n\nNOTES:\n"""\n'+src+'\n"""');const n=(b.mcqs||[]).length;pushMcqs(b,v&&v.mcqs);const added=b.mcqs.length-n;if(!added)throw new Error('none');await bSave(b);closeSheet();btab='mcq';bfilter=b.id;bsub=null;renderBrain();toast(added+' MCQs added')}
   catch(e){btn.disabled=false;btn.textContent='Make MCQs from this note';toast(e&&e.message&&e.message!=='none'?e.message:'Could not make MCQs. Try again.')}
@@ -1016,7 +1017,7 @@ async function makeMcqs(b,btn){
 async function brainAdd(title,text,files,prog){
   let lim={images:true};
   if(ONCLAUDE){const sample=await window.claude.use('sample');if(!sample)throw new Error('Claude is not available here.');try{lim=await sample.limits()}catch(e){lim={}}}
-  else if(!gkey()&&!FU)throw new Error('Sign in with Google first (top of this page).');
+  else if(!gkey())throw new Error('Add your Gemini key first (Gemini settings in My Brain).');
   let allText=text.trim(),imgs=[],kinds=[],more=false;
   for(const f of files){
     const n=f.name.toLowerCase();
@@ -1092,10 +1093,10 @@ function renderBrain(){
   drawNotif();
   $('#bfeedsw').checked=st.brainFeed!==false;
   $('#gset').classList.toggle('hide',ONCLAUDE);
-  if(!ONCLAUDE&&!gkey()&&!FU){
+  if(!ONCLAUDE&&!gkey()){
     $('#bctrl').classList.add('hide');$('#btabs').classList.add('hide');
-    $('#bstat').textContent='Turn anything you studied into posts, flashcards and MCQs. Sign in with Google above to start, no setup needed.';
-    $('#bbody').innerHTML=`<div class="pad"><p class="mute">Prefer to use your own Gemini key without signing in? <button class="lnk" id="gopen">Add your own key</button></p></div>`;
+    $('#bstat').textContent='Turn anything you studied into posts, flashcards and MCQs, using your own free Gemini key.';
+    $('#bbody').innerHTML=`<div class="pad"><div class="setup"><b>One-time setup</b><ol><li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in with Google.</li><li>Tap <b>Create API key</b> and copy it.</li><li>Paste it below. It is saved only on this device and sent only to Google.</li></ol></div><button class="btn" id="gopen">Add Gemini key</button></div>`;
     $('#gopen').onclick=openGemini;return;
   }
   $('#bctrl').classList.remove('hide');$('#btabs').classList.remove('hide');
@@ -1265,7 +1266,7 @@ function openAdd(){
   $('#bgo').onclick=async()=>{
     const title=$('#btitle').value.trim(),text=$('#btext').value;
     if(!text.trim()&&!files.length){$('#bprog').textContent='Paste some text or add a file first.';return}
-    if(!ONCLAUDE&&!gkey()&&!FU){$('#bprog').textContent='Sign in with Google first.';return}
+    if(!ONCLAUDE&&!gkey()){$('#bprog').textContent='Add your Gemini key first (Gemini settings).';return}
     try{if(!ONCLAUDE&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission().then(drawNotif)}catch(e){}
     BQ.push({title,text,files});closeSheet();
     toast(BQ.length>1?'Added to the queue. Working in the background.':'Working on it in the background. Keep using Rounds.');
@@ -1284,14 +1285,17 @@ async function askBrain(){
 }
 function openGemini(){
   const has=!!gkey();
-  $('#shbox').innerHTML=`<h3>Gemini settings</h3><p class="mute">Optional. Signed-in users already get Gemini through Rounds. Add your own key only if you want to use your own quota. It is saved only on this device and sent only to Google. Get one free at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</p>
+  $('#shbox').innerHTML=`<h3>Gemini settings</h3><p class="mute">Your key is saved only on this device and sent only to Google. Get one free at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</p>
   <input id="gkeyin" class="inp" type="password" autocomplete="off" placeholder="${has?'Key saved. Paste a new one to replace it':'Paste your Gemini API key'}">
+  <label class="mute" for="gmod">Default model</label><select id="gmod" class="inp">${['gemini-3.6-flash','gemini-3.8-flash','gemini-3.5-flash'].map(m=>`<option value="${m}" ${GMODELS[0]===m?'selected':''}>${MNAME[m]}</option>`).join('')}</select>
   <div class="row"><button class="btn ghost" id="gcan">${has?'Remove key':'Cancel'}</button><button class="btn" id="gsave">Save and test</button></div><div id="gmsg" class="mute" role="status"></div>`;
   $('#sh').classList.remove('hide');
+  $('#gmod').onchange=e=>{goodModel(e.target.value);try{localStorage.setItem('rounds-gemini-model',e.target.value)}catch(x){}toast('Default model: '+MNAME[e.target.value])};
   $('#gcan').onclick=()=>{if(has){try{localStorage.removeItem(GKEY)}catch(e){}toast('Key removed')}closeSheet();renderBrain()};
   $('#gsave').onclick=async()=>{
     const v=$('#gkeyin').value.trim();if(!v){$('#gmsg').textContent='Paste a key first.';return}
     const old=gkey();try{localStorage.setItem(GKEY,v)}catch(e){$('#gmsg').textContent='This browser blocked saving.';return}
+    if(!v&&has){closeSheet();return}
     $('#gmsg').textContent='Testing…';
     try{await gemini('Reply with the single word OK.',null,false);closeSheet();renderBrain();toast('Gemini connected')}
     catch(e){try{old?localStorage.setItem(GKEY,old):localStorage.removeItem(GKEY)}catch(x){}$('#gmsg').textContent=e.message||'That key did not work.'}
@@ -1350,6 +1354,10 @@ async function loadShared(){try{const d=await FB.f.getDoc(cfgRef());SHAREDKEY=d.
 function drawAdmin(){
   const el=$('#adminbox');if(!el)return;
   if(ONCLAUDE||!isAdmin()){el.innerHTML='';return}
+  if(!SHAREDKEY){el.innerHTML='';return}
+  el.innerHTML=`<div class="acct" style="display:block"><b>Old shared Gemini key (admin only)</b><small>Rounds no longer uses a shared key. Tap Remove to delete it from the database.</small><div class="row"><button class="btn" id="sdelk">Remove shared key</button></div></div>`;
+  $('#sdelk').onclick=async()=>{try{await FB.f.deleteDoc(cfgRef());SHAREDKEY='';drawAdmin();toast('Shared key removed')}catch(e){toast('Could not remove: '+(e&&e.message||e))}};
+  return;
   el.innerHTML=`<div class="acct" style="display:block"><b>Shared Gemini key (admin only)</b><small>${SHAREDKEY?'A key is set. All signed-in users use it for My Brain.':'No key set yet. Add yours so every signed-in user can use My Brain.'}</small>
   <input id="skey" class="inp" type="password" autocomplete="off" placeholder="${SHAREDKEY?'Paste a new key to replace it':'Paste your Gemini API key'}" style="margin-top:10px">
   <div class="row"><button class="btn ghost" id="sdelk" ${SHAREDKEY?'':'disabled'}>Remove</button><button class="btn" id="ssave">Save and test</button></div><div id="smsg" class="mute" role="status"></div></div>`;

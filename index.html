@@ -177,6 +177,8 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 .file{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px dashed var(--line);border-radius:12px;margin:10px 0;font-weight:700;cursor:pointer;position:relative}
 .file input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .mute{color:var(--mute);font-size:14px}
+.nrowx{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;margin:4px 0 8px}.nrowx:empty{display:none}.nrowx .lnk{color:#3a6fd8;font-weight:700;min-height:36px}
+ol.hl{padding-left:20px}ol.hl li{margin:8px 0}
 .acctbox:empty{display:none}.pad.acctbox{padding-bottom:0}
 .acct{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:12px}
 .acct.in{flex-wrap:wrap}.acct b{display:block;font-size:15px}.acct small{display:block;color:var(--mute);font-size:13px}
@@ -188,6 +190,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 </style>
 <div class="pad"><h2>My Brain</h2><div data-acctbox="brain" class="acctbox"></div>
 <p id="bstat">Paste or upload anything you studied. It turns into posts and flashcards that come back on a revision schedule.</p>
+<div id="bnotif" class="nrowx"></div>
 <button class="lnk mute hide" id="gset">Gemini settings</button>
 <div id="bctrl"><button class="btn" id="badd">Add what you studied</button>
 <label class="swl"><input type="checkbox" id="bfeedsw" checked> Show My Brain posts in the main feed</label></div></div>
@@ -1046,6 +1049,7 @@ function scopeBar(){
 }
 function bdue(){const t=dnum();return BC().filter(c=>(!st.srC[c.id]||st.srC[c.id].due<=t)&&inScope(c.from))}
 function renderBrain(){
+  drawNotif();
   $('#bfeedsw').checked=st.brainFeed!==false;
   $('#gset').classList.toggle('hide',ONCLAUDE);
   if(!ONCLAUDE&&!gkey()&&!FU){
@@ -1158,7 +1162,25 @@ function editCard(id){
 const BQ=[];let brun=false,bpct=0,bmsg='',lastN=0,lastNMsg='';
 async function notify(body,loud){
   if(ONCLAUDE||!('Notification' in window)||Notification.permission!=='granted')return;
-  try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();const o={body,tag:'brain',icon:'icon-192.png',badge:'icon-192.png',silent:!loud,renotify:!!loud,data:{url:'./#brain'}};if(reg)await reg.showNotification('Rounds · My Brain',o);else new Notification('Rounds · My Brain',o)}catch(e){}
+  try{
+    let reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
+    if(!reg&&navigator.serviceWorker){try{reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready}catch(e){}}
+    const o={body,tag:'brain',icon:'icon-192.png',badge:'icon-192.png',silent:!loud,renotify:!!loud,data:{url:'./#brain'}};
+    if(reg)await reg.showNotification('Rounds · My Brain',o);else new Notification('Rounds · My Brain',o);
+    return true;
+  }catch(e){if(!notify.warned){notify.warned=1;toast('Could not show a notification: '+(e&&e.message||e))}return false}
+}
+function notifState(){if(ONCLAUDE)return 'claude';if(!('Notification' in window))return 'none';return Notification.permission}
+function drawNotif(){
+  const el=$('#bnotif');if(!el)return;const s2=notifState();
+  if(s2==='claude'){el.innerHTML='';return}
+  el.innerHTML=s2==='granted'?`<span>Notifications: <b>on</b></span><button class="lnk" id="ntest">Send a test</button>`
+   :s2==='denied'?`<span>Notifications are <b>blocked</b> for Rounds.</span><button class="lnk" id="nhelp">How to allow</button>`
+   :s2==='none'?`<span>This browser can't show notifications. On iPhone, add Rounds to your Home Screen first.</span>`
+   :`<span>Get progress in your notification menu.</span><button class="lnk" id="non">Turn on notifications</button>`;
+  const on=$('#non');if(on)on.onclick=async()=>{try{await Notification.requestPermission()}catch(e){}drawNotif();if(Notification.permission==='granted')notify('Notifications are on. You will see My Brain progress here.',true)};
+  const t=$('#ntest');if(t)t.onclick=async()=>{const ok=await notify('Test: notifications are working.',true);toast(ok?'Test sent. Pull down your notification menu.':'Could not send')};
+  const h=$('#nhelp');if(h)h.onclick=()=>{$('#shbox').innerHTML=`<h3>Allow notifications</h3><ol class="hl"><li>In Chrome, open the Rounds site, tap the <b>⋮</b> menu → <b>Settings</b> (or the icon left of the address) → <b>Site settings</b> → <b>Notifications</b> → <b>Allow</b>.</li><li>If you installed Rounds as an app: open Android <b>Settings → Apps → Rounds</b> (or <b>Chrome</b>) → <b>Notifications</b> → turn on.</li><li>Also check Do Not Disturb is off.</li><li>Come back here and tap <b>Send a test</b>.</li></ol><button class="btn" id="hok">OK</button>`;$('#sh').classList.remove('hide');$('#hok').onclick=()=>{closeSheet();drawNotif()}};
 }
 function bgShow(){
   const bar=$('#bgbar');if(!bar)return;
@@ -1204,7 +1226,7 @@ function openAdd(){
     const title=$('#btitle').value.trim(),text=$('#btext').value;
     if(!text.trim()&&!files.length){$('#bprog').textContent='Paste some text or add a file first.';return}
     if(!ONCLAUDE&&!gkey()&&!FU){$('#bprog').textContent='Sign in with Google first.';return}
-    try{if(!ONCLAUDE&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}
+    try{if(!ONCLAUDE&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission().then(drawNotif)}catch(e){}
     BQ.push({title,text,files});closeSheet();
     toast(BQ.length>1?'Added to the queue. Working in the background.':'Working on it in the background. Keep using Rounds.');
     bgRun();

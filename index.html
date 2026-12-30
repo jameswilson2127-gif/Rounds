@@ -248,6 +248,7 @@ ol.hl{padding-left:20px}ol.hl li{margin:8px 0}
 .tabh button.on{color:var(--ink);border-color:var(--ink)}
 </style>
 <div data-acctbox="profile" class="pad acctbox"></div>
+<div id="adminbox" class="pad acctbox"></div>
 <div class="prof"><div class="big">R</div><div class="stats"><div><b id="sM">0</b><small>mastered</small></div><div><b id="sS">0</b><small>saved</small></div><div><b id="sR">0%</b><small>reel accuracy</small></div></div></div>
 <div class="bio"><b>Your revision</b> · <span id="revd">0</span> posts today · <span id="dueN">0</span> revisions due<br>Heart a post when you know it cold. It leaves your feed and returns after 1, 3, 7, 14, 30, 60 and 120 days for revision.</div>
 <div class="bars" id="bars"></div>
@@ -884,7 +885,7 @@ async function runModels(call){
   }
 }
 async function gemini(prompt,imgs,json){
-  const k=gkey();if(!k){if(!ONCLAUDE&&FU)return geminiFB(prompt,imgs,json);throw new Error('Sign in with Google to use My Brain.')}
+  const k=gkey()||(!ONCLAUDE&&FU?SHAREDKEY:'');if(!k){if(!ONCLAUDE&&FU)return geminiFB(prompt,imgs,json);throw new Error('Sign in with Google to use My Brain.')}
   const parts=[{text:prompt}];for(const im of imgs||[])parts.push({inline_data:{mime_type:'image/jpeg',data:await b64(im)}});
   const body=JSON.stringify({contents:[{role:'user',parts}],...(json?{generationConfig:{responseMimeType:'application/json'}}:{})});
   return runModels(async m=>{
@@ -1340,6 +1341,29 @@ async function geminiFB(prompt,imgs,json){
     try{return JSON.parse(t.replace(/^```(json)?|```$/g,'').trim())}catch(e){return null}
   });
 }
+/* shared Gemini key: only the admin account can set it; every signed-in user can use it */
+const ADMIN_EMAIL='jameswilson2127@gmail.com';
+let SHAREDKEY='';
+const isAdmin=()=>!!(FU&&FU.email===ADMIN_EMAIL&&FU.emailVerified!==false);
+const cfgRef=()=>FB.f.doc(FB.db,'config','gemini');
+async function loadShared(){try{const d=await FB.f.getDoc(cfgRef());SHAREDKEY=d.exists()&&d.data().key||''}catch(e){SHAREDKEY=''}drawAdmin()}
+function drawAdmin(){
+  const el=$('#adminbox');if(!el)return;
+  if(ONCLAUDE||!isAdmin()){el.innerHTML='';return}
+  el.innerHTML=`<div class="acct" style="display:block"><b>Shared Gemini key (admin only)</b><small>${SHAREDKEY?'A key is set. All signed-in users use it for My Brain.':'No key set yet. Add yours so every signed-in user can use My Brain.'}</small>
+  <input id="skey" class="inp" type="password" autocomplete="off" placeholder="${SHAREDKEY?'Paste a new key to replace it':'Paste your Gemini API key'}" style="margin-top:10px">
+  <div class="row"><button class="btn ghost" id="sdelk" ${SHAREDKEY?'':'disabled'}>Remove</button><button class="btn" id="ssave">Save and test</button></div><div id="smsg" class="mute" role="status"></div></div>`;
+  $('#ssave').onclick=async()=>{
+    const v=$('#skey').value.trim();if(!v){$('#smsg').textContent='Paste a key first.';return}
+    $('#smsg').textContent='Testing the key…';
+    try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+GMODELS[0]+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':v},body:JSON.stringify({contents:[{role:'user',parts:[{text:'Reply OK'}]}]})});
+      if(!r.ok){const j=await r.json().catch(()=>({}));$('#smsg').textContent='Google says: '+((j.error&&j.error.message)||r.status);return}}
+    catch(e){$('#smsg').textContent='Could not reach Gemini. Check your connection.';return}
+    try{await FB.f.setDoc(cfgRef(),{key:v,updated:Date.now(),by:FU.email});SHAREDKEY=v;drawAdmin();toast('Shared key saved. Everyone signed in can now use My Brain.')}
+    catch(e){$('#smsg').textContent=/permission/i.test(e&&e.message||'')?'Firebase blocked saving. Paste the new Firestore rules first.':'Could not save: '+(e&&e.message||e)}
+  };
+  $('#sdelk').onclick=async()=>{try{await FB.f.deleteDoc(cfgRef());SHAREDKEY='';drawAdmin();toast('Shared key removed')}catch(e){toast('Could not remove: '+(e&&e.message||e))}};
+}
 function fbQueue(){if(!FU)return;clearTimeout(fbT);fbT=setTimeout(fbPush,1200)}
 async function fbPush(){
   if(!FU)return;if(fbBusy){fbAgain=true;return}fbBusy=true;
@@ -1413,7 +1437,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-acct]');if
 if(!ONCLAUDE){
   fbLoad().then(()=>{
     FB.u.getRedirectResult(FB.auth).catch(()=>{});
-    FB.u.onAuthStateChanged(FB.auth,u=>{const was=FU&&FU.uid;FU=u||null;drawAcct();if(FU&&FU.uid!==was)fbSync()});
+    FB.u.onAuthStateChanged(FB.auth,u=>{const was=FU&&FU.uid;FU=u||null;drawAcct();if(!FU){SHAREDKEY='';drawAdmin()}if(FU&&FU.uid!==was){fbSync();loadShared()}});
   }).catch(()=>{});
   drawAcct();
 }

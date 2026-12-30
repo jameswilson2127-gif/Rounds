@@ -851,7 +851,7 @@ function classify(status,msg){
 /* No automatic retries: when Gemini is busy or out of quota, pause and ask the user which model to use. */
 const MNAME={'gemini-3.5-flash':'Gemini 3.5 Flash','gemini-3.8-flash':'Gemini 3.8 Flash'};
 let askP=null;
-function askModel(kind,m){
+function askModel(kind,m,detail){
   if(askP)return askP;
   const others=GMODELS.filter(x=>x!==m&&!(limitUntil[x]>Date.now()));
   const alt=others[0]||null;
@@ -862,7 +862,7 @@ function askModel(kind,m){
     box.innerHTML=`<div class="sheet"><h3>Gemini needs your choice</h3><p>${esc(MNAME[m]||m)} ${esc(why)}. Your upload is paused.</p>
     ${alt?`<button class="btn" data-m="${alt}">Use ${esc(MNAME[alt]||alt)} (recommended)</button>`:`<p class="mute">The other model has also hit today's limit. You can add your own key in Gemini settings, or use My Brain in the Claude version of Rounds.</p>`}
     ${kind!=='day'&&kind!=='gone'?`<button class="btn ghost" data-m="${m}">Try ${esc(MNAME[m]||m)} again</button>`:''}
-    <button class="btn ghost" data-m="">Stop this upload</button></div>`;
+    <button class="btn ghost" data-m="">Stop this upload</button>${detail?`<details class="mute" style="margin-top:12px"><summary>Details from Google</summary><p style="word-break:break-word">${esc(String(detail).slice(0,600))}</p></details>`:''}</div>`;
     box.classList.remove('hide');
     box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{box.classList.add('hide');askP=null;res(b.dataset.m||null)});
   });
@@ -877,7 +877,7 @@ async function runModels(call){
       if(kind==='fatal'||kind==='other')throw e;
       if(kind==='day')limitUntil[m]=Date.now()+6*3600e3;
       aiNote&&aiNote('Paused: waiting for your choice');
-      const pick=await askModel(kind,m);
+      const pick=await askModel(kind,m,e.message);
       if(!pick){const err=new Error('Upload stopped.');err.stop=true;throw err}
       m=pick;goodModel(m);aiNote&&aiNote('Continuing with '+(MNAME[m]||m)+'…');
     }

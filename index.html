@@ -286,10 +286,14 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 .sheet h3{margin:0 0 10px}
 .sheet textarea{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:110px}
 .row{display:flex;gap:10px}.row .btn{flex:1}
+.bgtrack{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.25);margin-top:6px;overflow:hidden}.bgtrack i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+#bgbar{position:fixed;left:50%;translate:-50% 0;bottom:calc(66px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:456px;z-index:7;background:#16161a;color:#fff;border-radius:14px;padding:10px 14px;text-align:left;font-size:13px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+@media(min-width:768px){#bgbar{bottom:20px;left:auto;right:20px;translate:none;width:360px}}
 .toast{position:fixed;bottom:80px;left:50%;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:30}
 </style>
 <div id="sv" class="ov hide"><div class="box" id="svbox"><div class="pb" id="pb"></div><div class="svh"><div class="av" id="svav"></div><button id="svn" class="svname"></button><button id="svx" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="svt" id="svt"></div><button class="zone l" id="svp" aria-label="Previous"></button><button class="zone r" id="svnx" aria-label="Next"></button></div></div>
 <div id="sh" class="ov hide"><div class="sheet" id="shbox"></div></div>
+<button id="bgbar" class="hide" aria-live="polite"><span id="bgt"></span><span class="bgtrack"><i id="bgp"></i></span></button>
 <div id="toast" class="toast hide"></div>
 </div>
 
@@ -819,7 +823,8 @@ const idb=(()=>{let p;const open=()=>p||(p=new Promise((ok,no)=>{const q=indexed
 const brainLocalP=ONCLAUDE?Promise.resolve():idb.get('brain').then(v=>{if(Array.isArray(v)){BR=v;renderFeed();if(!$('#brain').classList.contains('hide'))renderBrain()}}).catch(()=>{});
 /* Gemini (GitHub version): the key stays on this device and is sent only to Google */
 const GKEY='rounds-gemini-key';
-const GMODELS=['gemini-3.8-flash','gemini-3.5-flash','gemini-3.1-flash-lite'];
+let GMODELS=['gemini-3.5-flash','gemini-3.8-flash'];
+const goodModel=m=>{if(GMODELS[0]!==m)GMODELS=[m,...GMODELS.filter(x=>x!==m)]};
 /* Gemini sometimes says it is busy: wait and retry, then fall back to the next model */
 const BUSY=/high demand|overload|unavailable|\b50[0234]\b|try again later|deadline|internal error/i;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -848,7 +853,7 @@ async function gemini(prompt,imgs,json){
         if(res.status>=500||BUSY.test(msg)){if(a<2){aiNote&&aiNote('Gemini is busy, retrying…');await sleep([3000,7000][a]);continue}busyUntil[m]=Date.now()+5*60e3;aiNote&&aiNote('Switching to a backup model…');break}
         throw new Error('Gemini: '+msg);
       }
-      const t=((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('');
+      const t=((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('');goodModel(m);
       if(!json)return t;
       try{return JSON.parse(t.replace(/^```(json)?|```$/g,'').trim())}catch(e){return null}
     }
@@ -989,20 +994,30 @@ async function brainAdd(title,text,files,prog){
   /* keep the original photos */
   if(imgs.length&&!ONCLAUDE){for(let i=0;i<imgs.length;i++){const k='img-'+id+'-'+i;try{await idb.set(k,imgs[i]);item.imgs.push({k})}catch(e){}}}
   else if(imgs.length&&ASSETS){for(let i=0;i<imgs.length;i++){prog('Saving photo '+(i+1)+' of '+imgs.length);try{const a=await ASSETS.upload(imgs[i]);item.imgs.push({id:a.id,url:a.url})}catch(e){}}}
-  let pn=0,cn=0,firstTitle='',failed=0,lastErr=null;aiNote=prog;
-  for(let j=0;j<todo.length;j++){
-    prog(todo.length>1?`Turning part ${j+1} of ${todo.length} into revision…`:'Turning your notes into revision…');
-    const job=todo[j];
+  let pn=0,cn=0,firstTitle='',failed=0,lastErr=null,fatal=null;aiNote=m=>prog(m);
+  /* parts run 3 at a time: each part is drafted, then double-checked against the notes */
+  const results=new Array(todo.length),total=todo.length*2;let done=0,next=0;
+  const step=m=>{done++;prog(m,Math.round(5+done/total*90))};
+  prog(todo.length>1?`Reading ${todo.length} parts at once…`:'Reading your notes…',5);
+  async function runJob(j){
+    const job=todo[j],tag=todo.length>1?` (part ${j+1} of ${todo.length})`:'';
     const input=job.text?BPROMPT+'\n\nNOTES:\n"""\n'+job.text+'\n"""':BPROMPT+'\n\nThe notes are in the attached images (handwritten notes, slides or book pages). Read them carefully. Skip any word you cannot read rather than guessing.';
     let v;
     try{v=await aiJson(input,job.imgs)}
-    catch(e){if(e&&e.code==='rate_limited')throw new Error('Too many requests right now. Try again in a minute.');if(e&&e.code==='not_granted')throw new Error('Permission to ask Claude was declined.');failed++;lastErr=e;continue}
-    if(!v)continue;
-    /* checking step: compare the draft with the notes and strip anything unsupported */
-    prog(todo.length>1?`Double-checking part ${j+1} of ${todo.length} against your notes…`:'Double-checking against your notes…');
+    catch(e){if(e&&e.code==='rate_limited'){fatal=new Error('Too many requests right now. Try again in a minute.');return}if(e&&e.code==='not_granted'){fatal=new Error('Permission to ask Claude was declined.');return}failed++;lastErr=e;done+=2;prog('A part was skipped'+tag,Math.round(5+done/total*90));return}
+    if(!v){done+=2;return}
+    step('Drafted'+tag+'. Double-checking…');
     let checked=null;
-    try{checked=await aiJson(CPROMPT+'\n\nDRAFT:\n'+JSON.stringify({title:v.title,posts:v.posts,cards:v.cards})+(job.text?'\n\nNOTES:\n"""\n'+job.text+'\n"""':'\n\nThe notes are in the attached images.'),job.imgs)}catch(e){}
+    try{checked=await aiJson(CPROMPT+'\n\nDRAFT:\n'+JSON.stringify({title:v.title,posts:v.posts,cards:v.cards,mcqs:v.mcqs})+(job.text?'\n\nNOTES:\n"""\n'+job.text+'\n"""':'\n\nThe notes are in the attached images.'),job.imgs)}catch(e){}
     if(checked&&Array.isArray(checked.posts)&&(checked.posts.length||Array.isArray(checked.cards)&&checked.cards.length)){v={title:checked.title||v.title,posts:checked.posts,cards:Array.isArray(checked.cards)?checked.cards:v.cards,mcqs:Array.isArray(checked.mcqs)?checked.mcqs:v.mcqs};v.ok=true}
+    step('Checked'+tag);
+    results[j]={v,job};
+  }
+  const worker=async()=>{while(next<todo.length&&!fatal){const j=next++;await runJob(j)}};
+  await Promise.all(Array.from({length:Math.min(3,todo.length)},worker));
+  if(fatal){aiNote=null;throw fatal}
+  for(const res of results){
+    if(!res)continue;const {v,job}=res;
     if(!firstTitle&&v.title)firstTitle=String(v.title).slice(0,80);
     (Array.isArray(v.posts)?v.posts:[]).forEach(p=>{
       if(!p||!p.title||!Array.isArray(p.s)||!p.s.length)return;
@@ -1011,6 +1026,7 @@ async function brainAdd(title,text,files,prog){
     pushMcqs(item,v.mcqs);
     (Array.isArray(v.cards)?v.cards:[]).forEach(c=>{if(c&&c.q&&c.a)item.cards.push({id:id+'-c'+(cn++),from:id,q:String(c.q).slice(0,300),a:String(c.a).slice(0,500)})});
   }
+  prog('Saving…',98);
   aiNote=null;
   if(!item.posts.length&&!item.cards.length&&!item.mcqs.length){for(const im of item.imgs){try{if(im.k)await idb.del(im.k)}catch(e){}}throw lastErr||new Error('Could not make revision from that. Try clearer photos or more text.')}
   item.title=item.title||firstTitle||'My notes';
@@ -1138,6 +1154,40 @@ function editCard(id){
   $('#csave').onclick=async()=>{const q=$('#cq2').value.trim(),a=$('#ca2').value.trim();if(!q||!a){toast('Keep both a question and an answer');return}f.c.q=q;f.c.a=a;await bSave(f.b);closeSheet();cq.forEach(x=>{if(x.id===id){x.q=q;x.a=a}});drawCard();toast('Card updated')};
   $('#cdel').onclick=async()=>{f.b.cards.splice(f.i,1);delete st.srC[id];persist();await bSave(f.b);closeSheet();cq=cq.filter(x=>x.id!==id);if(ci>cq.length)ci=cq.length;drawCard();toast('Card deleted')};
 }
+/* ---------- background processing with progress ---------- */
+const BQ=[];let brun=false,bpct=0,bmsg='',lastN=0,lastNMsg='';
+async function notify(body,loud){
+  if(ONCLAUDE||!('Notification' in window)||Notification.permission!=='granted')return;
+  try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();const o={body,tag:'brain',icon:'icon-192.png',badge:'icon-192.png',silent:!loud,renotify:!!loud,data:{url:'./#brain'}};if(reg)await reg.showNotification('Rounds · My Brain',o);else new Notification('Rounds · My Brain',o)}catch(e){}
+}
+function bgShow(){
+  const bar=$('#bgbar');if(!bar)return;
+  bar.classList.toggle('hide',!brun);
+  if(!brun)return;
+  const waiting=BQ.length-1;
+  $('#bgt').textContent=`My Brain · ${bpct}% · ${bmsg}${waiting>0?` · ${waiting} more waiting`:''}`;
+  $('#bgp').style.width=bpct+'%';
+  const now=Date.now();
+  if(now-lastN>2500||bmsg!==lastNMsg&&now-lastN>1200){lastN=now;lastNMsg=bmsg;notify(`${bpct}% · ${bmsg}${waiting>0?` (${waiting} more waiting)`:''}`)}
+}
+async function bgRun(){
+  if(brun)return;brun=true;
+  while(BQ.length){
+    const t=BQ[0];bpct=0;bmsg='Starting…';bgShow();
+    try{
+      const {item,more,failed}=await brainAdd(t.title,t.text,t.files,(m,p)=>{if(p!=null)bpct=p;bmsg=m;bgShow()});
+      const msg=`"${item.title}" is ready: ${item.posts.length} posts, ${item.cards.length} cards, ${(item.mcqs||[]).length} MCQs`+(more?'. Long file: only the first part was used':'')+(failed?`. ${failed} part${failed>1?'s':''} skipped because Gemini was busy`:'');
+      notify(msg,true);toast(msg);
+      if(!$('#brain').classList.contains('hide')){btab='rev';bfilter=item.id;bsub=null;renderBrain()}
+      renderFeed();
+    }catch(e){const m=(e&&e.message)||'Something went wrong.';notify('Could not finish "'+(t.title||'your notes')+'": '+m,true);toast(m)}
+    BQ.shift();
+  }
+  brun=false;aiNote=null;bgShow();
+}
+$('#bgbar').onclick=()=>go('brain');
+if(location.hash==='#brain')setTimeout(()=>go('brain'),0);
+addEventListener('beforeunload',e=>{if(brun){e.preventDefault();e.returnValue=''}});
 function openAdd(){
   $('#shbox').innerHTML=`<h3>Add to My Brain</h3>
   <input id="btitle" class="inp" placeholder="Title (optional), e.g. Harrison: SIADH" autocomplete="off">
@@ -1151,13 +1201,13 @@ function openAdd(){
   $('#bfile').onchange=e=>{files=[...e.target.files];$('#bfiles').textContent=files.map(f=>f.name).join(', ')};
   $('#bcan').onclick=closeSheet;
   $('#bgo').onclick=async()=>{
-    const go1=$('#bgo');go1.disabled=true;$('#bcan').disabled=true;
-    const prog=m=>{$('#bprog').textContent=m};
-    try{
-      const {item,more,failed}=await brainAdd($('#btitle').value.trim(),$('#btext').value,files,prog);
-      closeSheet();btab='rev';bfilter=item.id;bsub=null;renderBrain();renderFeed();
-      toast(`Added ${item.posts.length} posts, ${item.cards.length} cards and ${(item.mcqs||[]).length} MCQs`+(more?'. Long file: only the first part was used':'')+(failed?`. ${failed} part${failed>1?'s':''} skipped because Gemini was busy: add those pages again later`:''));
-    }catch(e){aiNote=null;prog((e&&e.message)||'Something went wrong. Try again.');go1.disabled=false;$('#bcan').disabled=false}
+    const title=$('#btitle').value.trim(),text=$('#btext').value;
+    if(!text.trim()&&!files.length){$('#bprog').textContent='Paste some text or add a file first.';return}
+    if(!ONCLAUDE&&!gkey()&&!FU){$('#bprog').textContent='Sign in with Google first.';return}
+    try{if(!ONCLAUDE&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}
+    BQ.push({title,text,files});closeSheet();
+    toast(BQ.length>1?'Added to the queue. Working in the background.':'Working on it in the background. Keep using Rounds.');
+    bgRun();
   };
 }
 async function askBrain(){
@@ -1222,7 +1272,7 @@ async function geminiFB(prompt,imgs,json){
     const model=FB.aiMod.getGenerativeModel(FB.ai,json?{model:m,generationConfig:{responseMimeType:'application/json'}}:{model:m});
     for(let a=0;a<3;a++){
       try{
-        const res=await model.generateContent(parts);const t=res.response.text();
+        const res=await model.generateContent(parts);const t=res.response.text();goodModel(m);
         if(!json)return t;
         try{return JSON.parse(t.replace(/^```(json)?|```$/g,'').trim())}catch(e){return null}
       }catch(e){

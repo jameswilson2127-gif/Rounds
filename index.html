@@ -819,7 +819,13 @@ const idb=(()=>{let p;const open=()=>p||(p=new Promise((ok,no)=>{const q=indexed
 const brainLocalP=ONCLAUDE?Promise.resolve():idb.get('brain').then(v=>{if(Array.isArray(v)){BR=v;renderFeed();if(!$('#brain').classList.contains('hide'))renderBrain()}}).catch(()=>{});
 /* Gemini (GitHub version): the key stays on this device and is sent only to Google */
 const GKEY='rounds-gemini-key';
-const GMODELS=['gemini-3.8-flash','gemini-3.5-flash'];
+const GMODELS=['gemini-3.8-flash','gemini-3.5-flash','gemini-3.1-flash-lite'];
+/* Gemini sometimes says it is busy: wait and retry, then fall back to the next model */
+const BUSY=/high demand|overload|unavailable|\b50[0234]\b|try again later|deadline|internal error/i;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let aiNote=null;
+const busyUntil={};const skipBusy=m=>busyUntil[m]>Date.now()&&GMODELS.some(x=>x!==m&&!(busyUntil[x]>Date.now()));
+const busyMsg='Gemini is very busy right now. Wait a few minutes and try again.';
 const gkey=()=>{try{return localStorage.getItem(GKEY)||''}catch(e){return ''}};
 const b64=blob=>new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]);fr.onerror=()=>no(fr.error);fr.readAsDataURL(blob)});
 async function gemini(prompt,imgs,json){
@@ -828,15 +834,26 @@ async function gemini(prompt,imgs,json){
   const body={contents:[{role:'user',parts}]};if(json)body.generationConfig={responseMimeType:'application/json'};
   let last='';
   for(const m of GMODELS){
-    const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify(body)});
-    if(res.status===404){last='Model not available';continue}
-    const j=await res.json().catch(()=>({}));
-    if(!res.ok){const msg=(j.error&&j.error.message)||('Error '+res.status);if(res.status===400&&/API key/i.test(msg))throw new Error('Gemini says the key is not valid. Check it in Gemini settings.');if(res.status===429)throw new Error('Gemini limit reached. Wait a minute and try again.');throw new Error('Gemini: '+msg)}
-    const t=((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('');
-    if(!json)return t;
-    try{return JSON.parse(t.replace(/^```(json)?|```$/g,'').trim())}catch(e){return null}
+    if(skipBusy(m))continue;
+    for(let a=0;a<3;a++){
+      let res;
+      try{res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify(body)})}
+      catch(e){last='Network error';if(a<2){await sleep(2500);continue}break}
+      if(res.status===404){last='Model not available';break}
+      const j=await res.json().catch(()=>({}));
+      if(!res.ok){
+        const msg=(j.error&&j.error.message)||('Error '+res.status);last=msg;
+        if(res.status===400&&/API key/i.test(msg))throw new Error('Gemini says the key is not valid. Check it in Gemini settings.');
+        if(res.status===429){if(a<1){aiNote&&aiNote('Gemini is busy, waiting a moment…');await sleep(10000);continue}throw new Error('Gemini limit reached. Wait a minute and try again.')}
+        if(res.status>=500||BUSY.test(msg)){if(a<2){aiNote&&aiNote('Gemini is busy, retrying…');await sleep([3000,7000][a]);continue}busyUntil[m]=Date.now()+5*60e3;aiNote&&aiNote('Switching to a backup model…');break}
+        throw new Error('Gemini: '+msg);
+      }
+      const t=((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('');
+      if(!json)return t;
+      try{return JSON.parse(t.replace(/^```(json)?|```$/g,'').trim())}catch(e){return null}
+    }
   }
-  throw new Error('Gemini: '+last);
+  throw new Error(BUSY.test(last)||last==='Network error'?busyMsg:'Gemini: '+last);
 }
 /* one helper for both versions: Claude inside Claude, Gemini on GitHub */
 async function aiJson(prompt,imgs){
@@ -972,14 +989,14 @@ async function brainAdd(title,text,files,prog){
   /* keep the original photos */
   if(imgs.length&&!ONCLAUDE){for(let i=0;i<imgs.length;i++){const k='img-'+id+'-'+i;try{await idb.set(k,imgs[i]);item.imgs.push({k})}catch(e){}}}
   else if(imgs.length&&ASSETS){for(let i=0;i<imgs.length;i++){prog('Saving photo '+(i+1)+' of '+imgs.length);try{const a=await ASSETS.upload(imgs[i]);item.imgs.push({id:a.id,url:a.url})}catch(e){}}}
-  let pn=0,cn=0,firstTitle='';
+  let pn=0,cn=0,firstTitle='',failed=0,lastErr=null;aiNote=prog;
   for(let j=0;j<todo.length;j++){
     prog(todo.length>1?`Turning part ${j+1} of ${todo.length} into revision…`:'Turning your notes into revision…');
     const job=todo[j];
     const input=job.text?BPROMPT+'\n\nNOTES:\n"""\n'+job.text+'\n"""':BPROMPT+'\n\nThe notes are in the attached images (handwritten notes, slides or book pages). Read them carefully. Skip any word you cannot read rather than guessing.';
     let v;
     try{v=await aiJson(input,job.imgs)}
-    catch(e){if(e&&e.code==='rate_limited')throw new Error('Too many requests right now. Try again in a minute.');if(e&&e.code==='not_granted')throw new Error('Permission to ask Claude was declined.');if(!ONCLAUDE)throw e;continue}
+    catch(e){if(e&&e.code==='rate_limited')throw new Error('Too many requests right now. Try again in a minute.');if(e&&e.code==='not_granted')throw new Error('Permission to ask Claude was declined.');failed++;lastErr=e;continue}
     if(!v)continue;
     /* checking step: compare the draft with the notes and strip anything unsupported */
     prog(todo.length>1?`Double-checking part ${j+1} of ${todo.length} against your notes…`:'Double-checking against your notes…');
@@ -994,11 +1011,12 @@ async function brainAdd(title,text,files,prog){
     pushMcqs(item,v.mcqs);
     (Array.isArray(v.cards)?v.cards:[]).forEach(c=>{if(c&&c.q&&c.a)item.cards.push({id:id+'-c'+(cn++),from:id,q:String(c.q).slice(0,300),a:String(c.a).slice(0,500)})});
   }
-  if(!item.posts.length&&!item.cards.length&&!item.mcqs.length)throw new Error('Could not make revision from that. Try clearer photos or more text.');
+  aiNote=null;
+  if(!item.posts.length&&!item.cards.length&&!item.mcqs.length){for(const im of item.imgs){try{if(im.k)await idb.del(im.k)}catch(e){}}throw lastErr||new Error('Could not make revision from that. Try clearer photos or more text.')}
   item.title=item.title||firstTitle||'My notes';
   item.posts.forEach(p=>p.src='Your notes: '+item.title);
   BR.unshift(item);await bSave(item);
-  return {item,more};
+  return {item,more,failed};
 }
 
 /* ---------- Brain screen ---------- */
@@ -1136,10 +1154,10 @@ function openAdd(){
     const go1=$('#bgo');go1.disabled=true;$('#bcan').disabled=true;
     const prog=m=>{$('#bprog').textContent=m};
     try{
-      const {item,more}=await brainAdd($('#btitle').value.trim(),$('#btext').value,files,prog);
+      const {item,more,failed}=await brainAdd($('#btitle').value.trim(),$('#btext').value,files,prog);
       closeSheet();btab='rev';bfilter=item.id;bsub=null;renderBrain();renderFeed();
-      toast(`Added ${item.posts.length} posts, ${item.cards.length} cards and ${(item.mcqs||[]).length} MCQs`+(more?'. Long file: only the first part was used':''));
-    }catch(e){prog((e&&e.message)||'Something went wrong. Try again.');go1.disabled=false;$('#bcan').disabled=false}
+      toast(`Added ${item.posts.length} posts, ${item.cards.length} cards and ${(item.mcqs||[]).length} MCQs`+(more?'. Long file: only the first part was used':'')+(failed?`. ${failed} part${failed>1?'s':''} skipped because Gemini was busy: add those pages again later`:''));
+    }catch(e){aiNote=null;prog((e&&e.message)||'Something went wrong. Try again.');go1.disabled=false;$('#bcan').disabled=false}
   };
 }
 async function askBrain(){
@@ -1200,20 +1218,24 @@ async function geminiFB(prompt,imgs,json){
   const parts=[prompt];for(const im of imgs||[])parts.push({inlineData:{mimeType:'image/jpeg',data:await b64(im)}});
   let last='';
   for(const m of GMODELS){
-    try{
-      const model=FB.aiMod.getGenerativeModel(FB.ai,json?{model:m,generationConfig:{responseMimeType:'application/json'}}:{model:m});
-      const res=await model.generateContent(parts);const t=res.response.text();
-      if(!json)return t;
-      try{return JSON.parse(t.replace(/^```(json)?|```$/g,'').trim())}catch(e){return null}
-    }catch(e){
-      const msg=String(e&&e.message||e);last=msg;
-      if(/not.?found|404|not supported/i.test(msg))continue;
-      if(/quota|429|exhausted/i.test(msg))throw new Error('Rounds has hit its shared Gemini limit for now. Try again later, or add your own key in Gemini settings.');
-      if(/api.?not.?enabled|has not been used|PERMISSION_DENIED|403/i.test(msg))throw new Error('Shared Gemini is not switched on yet in Firebase (AI Logic).');
-      throw new Error('Gemini: '+msg.slice(0,160));
+    if(skipBusy(m))continue;
+    const model=FB.aiMod.getGenerativeModel(FB.ai,json?{model:m,generationConfig:{responseMimeType:'application/json'}}:{model:m});
+    for(let a=0;a<3;a++){
+      try{
+        const res=await model.generateContent(parts);const t=res.response.text();
+        if(!json)return t;
+        try{return JSON.parse(t.replace(/^```(json)?|```$/g,'').trim())}catch(e){return null}
+      }catch(e){
+        const msg=String(e&&e.message||e);last=msg;
+        if(/not.?found|404|not supported/i.test(msg))break;
+        if(/api.?not.?enabled|has not been used|PERMISSION_DENIED|403/i.test(msg))throw new Error('Shared Gemini is not switched on yet in Firebase (AI Logic).');
+        if(/quota|429|exhausted/i.test(msg)){if(a<1){aiNote&&aiNote('Gemini is busy, waiting a moment…');await sleep(10000);continue}throw new Error('Rounds has hit its shared Gemini limit for now. Try again later, or add your own key in Gemini settings.')}
+        if(BUSY.test(msg)||/fetch|network/i.test(msg)){if(a<2){aiNote&&aiNote('Gemini is busy, retrying…');await sleep([3000,7000][a]);continue}busyUntil[m]=Date.now()+5*60e3;aiNote&&aiNote('Switching to a backup model…');break}
+        throw new Error('Gemini: '+msg.slice(0,160));
+      }
     }
   }
-  throw new Error('Gemini: '+last.slice(0,160));
+  throw new Error(BUSY.test(last)||/fetch|network/i.test(last)?busyMsg:'Gemini: '+last.slice(0,160));
 }
 function fbQueue(){if(!FU)return;clearTimeout(fbT);fbT=setTimeout(fbPush,1200)}
 async function fbPush(){

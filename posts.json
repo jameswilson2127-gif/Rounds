@@ -1,6 +1,126 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "posts": [
+  {
+   "id": "d20261231-1",
+   "day": "2026-12-31",
+   "t": "endo",
+   "title": "Graves disease: methimazole first",
+   "hook": "Graves at 8 weeks pregnant. Why switch her pill to PTU?",
+   "ctx": "Graves disease is an autoimmune condition where antibodies switch on the thyroid, so it makes too much hormone.",
+   "s": [
+    [
+     "Calm the heart first",
+     "A beta-blocker for anyone with symptoms.\nEspecially the elderly, a pulse over 90, or heart disease."
+    ],
+    [
+     "Methimazole is the main pill",
+     "Use it in almost everyone who chooses drugs.\nPTU only in: first trimester, thyroid storm, or a minor methimazole reaction when RAI or surgery is refused."
+    ],
+    [
+     "How long to give it",
+     "About 12 to 18 months.\nCheck TRAb before stopping.\nStop if TSH and TRAb are both normal."
+    ],
+    [
+     "Two safety rules",
+     "Fever or sore throat on the pill: stop it, check a white cell count.\nActive, moderate to severe eye disease: no radioiodine."
+    ]
+   ],
+   "cap": "Graves: methimazole for 12 to 18 months. PTU only in the first trimester or thyroid storm.",
+   "ex": "In Graves, an antibody called TRAb presses the thyroid's on switch and never lets go. It is like a stuck accelerator.\n\nThe beta-blocker does not fix the gland. It blocks the hormone's effect on the heart, so the pulse and tremor settle while the other pills start working.\n\nMethimazole stops the gland making hormone. It is the main drug because PTU is harder on the liver. But methimazole in early pregnancy is linked to birth defects, so PTU is used in the first trimester.\n\nTRAb tells you if the stuck accelerator is still there. Normal TRAb at the end of the course means a better chance the disease stays quiet off drugs.\n\nRarely the pills wipe out white cells. Fever or sore throat can be the first sign, so stop and check.",
+   "tags": "#graves #thyroid",
+   "src": "2016 ATA Guidelines for Diagnosis and Management of Hyperthyroidism and Other Causes of Thyrotoxicosis (Ross et al., Thyroid 2016;26:1343-1421)"
+  },
+  {
+   "id": "d20261231-2",
+   "day": "2026-12-31",
+   "t": "heme",
+   "title": "Iron deficiency: always find the leak",
+   "hook": "Man of 65, Hb 9, ferritin 12. Why scope both ends?",
+   "ctx": "Iron deficiency anaemia means the body has run out of iron, so it cannot make enough haemoglobin.",
+   "s": [
+    [
+     "Ferritin is the tank gauge",
+     "Anaemia with ferritin below 45 ng/mL: iron deficiency.\nInflammation or CKD makes ferritin less reliable."
+    ],
+    [
+     "Men and women after menopause",
+     "Scope both ends: upper endoscopy and colonoscopy.\nYou are looking for a hidden gut cancer."
+    ],
+    [
+     "Other quick checks",
+     "Test for coeliac disease.\nBoth scopes normal? Test and treat H. pylori.\nNo symptoms? No capsule study."
+    ],
+    [
+     "Then refill the tank",
+     "Oral iron for most.\nLower doses or every other day are fine.\nIV iron for poor absorption, IBD, CKD or ongoing loss."
+    ]
+   ],
+   "cap": "Iron deficiency in a man or a woman after menopause: scope both ends to look for a gut cancer.",
+   "ex": "Ferritin is the iron store. Low ferritin means the tank is empty.\n\nFerritin also rises with inflammation, like a fuel gauge stuck high. So in inflammation or CKD, a normal-looking ferritin can hide real iron deficiency.\n\nMen and women after menopause do not lose blood each month. So the iron is usually leaking from the gut. In the AGA review, about 9% had a colon cancer and 2% an upper gut cancer.\n\nCoeliac disease damages the gut lining, so iron is not absorbed. H. pylori can also cause iron deficiency.\n\nBig iron doses do not help more. Each dose briefly shuts the gut's iron door, so smaller or alternate-day doses work as well. Hb should rise within a month.",
+   "tags": "#irondeficiency #anaemia",
+   "src": "AGA Clinical Practice Guidelines on the Gastrointestinal Evaluation of Iron Deficiency Anemia (Ko et al., Gastroenterology 2020;159:1085-1094)"
+  },
+  {
+   "id": "d20261231-3",
+   "day": "2026-12-31",
+   "t": "gi",
+   "title": "Coeliac: test before going gluten-free",
+   "hook": "She stopped bread a month ago. Why is her coeliac test now useless?",
+   "ctx": "Coeliac disease is an immune reaction to gluten (in wheat, barley and rye) that damages the small bowel lining.",
+   "s": [
+    [
+     "First test",
+     "tTG-IgA plus a total IgA level.\nOnly while still eating gluten."
+    ],
+    [
+     "Low total IgA?",
+     "tTG-IgA can be falsely negative.\nUse an IgG test instead: tTG-IgG or DGP-IgG."
+    ],
+    [
+     "Confirm with biopsy",
+     "Endoscopy with 4 or more duodenal biopsies.\nCannot have a scope? tTG-IgA over 10 times normal plus a positive EMA on a second sample is an option."
+    ],
+    [
+     "Treat for life",
+     "Strict gluten-free diet, with a dietitian.\nGluten-free oats are fine.\nAlready gluten-free? Negative HLA-DQ2/DQ8 rules it out."
+    ]
+   ],
+   "cap": "Coeliac: check tTG-IgA and total IgA while still eating gluten. Biopsy confirms it.",
+   "ex": "Gluten sets off an immune attack on the gut lining. The tiny finger-like villi flatten, like a shaggy carpet worn flat. Less surface means less absorption, so iron deficiency, diarrhoea and weight loss follow.\n\nThe antibodies are made only while gluten is eaten. Stop gluten and they fade, and the gut starts to heal. So the blood test and biopsy can look normal. Always test first.\n\ntTG-IgA is an IgA antibody. If the body makes little IgA overall, the test reads falsely negative. That is why total IgA is checked too.\n\nNearly everyone with coeliac carries HLA-DQ2 or DQ8. So a negative gene test rules coeliac out, even after gluten has stopped.",
+   "tags": "#coeliac #gastro",
+   "src": "ACG Clinical Guideline: Diagnosis and Management of Celiac Disease (Rubio-Tapia et al., Am J Gastroenterol 2023;118:59-76)"
+  },
+  {
+   "id": "d20261231-4",
+   "day": "2026-12-31",
+   "t": "neuro",
+   "title": "Bell's palsy: steroids within 72 hours",
+   "hook": "Woke with half her face drooping. Which pill must start today?",
+   "ctx": "Bell's palsy is a sudden weakness of one side of the face from a swollen facial nerve, with no other cause found.",
+   "s": [
+    [
+     "Steroids, fast",
+     "Oral steroids within 72 hours of onset, age 16 and over.\nThis is the treatment that helps."
+    ],
+    [
+     "Antivirals",
+     "Never alone.\nMay be added to steroids within 72 hours."
+    ],
+    [
+     "Protect the eye",
+     "The eye may not close fully.\nUse eye protection so the cornea stays moist and safe."
+    ],
+    [
+     "No routine tests",
+     "No routine bloods or scans.\nRefer if new signs, eye symptoms, or not fully better at 3 months."
+    ]
+   ],
+   "cap": "Bell's palsy: oral steroids within 72 hours. Never an antiviral alone. Protect the eye.",
+   "ex": "The facial nerve runs through a narrow bony tunnel in the skull. When it swells, there is no room. It gets squeezed, like a garden hose pinched under a door.\n\nSteroids bring the swelling down, so the nerve has room again. That is why they must start early, before the damage sets in.\n\nA virus is suspected as the trigger, but antivirals alone do not help. So they are only an optional add-on to steroids.\n\nThe muscle that closes the eye is weak. The eye stays open, dries out and can ulcerate, so protect it.\n\nMost people recover with time. New signs, or no full recovery by 3 months, mean it may not be Bell's. Look again.",
+   "tags": "#bellspalsy #neurology",
+   "src": "AAO-HNS Clinical Practice Guideline: Bell's Palsy (Baugh et al., Otolaryngol Head Neck Surg 2013;149(3 Suppl):S1-27)"
+  },
   {
    "id": "d20261230-1",
    "day": "2026-12-30",
@@ -1954,9 +2074,68 @@
    "t": "rheum",
    "q": "PsA with uveitis: which biologic is preferred?",
    "a": "An anti-TNF monoclonal antibody."
+  },
+  {
+   "t": "endo",
+   "q": "Graves in the first trimester: which antithyroid drug?",
+   "a": "PTU. Methimazole for almost everyone else."
+  },
+  {
+   "t": "heme",
+   "q": "Anaemia: below which ferritin is it iron deficiency (AGA)?",
+   "a": "Below 45 ng/mL."
+  },
+  {
+   "t": "gi",
+   "q": "Coeliac screen negative, but total IgA is low. Next test?",
+   "a": "An IgG test: tTG-IgG or DGP-IgG."
+  },
+  {
+   "t": "neuro",
+   "q": "Bell's palsy: the time window for oral steroids?",
+   "a": "Within 72 hours of onset."
   }
  ],
  "stories": [
+  {
+   "id": "s20261231-1",
+   "day": "2026-12-31",
+   "t": "pulm",
+   "f": [
+    "COPD long-term oxygen: resting PaO2 55 mmHg or less, or SaO2 88% or less.",
+    "COPD oxygen at PaO2 55 to 60 mmHg too, if there is pulmonary hypertension, oedema from heart failure, or haematocrit over 55%.",
+    "COPD: blood eosinophils below 100 means an inhaled steroid gives little or no benefit.",
+    "Roflumilast in COPD: think of it when FEV1 is below 50% with chronic bronchitis, especially after a severe exacerbation.",
+    "COPD exacerbation: breathlessness, cough or sputum that gets worse over less than 14 days."
+   ],
+   "src": "GOLD 2025 Report, Pocket Guide to COPD Diagnosis, Management and Prevention (Global Initiative for Chronic Obstructive Lung Disease)"
+  },
+  {
+   "id": "s20261231-2",
+   "day": "2026-12-31",
+   "t": "id",
+   "f": [
+    "Rabies category II (minor scratch, no bleeding): wash the wound and give vaccine. No immunoglobulin needed.",
+    "Rabies category III: bite or scratch through the skin, saliva on mucosa or broken skin, or any bat contact. Wash, vaccine and RIG.",
+    "Rabies PEP (WHO 2018): intradermal at 2 sites on days 0, 3 and 7. Or IM at 1 site on days 0, 3, 7 and once between days 14 and 28.",
+    "Rabies immunoglobulin: infiltrate into and around the wound only. WHO no longer gives the leftover dose IM at a distant site.",
+    "Influenza needing admission: start an antiviral such as oseltamivir as soon as possible, however many days they have been ill."
+   ],
+   "src": "WHO Rabies vaccines position paper, April 2018 (Wkly Epidemiol Rec 2018;93:201-220; summary O'Brien and Nolan, Vaccine 2019); IDSA 2018 Influenza Guideline (Uyeki et al., Clin Infect Dis 2019;68:e1-e47)"
+  },
+  {
+   "id": "s20261231-3",
+   "day": "2026-12-31",
+   "t": "rheum",
+   "f": [
+    "2019 EULAR/ACR lupus criteria: a positive ANA is the entry ticket. Then 10 points classify. Count an item only if nothing explains it better.",
+    "Lupus criteria: class III or IV lupus nephritis scores 10 on its own. Anti-dsDNA or anti-Sm scores 6.",
+    "2016 ACR/EULAR Sjogren criteria: anti-Ro 3 points, lip biopsy focus score 1 or more 3 points. A score of 4 or more classifies.",
+    "Sjogren criteria: Schirmer 5 mm or less, eye staining, and low saliva flow score 1 point each. Anti-La without anti-Ro no longer counts.",
+    "2013 ACR/EULAR scleroderma criteria: skin thickening of the fingers extending above the knuckles (MCP joints) is enough on its own."
+   ],
+   "src": "Aringer et al., 2019 EULAR/ACR Classification Criteria for SLE (summary in Curr Rheumatol Rep 2020;22:18); Shiboski et al., 2016 ACR/EULAR Classification Criteria for Primary Sjogren's Syndrome (Arthritis Rheumatol 2017;69:35-45); van den Hoogen et al., 2013 Classification Criteria for Systemic Sclerosis (Ann Rheum Dis 2013;72:1747-55)"
+  },
   {
    "id": "s20261230-1",
    "day": "2026-12-30",

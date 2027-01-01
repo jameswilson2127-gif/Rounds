@@ -1,6 +1,126 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "posts": [
+  {
+   "id": "d20270101-1",
+   "day": "2027-01-01",
+   "t": "id",
+   "title": "HIV: dolutegravir, and start fast",
+   "hook": "New HIV, on TB pills too. Why give dolutegravir twice a day?",
+   "ctx": "HIV is a virus that slowly destroys CD4 immune cells. ART is the mix of drugs that stops it copying.",
+   "s": [
+    [
+     "Start fast",
+     "Offer ART once HIV is confirmed and the patient is assessed.\nReady today? Start the same day."
+    ],
+    [
+     "The anchor drug",
+     "WHO: dolutegravir-based regimens are preferred, first time and after failure.\nIf a protease inhibitor is needed: darunavir/ritonavir (WHO 2026)."
+    ],
+    [
+     "HIV with TB",
+     "Start ART as soon as possible, within 2 weeks of starting TB treatment.\nWhatever the CD4 count."
+    ],
+    [
+     "Rifampicin trap",
+     "Rifampicin speeds up dolutegravir's breakdown.\nSo the dose goes from 50 mg once daily to 50 mg twice daily."
+    ]
+   ],
+   "cap": "HIV: dolutegravir-based ART, started fast. On rifampicin, give dolutegravir 50 mg twice daily.",
+   "ex": "ART cannot cure HIV, but it stops the virus copying. Every week without it, more CD4 cells are lost. That is why WHO wants ART the same day if the person is ready.\n\nDolutegravir is the anchor because it is strong and the virus finds it hard to escape.\n\nRifampicin is like a turbo for the liver enzymes that clear dolutegravir. Drug levels fall, so the dose is doubled to twice a day.\n\nDolutegravir blocks a pump (OCT2) that pushes creatinine into urine. So creatinine rises a little, but the kidneys filter just as well. Do not panic at a small rise.\n\nEarly Botswana data raised a worry about neural tube defects. Later data showed rates similar to other regimens.",
+   "tags": "#HIV #dolutegravir",
+   "src": "WHO Consolidated HIV Guidelines 2021 and WHO updated HIV clinical management recommendations (7 Jan 2026); FDA Tivicay (dolutegravir) prescribing information, 2026"
+  },
+  {
+   "id": "d20270101-2",
+   "day": "2027-01-01",
+   "t": "pulm",
+   "title": "Pneumonia: the ATS/IDSA antibiotics",
+   "hook": "Healthy 30-year-old with pneumonia. Why not azithromycin alone?",
+   "ctx": "Community-acquired pneumonia is a lung infection caught outside hospital. Pneumococcus is the classic cause.",
+   "s": [
+    [
+     "Healthy, going home",
+     "Amoxicillin 1 g three times a day.\nOr doxycycline 100 mg twice a day.\nMacrolide alone only if local pneumococcal resistance is under 25%."
+    ],
+    [
+     "Going home, with comorbidities",
+     "Amoxicillin-clavulanate or a cephalosporin,\nplus a macrolide or doxycycline.\nOr a respiratory fluoroquinolone alone."
+    ],
+    [
+     "Admitted, not severe",
+     "Beta-lactam (like ceftriaxone) plus a macrolide.\nOr a respiratory fluoroquinolone alone."
+    ],
+    [
+     "Two rules",
+     "No routine anaerobic cover, unless abscess or empyema.\nTreat for at least 5 days."
+    ]
+   ],
+   "cap": "CAP: amoxicillin or doxycycline at home. Beta-lactam plus macrolide if admitted. At least 5 days.",
+   "ex": "Pneumococcus is the main enemy. In many places it has learned to resist macrolides. So azithromycin alone is used only where resistance is under 25%.\n\nComorbidities mean diabetes, alcohol use, no spleen, cancer, or chronic heart, lung, liver or kidney disease. These patients catch a wider range of germs, so the cover is wider.\n\nIn hospital, the beta-lactam covers pneumococcus. The macrolide covers atypical germs like Mycoplasma and Legionella.\n\nAspiration does not automatically mean anaerobes. Add anaerobic cover only for an abscess or empyema.\n\nProcalcitonin is not accurate enough to withhold antibiotics when you suspect pneumonia.",
+   "tags": "#pneumonia #antibiotics",
+   "src": "ATS/IDSA 2019 guideline: Diagnosis and Treatment of Adults with Community-acquired Pneumonia (Metlay et al., Am J Respir Crit Care Med 2019), as summarised in Am Fam Physician 2020;102(2):121-124"
+  },
+  {
+   "id": "d20270101-3",
+   "day": "2027-01-01",
+   "t": "endo",
+   "title": "Levothyroxine: dose by weight",
+   "hook": "Hypothyroid and just found out she is pregnant. What now?",
+   "ctx": "Levothyroxine is synthetic T4, the thyroid hormone. It replaces what an underactive gland cannot make.",
+   "s": [
+    [
+     "The full dose",
+     "About 1.6 mcg per kg a day.\nUsed when TSH is clearly high."
+    ],
+    [
+     "Who starts low",
+     "Known coronary disease: start at 12.5 to 25 mcg a day.\nElderly with no heart disease: ATA says the full dose is an option."
+    ],
+    [
+     "Check, then adjust",
+     "Recheck TSH 4 to 6 weeks after any dose change.\nUsual TSH goal: about 0.5 to 4."
+    ],
+    [
+     "Pregnancy",
+     "As soon as pregnancy is confirmed: add two extra doses a week.\nTSH every 4 weeks in the first half."
+    ]
+   ],
+   "cap": "Levothyroxine: about 1.6 mcg/kg/day. Low start in heart disease. Pregnant? Add 2 doses a week.",
+   "ex": "TSH is slow to settle after a dose change. ATA says wait 4 to 6 weeks, or the number misleads you.\n\nThyroid hormone speeds up the heart and raises its oxygen demand. In coronary disease, a full dose on day one can trigger angina. So start low and climb.\n\nIn pregnancy, the need for thyroid hormone rises early. The baby depends on the mother's T4 in the first months. Two extra tablets a week is a simple way to add roughly 30%.\n\nIn people over 70 to 80, ATA says a higher TSH goal, around 4 to 6, may be reasonable.\n\nAdding T3 (liothyronine) has no consistent proof of being better than T4 alone.",
+   "tags": "#hypothyroidism #levothyroxine",
+   "src": "ATA Guidelines for the Treatment of Hypothyroidism (Jonklaas et al., Thyroid 2014;24:1670-1751)"
+  },
+  {
+   "id": "d20270101-4",
+   "day": "2027-01-01",
+   "t": "heme",
+   "title": "Blood clots: how long to treat",
+   "hook": "DVT after a knee operation vs DVT out of the blue. Same plan?",
+   "ctx": "Venous thromboembolism (VTE) means a clot in a deep vein (DVT) or one that travelled to the lung (PE).",
+   "s": [
+    [
+     "First phase for all",
+     "Treat for 3 to 6 months (ASH).\nCHEST says 3 months."
+    ],
+    [
+     "Then decide",
+     "Clear, temporary trigger (like surgery): stop.\nNo trigger, or a trigger that stays: consider lifelong treatment."
+    ],
+    [
+     "Which drug",
+     "DOACs work as well as warfarin, with less major bleeding.\nPoor DOAC candidates: APS, morbid obesity, past bariatric surgery."
+    ],
+    [
+     "What not to do",
+     "No IVC filter if they can be anticoagulated.\nClot-busters: not for DVT (unless the limb is threatened), not for PE with a stable BP."
+    ]
+   ],
+   "cap": "VTE: 3 to 6 months for all. Temporary trigger: stop. No trigger: consider lifelong.",
+   "ex": "The first few months heal the clot. After that, the question changes: how likely is a new clot?\n\nIf the clot came from something that is now over, like surgery, the risk falls once it passes. So stopping is safe.\n\nIf the clot came from nowhere, the body may simply be prone to clot. The risk stays, so lifelong treatment is considered.\n\nDOACs need no INR checks and bleed less. But people with antiphospholipid syndrome are poor candidates, so warfarin is usually used.\n\nClot-busters are kept for PE with low BP: systolic under 90, or a drop of 40 or more. If the BP is stable, anticoagulation alone is suggested.",
+   "tags": "#VTE #anticoagulation",
+   "src": "ASH 2020 Guidelines for Management of VTE: Treatment of DVT and PE (Ortel et al., Blood Adv 2020), as summarised in Am Fam Physician 2021;104(4):429-431"
+  },
   {
    "id": "d20261231-1",
    "day": "2026-12-31",
@@ -2094,9 +2214,68 @@
    "t": "neuro",
    "q": "Bell's palsy: the time window for oral steroids?",
    "a": "Within 72 hours of onset."
+  },
+  {
+   "t": "id",
+   "q": "HIV patient on rifampicin: dolutegravir dose?",
+   "a": "50 mg twice daily, instead of once daily."
+  },
+  {
+   "t": "pulm",
+   "q": "Healthy adult with CAP treated at home: first choices (ATS/IDSA)?",
+   "a": "Amoxicillin 1 g three times daily, or doxycycline 100 mg twice daily."
+  },
+  {
+   "t": "endo",
+   "q": "Full replacement dose of levothyroxine?",
+   "a": "About 1.6 mcg/kg per day."
+  },
+  {
+   "t": "heme",
+   "q": "VTE after surgery, treated 3 to 6 months. Continue lifelong?",
+   "a": "No. A temporary trigger that has passed: stop after the first phase."
   }
  ],
  "stories": [
+  {
+   "id": "s20270101-1",
+   "day": "2027-01-01",
+   "t": "neuro",
+   "f": [
+    "ILAE: epilepsy means at least two unprovoked (or reflex) seizures more than 24 hours apart.",
+    "Also epilepsy: one unprovoked seizure with at least a 60% risk of another in 10 years. Or any epilepsy syndrome.",
+    "Epilepsy 'resolved': past the age of an age-dependent syndrome, or seizure-free 10 years and off drugs for the last 5.",
+    "Lamotrigine rash risk goes up with valproate, or if the start dose or the dose rise is faster than advised.",
+    "Lamotrigine: nearly all life-threatening rashes come in weeks 2 to 8. Stop at the first rash unless clearly not the drug."
+   ],
+   "src": "ILAE Official Report: A practical clinical definition of epilepsy (Fisher et al., Epilepsia 2014;55:475-482); FDA lamotrigine label, boxed warning (DailyMed, 2024)"
+  },
+  {
+   "id": "s20270101-2",
+   "day": "2027-01-01",
+   "t": "cardio",
+   "f": [
+    "ESC 2024: new 'elevated BP' group is 120-139/70-89. Hypertension is still 140/90 or more.",
+    "ESC 2024 target on treatment: 120-129/70-79, if well tolerated.",
+    "Age 85 or over, or orthostatic hypotension: a gentler target, such as below 140/90, can be considered.",
+    "First treatment for most: low-dose two-drug single pill. RAS blocker plus a dihydropyridine CCB or a diuretic.",
+    "Resistant hypertension: 140/90 or more despite a diuretic, RAS blocker and CCB at top tolerated doses. Consider spironolactone."
+   ],
+   "src": "2024 ESC Guidelines for the management of elevated blood pressure and hypertension (McEvoy et al., Eur Heart J 2024;45:3912-4018), ESC Essential Messages"
+  },
+  {
+   "id": "s20270101-3",
+   "day": "2027-01-01",
+   "t": "nephro",
+   "f": [
+    "CKD needs proof of chronicity: the kidney abnormality must last at least 3 months.",
+    "Creatinine eGFR may be wrong and the number matters? KDIGO: use the combined creatinine plus cystatin C eGFR.",
+    "Started or raised an ACE inhibitor or ARB? Continue unless creatinine rises more than 30% within 4 weeks.",
+    "CKD: never combine an ACE inhibitor, an ARB and a direct renin inhibitor (aliskiren).",
+    "CKD G3 to G5: protein about 0.8 g/kg a day. Sodium under 2 g a day (under 5 g salt)."
+   ],
+   "src": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (Kidney Int 2024)"
+  },
   {
    "id": "s20261231-1",
    "day": "2026-12-31",

@@ -1,6 +1,126 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "posts": [
+  {
+   "id": "d20270102-1",
+   "day": "2027-01-02",
+   "t": "cardio",
+   "title": "STEMI: the 120-minute rule",
+   "hook": "STEMI at a small hospital, cath lab 3 hours away. Now what?",
+   "ctx": "STEMI is a heart attack where a coronary artery is fully blocked. The ECG shows ST elevation.",
+   "s": [
+    [
+     "Under 120 minutes?",
+     "Can PCI happen within 120 minutes of diagnosis?\nThen choose PCI. It beats clot-busting drugs."
+    ],
+    [
+     "Too far? Lyse",
+     "If not, give a clot-busting drug (fibrinolysis) within 12 hours of symptoms.\nAim for the bolus within 10 minutes of diagnosis."
+    ],
+    [
+     "After the drug",
+     "Transfer to a PCI centre straight away.\nAngiography 2 to 24 hours after successful lysis."
+    ],
+    [
+     "Lysis failed?",
+     "ST fall under 50% at 60 to 90 minutes, ongoing pain or shock?\nRescue PCI now."
+    ]
+   ],
+   "cap": "STEMI: PCI if it can happen within 120 minutes. If not, lyse within 10 minutes, then transfer.",
+   "ex": "In STEMI, heart muscle dies a little more every minute the artery stays shut. So the question is simple: what opens it fastest?\n\nA balloon and stent (PCI) opens the artery more reliably than a drug. But only if it comes quickly. ESC draws the line at 120 minutes from diagnosis.\n\nIf the cath lab is too far, a clot-busting drug buys time. Think of it as opening the door a little while the locksmith is on the way.\n\nThe drug does not always work, and the clot can come back. That is why everyone goes to a PCI centre after lysis. Poor ST fall at 60 to 90 minutes means it failed: rescue PCI.",
+   "tags": "#STEMI #ESC2023",
+   "src": "2023 ESC Guidelines for the management of acute coronary syndromes (Byrne et al., Eur Heart J 2023;44:3720-3826), Recommendation Table 4"
+  },
+  {
+   "id": "d20270102-2",
+   "day": "2027-01-02",
+   "t": "nephro",
+   "title": "Membranous nephropathy: PLA2R",
+   "hook": "Nephrotic adult, anti-PLA2R positive. Does he need a biopsy?",
+   "ctx": "Membranous nephropathy is a common cause of nephrotic syndrome in adults. Antibodies attack the kidney's filter cells.",
+   "s": [
+    [
+     "The antibody",
+     "Most primary cases have antibodies to PLA2R, a protein on podocytes.\nPodocytes are the filter cells of the glomerulus."
+    ],
+    [
+     "Skip the biopsy?",
+     "KDIGO 2021: typical nephrotic syndrome plus positive anti-PLA2R.\nA biopsy is no longer needed for the diagnosis."
+    ],
+    [
+     "Sort the risk",
+     "Low risk: normal eGFR, normal albumin, protein under 3.5 g a day.\nHigher risk: more protein, low albumin, falling eGFR."
+    ],
+    [
+     "Treat by risk",
+     "Moderate to high risk: rituximab is an option.\nVery high risk: cyclophosphamide with steroids."
+    ]
+   ],
+   "cap": "Nephrotic plus anti-PLA2R positive: membranous, no biopsy needed (KDIGO 2021). Follow the antibody level.",
+   "ex": "The glomerulus is a sieve. Podocytes are the cells that hold the sieve in shape.\n\nIn membranous nephropathy, the body makes antibodies against PLA2R, a protein on podocytes. The antibodies stick there and form immune deposits. The sieve gets leaky, and protein pours into the urine.\n\nThe antibody is so specific that a positive test in a typical nephrotic patient is enough. KDIGO 2021 says a biopsy is not needed then.\n\nThe antibody level also works like a fuel gauge. It rises or falls before the disease changes. So KDIGO uses it to guide treatment.\n\nNot everyone needs immunosuppression. The risk group decides.",
+   "tags": "#membranous #KDIGO",
+   "src": "KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases (Kidney Int 2021;100(4S)), as reviewed by Stai et al., J Nephrol 2022; Harrison's Principles of Internal Medicine, 21st ed."
+  },
+  {
+   "id": "d20270102-3",
+   "day": "2027-01-02",
+   "t": "rheum",
+   "title": "Axial SpA: NSAIDs first, then biologics",
+   "hook": "Young man, back pain worse at rest, better with exercise. Step 1?",
+   "ctx": "Axial spondyloarthritis (which includes ankylosing spondylitis) is inflammation of the spine and sacroiliac joints.",
+   "s": [
+    [
+     "Start here",
+     "Teach, encourage regular exercise, stop smoking.\nThen an NSAID, up to the maximum dose."
+    ],
+    [
+     "Not for the spine",
+     "Methotrexate and sulfasalazine should not be used for purely axial disease.\nSulfasalazine only for peripheral arthritis."
+    ],
+    [
+     "No long steroids",
+     "No long-term oral steroids for axial disease.\nA local steroid injection into one inflamed site is fine."
+    ],
+    [
+     "Next step",
+     "Still high activity after 2 NSAIDs over 4 weeks in total?\nA TNF or IL-17 inhibitor. A JAK inhibitor is also an option."
+    ]
+   ],
+   "cap": "Axial SpA: exercise plus NSAIDs first. Failed 2 NSAIDs over 4 weeks? Biologic. No methotrexate for the spine.",
+   "ex": "Axial SpA is inflammation where ligaments and tendons attach to the spine and pelvis. That is why the pain is worse after rest and better with movement. Still joints stiffen; moving joints loosen.\n\nNSAIDs work well here. A good response is even a clue to the diagnosis.\n\nMethotrexate and sulfasalazine mainly calm an inflamed joint lining. But the spine's problem is at the bony attachments. So they do not help purely axial disease.\n\nIf NSAIDs are not enough, biologics block the key messengers, TNF or IL-17. With recurrent uveitis or IBD, a TNF antibody is preferred, because it treats those too.",
+   "tags": "#axSpA #EULAR",
+   "src": "ASAS-EULAR recommendations for the management of axial spondyloarthritis: 2022 update (Ramiro et al., Ann Rheum Dis 2023;82:19-34)"
+  },
+  {
+   "id": "d20270102-4",
+   "day": "2027-01-02",
+   "t": "neuro",
+   "title": "Bacterial meningitis: antibiotics first",
+   "hook": "Fever, stiff neck, confused. CT first or antibiotics first?",
+   "ctx": "Bacterial meningitis is infection of the layers around the brain and spinal cord. It can kill within hours.",
+   "s": [
+    [
+     "Do not wait",
+     "Take blood cultures and give antibiotics at once.\nNever delay them for a scan or a Gram stain."
+    ],
+    [
+     "Who needs CT first",
+     "Immunocompromised, a seizure in the past week, papilloedema, or a focal neuro sign.\nCT before LP, but antibiotics first."
+    ],
+    [
+     "Dexamethasone",
+     "0.15 mg/kg every 6 hours for 2 to 4 days.\nStart 10 to 20 minutes before, or with, the first antibiotic."
+    ],
+    [
+     "Keep it or stop it",
+     "Continue only if pneumococcus: Gram-positive diplococci or S. pneumoniae on culture.\nAlready on antibiotics? Do not start it."
+    ]
+   ],
+   "cap": "Meningitis: antibiotics now, dexamethasone with the first dose. A CT, if needed, never delays treatment.",
+   "ex": "In meningitis, bacteria multiply in the fluid around the brain. Each hour of delay means more damage. So the drug comes before the tests.\n\nWhy CT first in some? A mass or bad swelling can raise brain pressure. Then an LP could let the brain shift downward. The listed signs pick out who is at risk. But the scan must never hold up antibiotics.\n\nWhen antibiotics kill bacteria, the dead bacteria release debris. This sets off a burst of inflammation. Dexamethasone damps that burst, so it must be in the blood before or with the first dose. Given later, it misses the moment.\n\nThe proven benefit is in pneumococcal meningitis. So keep it going only if pneumococcus is found.",
+   "tags": "#meningitis #IDSA",
+   "src": "IDSA Practice Guidelines for the Management of Bacterial Meningitis (Tunkel et al., Clin Infect Dis 2004;39:1267-84), as summarised in Am Fam Physician 2005;71:2003-8"
+  },
   {
    "id": "d20270101-1",
    "day": "2027-01-01",
@@ -2234,9 +2354,68 @@
    "t": "heme",
    "q": "VTE after surgery, treated 3 to 6 months. Continue lifelong?",
    "a": "No. A temporary trigger that has passed: stop after the first phase."
+  },
+  {
+   "t": "cardio",
+   "q": "STEMI. PCI can happen 90 minutes after diagnosis. PCI or lysis?",
+   "a": "PCI. It is preferred whenever it can be done within 120 minutes of diagnosis."
+  },
+  {
+   "t": "nephro",
+   "q": "Typical nephrotic syndrome, anti-PLA2R positive. Biopsy needed?",
+   "a": "No (KDIGO 2021). The antibody confirms membranous nephropathy."
+  },
+  {
+   "t": "rheum",
+   "q": "Purely axial SpA, not controlled on NSAIDs. Add methotrexate?",
+   "a": "No. csDMARDs do not help axial disease. Next is a TNF or IL-17 inhibitor."
+  },
+  {
+   "t": "neuro",
+   "q": "Suspected bacterial meningitis. When does dexamethasone go in?",
+   "a": "10 to 20 minutes before, or with, the first antibiotic. Not if antibiotics were already given."
   }
  ],
  "stories": [
+  {
+   "id": "s20270102-1",
+   "day": "2027-01-02",
+   "t": "heme",
+   "f": [
+    "Haemophilia severity by factor level: severe below 1%, moderate 1 to 5%, mild 5 to 40%.",
+    "Mild haemophilia A: desmopressin (DDAVP) is a treatment option. It releases stored factor VIII.",
+    "Haemophilia pain relief: no IM injections. Avoid NSAIDs, except selective COX-2 inhibitors.",
+    "FVIII inhibitor: test with the Nijmegen-modified Bethesda assay. 0.6 BU/mL or more is clinically significant.",
+    "Emicizumab: an under-the-skin antibody that links factor IXa and factor X. Prophylaxis in haemophilia A, with or without inhibitors."
+   ],
+   "src": "WFH Guidelines for the Management of Hemophilia, 3rd edition (Srivastava et al., Haemophilia 2020;26 Suppl 6:1-158); FDA Hemlibra (emicizumab) prescribing information, rev. 7/2025"
+  },
+  {
+   "id": "s20270102-2",
+   "day": "2027-01-02",
+   "t": "gi",
+   "f": [
+    "IBS (ACG 2021): make a positive diagnosis from history, exam and limited tests. Not a long diagnosis of exclusion.",
+    "IBS with diarrhoea: check coeliac serology, to rule out coeliac disease.",
+    "IBS with diarrhoea: check faecal calprotectin, to rule out inflammatory bowel disease.",
+    "IBS-D: rifaximin for global symptoms. IBS-C: chloride channel activators or guanylate cyclase activators, such as linaclotide.",
+    "IBS: a limited trial of a low FODMAP diet is advised. Tricyclic antidepressants help global symptoms, including pain."
+   ],
+   "src": "ACG Clinical Guideline: Management of Irritable Bowel Syndrome (Lacy et al., Am J Gastroenterol 2021;116:17-44)"
+  },
+  {
+   "id": "s20270102-3",
+   "day": "2027-01-02",
+   "t": "endo",
+   "f": [
+    "High fracture risk after menopause: start with a bisphosphonate (alendronate, risedronate, zoledronic acid, ibandronate).",
+    "On a bisphosphonate: reassess after 3 to 5 years. Low-to-moderate risk: consider a drug holiday of up to 5 years.",
+    "Denosumab: never stop or delay it without moving to another antiresorptive. Bone loss rebounds and fractures rise.",
+    "Teriparatide or abaloparatide: up to 2 years, for very high risk. Follow with an antiresorptive to keep the gain.",
+    "Romosozumab: up to 1 year, for very high risk. Not for women at high risk of heart disease or stroke, such as a past MI or stroke."
+   ],
+   "src": "Endocrine Society guideline: Pharmacological Management of Osteoporosis in Postmenopausal Women (Eastell et al., JCEM 2019;104:1595-1622) and its 2020 update (Shoback et al., JCEM 2020;105:587-594)"
+  },
   {
    "id": "s20270101-1",
    "day": "2027-01-01",
